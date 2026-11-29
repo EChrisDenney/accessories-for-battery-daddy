@@ -187,7 +187,7 @@ Photos: {"real photos of this cell's sleeve" if printed else "GENERIC photos (no
 {desc}
 ```
 
-**Pictures** (upload in this order; flag the .jpg photos as real-life photos):
+**Pictures** (upload in this order; the profile form has no real-life flag, and they don't go in the model gallery):
 {pic_lines}
 
 **Project file:** `{bs.name}`
@@ -235,7 +235,7 @@ Do this by editing the existing model. Don't create a new model.
    - Title: {title}
    - Description (copy exactly):
 {ind(desc, 5)}
-   - Pictures, in this order (mark the .jpg photos as real-life photos):
+   - Pictures, in this order. The profile form has no real-life photo option; that's fine, leave them as ordinary pictures. Don't add them to the model's gallery or real-life photos on the Edit Model page:
 {pic_plain}
 
 3. Model description: add this row to the cell table: {cell} | {", ".join(alts) or "(blank)"} | {slot} | {n}
@@ -244,6 +244,7 @@ Do this by editing the existing model. Don't create a new model.
 4. Tags: add {", ".join(tags)}.
 
 5. Before you click Publish, Save or Submit, stop and show me a summary of every change, and wait for my OK.
+   After Publish, MakerWorld asks "Did you change the model geometry of any object?" (default: "Yes, users must be notified"). Answer No: this only adds the {cell} sleeve and doesn't change any existing sleeve's geometry.
 
 6. Don't post any comments. I'll reply to requests myself.
 

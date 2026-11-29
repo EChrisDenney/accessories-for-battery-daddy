@@ -50,7 +50,7 @@ So the "sub-projects" are **print profiles**. Each cell size is a print profile 
 When adding a cell size, add its name and common alternate names as tags (e.g. `lr44` and `ag13`).
 
 ### Gallery (9 images; first is the cover)
-Real-life photos are flagged as "real-life photo" on upload; renders are not.
+Real-life photos are flagged as "real-life photo" on upload; renders are not. The real-life flag exists **only in the model gallery**: the print-profile form has no such option, so profile pictures are always ordinary pictures. Don't add a new cell's profile pictures (especially the generic ones) to the model gallery unless Chris asks.
 
 | # | File | Type |
 |---|---|---|
@@ -156,6 +156,7 @@ Chris only has to name the cell. Claude does steps 1–5; Chris (with Claude in 
 4. **Photos:** if Chris printed it, he adds `<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg` to `images/<CELL>/` (resized to 2000 px). Otherwise the kit uses the `images/generic/` photos.
 5. **Upload kit:** `python3 tools/makerworld_kit.py --dir build/ci-v<X.Y>/3mf <CELL>` writes `build/makerworld/<CELL>/`: `attach/` (every file to upload, in one flat folder), `listing.md` and `claude_in_chrome_prompt.md`. Claude in Chrome can't read files on the Mac, so Chris drags everything in `attach/` into its chat along with the prompt.
 6. **MakerWorld (Chris + Claude in Chrome):** paste the prompt. It edits the existing model: raw files (four STLs and the updated `.scad`), a new print profile from the `.3mf` with the kit's title, description and pictures, the description table row and cell count, and the tags. Nothing is published without Chris's OK.
+   - After Publish, MakerWorld asks **"Did you change the model geometry of any object?"** (default "Yes, users must be notified", which sends a notice to everyone who uploaded print profiles). Answer **No** when a release only adds a cell. Answer Yes only if an existing sleeve's geometry changed, and ask Chris for the notice text. (CR2450, 2026-11-28: No.)
 7. If the requester asked in the comments, Chris replies there (the kit drafts a reply).
 8. If the SCAD version changed, consider re-uploading the other profiles with the new version in their titles: run the kit with no cell names to build kits for every cell.
 
@@ -163,5 +164,5 @@ Chris only has to name the cell. Claude does steps 1–5; Chris (with Claude in 
 
 - 4 reviews/comments; one 5.0 rating on the CR2032 profile ("Works great!").
 - @louis.arseneau remixed it with a small arrow showing which end opens, because cells spilled out when opening. (Possible design improvement: an orientation marker on the cap or tube.)
-- @user_1197352829 asked whether a **CR2450** would fit. It does: v2.9 adds a CR2450 sleeve (D slot, 8 cells, not printed yet, so it uses the generic photos). A test upload of its `.3mf` was accepted on 2026-11-28; the print profile and the reply to the comment are still to do.
+- @user_1197352829 asked whether a **CR2450** would fit. It does: v2.9 adds a CR2450 sleeve (D slot, 8 cells, not printed yet, so it uses the generic photos). Its print profile was published on 2026-11-28 with Claude in Chrome, using the upload kit; the reply to the comment is Chris's to post.
 - Stats at capture: 9 likes, 48 collections, 21 downloads, 23 customizations.
