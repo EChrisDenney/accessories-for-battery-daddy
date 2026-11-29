@@ -25,7 +25,7 @@ OPENSCAD = os.environ.get("OPENSCAD", "openscad")
 
 CELLS = {  # cell -> slot (must match the presets in the .scad)
     "LR44": "AA", "LR621": "AA", "LR754": "AA",
-    "CR1620": "D", "CR2032": "D", "CR2025": "D",
+    "CR1620": "D", "CR2032": "D", "CR2025": "D", "CR2450": "D",
 }
 TUBE_OD = {"AA": "14.23", "D": "32.97"}  # goes into the tube object name
 PARTS = ["core", "tube", "cap_body", "cap_text"]
