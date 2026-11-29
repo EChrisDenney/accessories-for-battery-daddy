@@ -14,6 +14,7 @@
 - **Friction = the radial gap between cartridge and tube** (AA 0.2145, D 0.229). To change the OD, move the tube ID, the cartridge, the head and the snap together.
 - For MakerWorld uploads, `python3 tools/bambu_export.py` turns built plates into Bambu Studio `_bs.3mf` files. It needs Bambu Studio and access to the window server for the plate thumbnails (it hung in Claude's sandbox until Chris gave Claude more control on 2026-11-28; now it runs from Claude's shell). MakerWorld accepted the first CLI-made file (CR2450 v2.9, 2026-11-28), even with a blank designer ID.
 - Before saying a change is done, run `python3 tools/build_all.py`. It checks that every part is watertight, that the cartridge is a single body, and that the tube OD is right.
+- **Every new cell gets photos in the same pattern** (see `images/README.md`): `images/<CELL>/<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg`. If Chris prints it, ask him for those two shots. If he doesn't print it (he often doesn't own the cells), use the two `images/generic/` photos for its README/MakerWorld listing and note that in `images/README.md`. Add the `_bs.3mf` with `tools/bambu_export.py`.
 - Photos: see `images/README.md`. Resize new photos to 2000 px (about 0.6 MB) before committing; Chris's full-size originals live in `~/Pictures/Battery Daddy photos (originals)/`.
 - Ask Chris before big design changes. He wants quick, concrete iterations with test pieces.
 
