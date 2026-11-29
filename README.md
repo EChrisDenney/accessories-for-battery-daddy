@@ -14,16 +14,16 @@ Each sleeve has three parts:
 - A **cartridge** that slides into the tube. Each cell sits in its own pocket, and shelves keep the cells from touching.
 - A snap-on **cap** with the cell name in a second color, so you can read it through the clear lid.
 
-To use it, pull the sleeve out, pop the cap, slide the cartridge out, tip out one cell and put it all back.
+To use it, pull the sleeve out, tip out one cell and put it all back.
 
 | Cell | Also sold as | Slot | Cells per sleeve | Status |
 |---|---|---|---|---|
 | LR44 | AG13, 357, A76 | AA | 6 | Printed and confirmed |
 | LR621 | AG1, 364 | AA | 11 | Printed and confirmed |
 | LR754 | AG5, 393 | AA | 6 | Printed and confirmed |
-| CR1620 | | D | 15 | D sleeve printed and confirmed |
-| CR2032 | | D | 11 | D sleeve printed and confirmed |
-| CR2025 | | D | 13 | D sleeve printed and confirmed |
+| CR1620 | | D | 15 | Printed and confirmed |
+| CR2032 | | D | 11 | Printed and confirmed |
+| CR2025 | | D | 13 | Printed and confirmed |
 | CR2450 | | D | 8 | New in v2.9; same proven D tube, not printed yet |
 
 ### Download
@@ -33,7 +33,7 @@ Ready-to-print files are on the [Releases](../../releases) page:
 - Bambu Studio plates (`.3mf`): the cap text is already set to filament 2.
 - Plain STLs for any slicer.
 
-They are also on Printables and MakerWorld (links to come).
+They are also on [MakerWorld](https://makerworld.com/en/models/3673397-coin-cell-sleeves-for-battery-daddy-lr44-621-754) (LR44, LR621 and LR754, with ready-to-print Bambu profiles).
 
 ### Printing
 
