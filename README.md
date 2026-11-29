@@ -2,7 +2,7 @@
 
 3D-printable accessories for the **Battery Daddy** battery organizer case. The first one is a coin-cell sleeve: a "sleeve of cookies" that holds button and coin cells and drops into an AA or D slot.
 
-![CR2032 sleeve: tube, cartridge and snap-on cap](images/CR2032_sleeve.png)
+![Battery Daddy case with LR44, LR621 and LR754 sleeves in the AA slots and CR1620, CR2032 and CR2025 sleeves in the D slots](images/all_sleeves_in_case.jpg)
 
 > Battery Daddy is a trademark of Ontel Products Corporation. This is an independent project. It is not affiliated with, sponsored by or endorsed by Ontel.
 
@@ -13,6 +13,12 @@ Each sleeve has three parts:
 - A **tube** that fits the case slot.
 - A **cartridge** that slides into the tube. Each cell sits in its own pocket, and shelves keep the cells from touching.
 - A snap-on **cap** with the cell name in a second color, so you can read it through the clear lid.
+
+![CR2032 sleeve: tube, cartridge and snap-on cap](images/CR2032_sleeve.png)
+
+![CR2032 cartridge pulled out of its tube](images/CR2032/CR2032_cartridge.jpg)
+
+Photos of every printed sleeve, in the case and taken apart, are in [`images/`](images/).
 
 To use it, pull the sleeve out, tip out one cell and put it all back.
 
@@ -97,7 +103,7 @@ coin-cell-sleeve/   parametric OpenSCAD model (the source of truth)
 tools/              make3mf_tool.py (Bambu 3MF writer), build_all.py (render + check everything),
                     bambu_export.py (Bambu Studio project files for MakerWorld)
 docs/               design notes, case measurements, change log, early history
-images/             renders for this README
+images/             photos of the printed sleeves (one folder per cell) and renders
 .github/workflows/  builds every sleeve on each push; attaches files to tagged releases
 ```
 
