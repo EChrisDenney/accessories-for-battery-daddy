@@ -6,7 +6,7 @@
 - **AA coin-cell sleeves (LR44, LR621, LR754) are DONE.** v2.6 geometry was printed and confirmed perfect. **Don't change the AA sizing.**
 - **D coin-cell sleeves (CR1620, CR2032, CR2025) are DONE.** v2.8 (tube OD 32.968 mm, from the fit test) was printed and confirmed to work. **Don't change the D sizing.**
 - **CR2450 (D slot, 8 cells), v2.9:** added on request; same D tube, head and cap. Not printed yet. MakerWorld profile published 2026-11-28.
-- **CR2016 (D slot, 17 cells), v2.10:** added as a popular size; same D tube, head and cap. Not printed yet.
+- **CR2016 (D slot, 17 cells), v2.10:** added as a popular size; same D tube, head and cap. Not printed yet. Released as v2.10; MakerWorld profile published 2026-11-29.
 
 ## When Chris names a new cell ("add a CR2477")
 Do the whole thing with as few questions as possible, following `docs/makerworld.md` section 5:
