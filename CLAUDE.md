@@ -12,7 +12,7 @@
 - **Version every output file name** (`BatteryDaddy_CR2032_sleeve_v2.8.3mf`) and put the tube OD in the tube object name (`CR2032_tube_v2.8_OD32.97`). Bump the version on the first line of the `.scad` and add a change-log line there and in `docs/coin-cell-sleeves.md`. `tools/build_all.py` reads the version from line 1.
 - **Tube walls must be 0.7 mm or more** or the slicer prints them oversized.
 - **Friction = the radial gap between cartridge and tube** (AA 0.2145, D 0.229). To change the OD, move the tube ID, the cartridge, the head and the snap together.
-- For MakerWorld uploads, `python3 tools/bambu_export.py` turns built plates into Bambu Studio `_bs.3mf` files. It needs Bambu Studio and a normal Terminal (thumbnail rendering hangs in Claude's sandbox).
+- For MakerWorld uploads, `python3 tools/bambu_export.py` turns built plates into Bambu Studio `_bs.3mf` files. It needs Bambu Studio and access to the window server for the plate thumbnails (it hung in Claude's sandbox until Chris gave Claude more control on 2026-11-28; now it runs from Claude's shell).
 - Before saying a change is done, run `python3 tools/build_all.py`. It checks that every part is watertight, that the cartridge is a single body, and that the tube OD is right.
 - Ask Chris before big design changes. He wants quick, concrete iterations with test pieces.
 

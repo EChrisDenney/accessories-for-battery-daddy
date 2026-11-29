@@ -3,7 +3,7 @@
 
 MakerWorld only accepts a 3MF that Bambu Studio wrote. This runs the Bambu Studio command line on each
 `build/3mf/BatteryDaddy_<CELL>_sleeve_v<X.Y>.3mf`: it applies the X1C 0.4 printer, the 0.20mm Standard
-process and Bambu PLA Matte (filament 1 white, filament 2 blue), slices the plate and saves
+process on the Textured PEI plate and Bambu PLA Matte (filament 1 white, filament 2 blue), slices the plate and saves
 `BatteryDaddy_<CELL>_sleeve_v<X.Y>_bs.3mf` next to it.
 
 Usage (on a Mac with Bambu Studio installed, after build_all.py or a CI download):
@@ -27,6 +27,7 @@ PROFILES = APP.parent.parent / "Resources" / "profiles" / "BBL"
 PRINTER = "Bambu Lab X1 Carbon 0.4 nozzle"
 PROCESS = "0.20mm Standard @BBL X1C"
 FILAMENT = "Bambu PLA Matte @BBL X1C"
+BED = "Textured PEI Plate"  # the CLI defaults to Cool Plate
 COLOURS = ["#FFFFFF", "#46A8F9"]  # filament 1 = white body, filament 2 = blue label (same as Chris's AMS)
 TIMEOUT = 600  # seconds per plate
 
@@ -65,6 +66,7 @@ def flatten(kind, name):
 def write_profiles(tmp):
     machine = flatten("machine", PRINTER)
     process = flatten("process", PROCESS)
+    process["curr_bed_type"] = BED
     paths = {"machine": tmp / "machine.json", "process": tmp / "process.json"}
     paths["machine"].write_text(json.dumps(machine, indent=1))
     paths["process"].write_text(json.dumps(process, indent=1))
@@ -110,6 +112,8 @@ def check(dst):
         problems.append("no plate thumbnail")
     if settings.get("printer_settings_id") != PRINTER:
         problems.append(f"printer is {settings.get('printer_settings_id')!r}")
+    if settings.get("curr_bed_type") != BED:
+        problems.append(f"bed is {settings.get('curr_bed_type')!r}")
     if [c.upper() for c in settings.get("filament_colour", [])] != COLOURS:
         problems.append(f"filament colours are {settings.get('filament_colour')}")
     return problems
