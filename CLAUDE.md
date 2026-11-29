@@ -11,7 +11,7 @@
 Do the whole thing with as few questions as possible, following `docs/makerworld.md` section 5:
 1. Look up the max diameter × thickness (datasheet), pick the slot (AA if it fits, else D), add it to `presets`, `CELLS` (`tools/build_all.py`) and `ALT_NAMES` (`tools/makerworld_kit.py`). Bump the version, add change-log lines, update the README and docs tables.
 2. Build on GitHub CI (branch + `gh workflow run`), download the artifact, then run `tools/bambu_export.py` and `tools/makerworld_kit.py` for the cell.
-3. Ask Chris only: will he print it (then he adds the two photos), or use the generic photos? And hand him `build/makerworld/<CELL>/claude_in_chrome_prompt.md` for the MakerWorld upload.
+3. Ask Chris only: will he print it (then he adds the two photos), or use the generic photos? And hand him `build/makerworld/<CELL>/claude_in_chrome_prompt.md` for the MakerWorld upload, plus the `attach/` folder next to it (reveal it in Finder). Claude in Chrome can't read the Mac's disk or fetch build files from GitHub, so he drags those files into its chat.
 4. Open a PR; after it's merged, Chris tags the release.
 
 ## Working rules

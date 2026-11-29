@@ -2,10 +2,10 @@
 """Build a MakerWorld upload kit for one or more cells (see docs/makerworld.md).
 
 For each cell it writes build/makerworld/<CELL>/ with:
-    BatteryDaddy_<CELL>_sleeve_v<X.Y>_bs.3mf   the Bambu Studio project for the print profile
-    raw/                                       the four STLs and the .scad, for the model's raw files
-    pictures/                                  profile pictures: the cell's two photos (or the generic
-                                               ones if it wasn't printed) and the plate thumbnail
+    attach/                                    every file to drag into the Claude in Chrome chat:
+                                               the Bambu Studio _bs.3mf, the four STLs, the .scad and the
+                                               profile pictures (the cell's two photos, or the generic ones
+                                               if it wasn't printed, then the plate thumbnail)
     listing.md                                 profile title and description, description table row,
                                                tags, stats and a draft reply to the requester
     claude_in_chrome_prompt.md                 paste this into Claude in Chrome to do the upload
@@ -134,18 +134,18 @@ def kit(cell, folder, v):
     out = ROOT / "build" / "makerworld" / cell
     if out.exists():
         shutil.rmtree(out)
-    (out / "raw").mkdir(parents=True)
-    (out / "pictures").mkdir()
-
-    shutil.copy2(bs, out / bs.name)
-    find_stls(folder, cell, out / "raw")
-    shutil.copy2(SCAD, out / "raw" / SCAD.name)
+    # One flat folder: Claude in Chrome can't read the Mac's disk, so Chris attaches these to the chat.
+    att = out / "attach"
+    att.mkdir(parents=True)
+    shutil.copy2(bs, att / bs.name)
+    find_stls(folder, cell, att)
+    shutil.copy2(SCAD, att / SCAD.name)
 
     pics, printed = pictures_for(cell)
     for i, p in enumerate(pics, 1):
-        shutil.copy2(p, out / "pictures" / f"{i:02d}_{p.name}")
+        shutil.copy2(p, att / f"{i:02d}_{p.name}")
     with zipfile.ZipFile(bs) as z:
-        (out / "pictures" / f"{len(pics) + 1:02d}_{cell}_plate.png").write_bytes(z.read("Metadata/plate_1.png"))
+        (att / f"{len(pics) + 1:02d}_{cell}_plate.png").write_bytes(z.read("Metadata/plate_1.png"))
 
     dia, thick, slot = scad_presets()[cell]
     n = cells_per_sleeve(cell)
@@ -153,7 +153,8 @@ def kit(cell, folder, v):
     time, grams = slice_stats(bs)
     names = f"{cell} / {', '.join(alts)}" if alts else cell
     title = f"{cell} sleeve v{v} - 0.2mm, PLA, 2 colors"
-    desc = (f"{names} sleeve: holds {n} cells in a {slot} slot.\n"
+    a_slot = f"{'an' if slot == 'AA' else 'a'} {slot} slot"
+    desc = (f"{names} sleeve: holds {n} cells in {a_slot}.\n"
             "- Bambu X1C, 0.4 mm nozzle, 0.20 mm Standard, Bambu PLA Matte.\n"
             "- Filament 1 (white): tube, cartridge and cap body. Filament 2 (blue): cap label.\n"
             "- Tube prints upright; cartridge lies on its flat back with a brim; cap prints face-down.\n"
@@ -163,9 +164,11 @@ def kit(cell, folder, v):
                 f"{slot} sleeves. Photos show a sleeve of the same design."
     row = f"| {cell} | {', '.join(alts)} | {slot} | {n} |"
     tags = [cell.lower()] + [a.lower() for a in alts if not a.isdigit()]
-    pic_lines = "\n".join(f"- `pictures/{p.name}`" for p in sorted((out / "pictures").iterdir()))
-    raw_lines = "\n".join(f"- `raw/{p.name}`" for p in sorted((out / "raw").iterdir()))
-    reply = (f"Good news: the {cell} fits! I've added a {cell} sleeve (holds {n} in a {slot} slot) as a new "
+    pictures = sorted(f for f in att.iterdir() if f.name[:2].isdigit())
+    raw = sorted(f for f in att.iterdir() if f.suffix in (".stl", ".scad"))
+    pic_lines = "\n".join(f"- `{f.name}`" for f in pictures)
+    raw_lines = "\n".join(f"- `{f.name}`" for f in raw)
+    reply = (f"Good news: the {cell} fits! I've added a {cell} sleeve (holds {n} in {a_slot}) as a new "
              "print profile on this model. " + ("" if printed else
              "I don't have any of these cells, so I haven't printed it myself yet. It uses the same tube as the "
              "other sleeves that fit, but please let me know how it works for you."))
@@ -184,7 +187,7 @@ Photos: {"real photos of this cell's sleeve" if printed else "GENERIC photos (no
 {desc}
 ```
 
-**Pictures** (upload in this order; flag the .jpg photos as real-life photos):
+**Pictures** (upload in this order; the profile form has no real-life flag, and they don't go in the model gallery):
 {pic_lines}
 
 **Project file:** `{bs.name}`
@@ -211,27 +214,41 @@ Also add {cell} to the cell list in the pitch paragraph, and update the "All N h
 | {cell} sleeve v{v} | {slot} | {n} | {time} | {fmt_grams(grams).replace(" white", "").replace(" blue", "")} |
 """)
 
+    # Claude in Chrome can attach local files but can't read them, so every bit of text goes in the prompt.
+    ind = lambda text, n: "\n".join(" " * n + line for line in text.splitlines())
+    raw_plain = "\n".join(f"   - {f.name}" for f in raw)
+    pic_plain = "\n".join(f"     - {f.name}" for f in pictures)
+    n_files = len(list(att.iterdir()))
+    count_note = ("count this cell as printed and fit-tested" if printed else
+                  f"say the other sleeves have been printed and fit-tested, and the {cell} hasn't been printed yet")
     (out / "claude_in_chrome_prompt.md").write_text(f"""Please help me add a new print profile to my existing MakerWorld model. I'm signed in as EChrisDenney.
 
 Model: {MODEL_URL}
-All files are in this folder on my Mac: {out}
-Full details (title, description, table row, tags): {out / "listing.md"}
+I've attached the {n_files} files you need to this chat. Use those attachments for every upload below.
 
 Do this by editing the existing model. Don't create a new model.
+
 1. Raw model files: add these and replace the old battery_daddy_coin_sleeve.scad with the new one:
-{raw_lines}
+{raw_plain}
+
 2. Add a new print profile from the project file {bs.name}.
    - Title: {title}
-   - Description: copy it exactly from the "Print profile" section of listing.md.
-   - Pictures, in this order (mark the .jpg photos as real-life photos):
-{pic_lines}
-3. Model description: add this row to the cell table: {row}
-   Also add {cell} to the list of cells in the opening paragraph, and update the "All N have been printed..." sentence{"" if printed else " (this cell has NOT been printed yet)"}.
-4. Tags: add {", ".join(tags)}.
-5. Before you click Publish, Save or Submit, stop and show me a summary of every change, and wait for my OK.
-6. Don't post any comments. I'll reply to requests myself; there's a draft reply in listing.md.
+   - Description (copy exactly):
+{ind(desc, 5)}
+   - Pictures, in this order. The profile form has no real-life photo option; that's fine, leave them as ordinary pictures. Don't add them to the model's gallery or real-life photos on the Edit Model page:
+{pic_plain}
 
-The folder paths above are local files. Use the file upload tool to attach them.
+3. Model description: add this row to the cell table: {cell} | {", ".join(alts) or "(blank)"} | {slot} | {n}
+   Also add {cell} to the list of cells in the opening paragraph, and update the "All N have been printed and fit-tested..." sentence: {count_note}.
+
+4. Tags: add {", ".join(tags)}.
+
+5. Before you click Publish, Save or Submit, stop and show me a summary of every change, and wait for my OK.
+   After Publish, MakerWorld asks "Did you change the model geometry of any object?" (default: "Yes, users must be notified"). Answer No: this only adds the {cell} sleeve and doesn't change any existing sleeve's geometry.
+
+6. Don't post any comments. I'll reply to requests myself.
+
+If any of the {n_files} attachments is missing, stop and tell me which before changing anything.
 """)
     return out, printed
 
