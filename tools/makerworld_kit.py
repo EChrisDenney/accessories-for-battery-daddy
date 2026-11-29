@@ -2,10 +2,10 @@
 """Build a MakerWorld upload kit for one or more cells (see docs/makerworld.md).
 
 For each cell it writes build/makerworld/<CELL>/ with:
-    BatteryDaddy_<CELL>_sleeve_v<X.Y>_bs.3mf   the Bambu Studio project for the print profile
-    raw/                                       the four STLs and the .scad, for the model's raw files
-    pictures/                                  profile pictures: the cell's two photos (or the generic
-                                               ones if it wasn't printed) and the plate thumbnail
+    attach/                                    every file to drag into the Claude in Chrome chat:
+                                               the Bambu Studio _bs.3mf, the four STLs, the .scad and the
+                                               profile pictures (the cell's two photos, or the generic ones
+                                               if it wasn't printed, then the plate thumbnail)
     listing.md                                 profile title and description, description table row,
                                                tags, stats and a draft reply to the requester
     claude_in_chrome_prompt.md                 paste this into Claude in Chrome to do the upload
@@ -134,18 +134,18 @@ def kit(cell, folder, v):
     out = ROOT / "build" / "makerworld" / cell
     if out.exists():
         shutil.rmtree(out)
-    (out / "raw").mkdir(parents=True)
-    (out / "pictures").mkdir()
-
-    shutil.copy2(bs, out / bs.name)
-    find_stls(folder, cell, out / "raw")
-    shutil.copy2(SCAD, out / "raw" / SCAD.name)
+    # One flat folder: Claude in Chrome can't read the Mac's disk, so Chris attaches these to the chat.
+    att = out / "attach"
+    att.mkdir(parents=True)
+    shutil.copy2(bs, att / bs.name)
+    find_stls(folder, cell, att)
+    shutil.copy2(SCAD, att / SCAD.name)
 
     pics, printed = pictures_for(cell)
     for i, p in enumerate(pics, 1):
-        shutil.copy2(p, out / "pictures" / f"{i:02d}_{p.name}")
+        shutil.copy2(p, att / f"{i:02d}_{p.name}")
     with zipfile.ZipFile(bs) as z:
-        (out / "pictures" / f"{len(pics) + 1:02d}_{cell}_plate.png").write_bytes(z.read("Metadata/plate_1.png"))
+        (att / f"{len(pics) + 1:02d}_{cell}_plate.png").write_bytes(z.read("Metadata/plate_1.png"))
 
     dia, thick, slot = scad_presets()[cell]
     n = cells_per_sleeve(cell)
@@ -164,8 +164,10 @@ def kit(cell, folder, v):
                 f"{slot} sleeves. Photos show a sleeve of the same design."
     row = f"| {cell} | {', '.join(alts)} | {slot} | {n} |"
     tags = [cell.lower()] + [a.lower() for a in alts if not a.isdigit()]
-    pic_lines = "\n".join(f"- `pictures/{p.name}`" for p in sorted((out / "pictures").iterdir()))
-    raw_lines = "\n".join(f"- `raw/{p.name}`" for p in sorted((out / "raw").iterdir()))
+    pictures = sorted(f for f in att.iterdir() if f.name[:2].isdigit())
+    raw = sorted(f for f in att.iterdir() if f.suffix in (".stl", ".scad"))
+    pic_lines = "\n".join(f"- `{f.name}`" for f in pictures)
+    raw_lines = "\n".join(f"- `{f.name}`" for f in raw)
     reply = (f"Good news: the {cell} fits! I've added a {cell} sleeve (holds {n} in {a_slot}) as a new "
              "print profile on this model. " + ("" if printed else
              "I don't have any of these cells, so I haven't printed it myself yet. It uses the same tube as the "
@@ -214,14 +216,15 @@ Also add {cell} to the cell list in the pitch paragraph, and update the "All N h
 
     # Claude in Chrome can attach local files but can't read them, so every bit of text goes in the prompt.
     ind = lambda text, n: "\n".join(" " * n + line for line in text.splitlines())
-    raw_plain = "\n".join(f"   - raw/{p.name}" for p in sorted((out / "raw").iterdir()))
-    pic_plain = "\n".join(f"     - pictures/{p.name}" for p in sorted((out / "pictures").iterdir()))
+    raw_plain = "\n".join(f"   - {f.name}" for f in raw)
+    pic_plain = "\n".join(f"     - {f.name}" for f in pictures)
+    n_files = len(list(att.iterdir()))
     count_note = ("count this cell as printed and fit-tested" if printed else
                   f"say the other sleeves have been printed and fit-tested, and the {cell} hasn't been printed yet")
     (out / "claude_in_chrome_prompt.md").write_text(f"""Please help me add a new print profile to my existing MakerWorld model. I'm signed in as EChrisDenney.
 
 Model: {MODEL_URL}
-All files are in this folder on my Mac: {out}
+I've attached the {n_files} files you need to this chat. Use those attachments for every upload below.
 
 Do this by editing the existing model. Don't create a new model.
 
@@ -244,7 +247,7 @@ Do this by editing the existing model. Don't create a new model.
 
 6. Don't post any comments. I'll reply to requests myself.
 
-The paths above are local files. Use the file upload tool to attach them.
+If any of the {n_files} attachments is missing, stop and tell me which before changing anything.
 """)
     return out, printed
 

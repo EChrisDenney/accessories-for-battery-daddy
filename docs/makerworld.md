@@ -154,7 +154,7 @@ Chris only has to name the cell. Claude does steps 1–5; Chris (with Claude in 
 2. **Build:** push a branch and run the GitHub Actions build (OpenSCAD isn't installed locally), then download the `sleeves` artifact into `build/ci-v<X.Y>/`.
 3. **Bambu Studio project:** `python3 tools/bambu_export.py --dir build/ci-v<X.Y>/3mf <CELL>`.
 4. **Photos:** if Chris printed it, he adds `<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg` to `images/<CELL>/` (resized to 2000 px). Otherwise the kit uses the `images/generic/` photos.
-5. **Upload kit:** `python3 tools/makerworld_kit.py --dir build/ci-v<X.Y>/3mf <CELL>` writes `build/makerworld/<CELL>/` with every file and text below, plus `claude_in_chrome_prompt.md`.
+5. **Upload kit:** `python3 tools/makerworld_kit.py --dir build/ci-v<X.Y>/3mf <CELL>` writes `build/makerworld/<CELL>/`: `attach/` (every file to upload, in one flat folder), `listing.md` and `claude_in_chrome_prompt.md`. Claude in Chrome can't read files on the Mac, so Chris drags everything in `attach/` into its chat along with the prompt.
 6. **MakerWorld (Chris + Claude in Chrome):** paste the prompt. It edits the existing model: raw files (four STLs and the updated `.scad`), a new print profile from the `.3mf` with the kit's title, description and pictures, the description table row and cell count, and the tags. Nothing is published without Chris's OK.
 7. If the requester asked in the comments, Chris replies there (the kit drafts a reply).
 8. If the SCAD version changed, consider re-uploading the other profiles with the new version in their titles: run the kit with no cell names to build kits for every cell.
