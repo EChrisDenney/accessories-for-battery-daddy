@@ -13,7 +13,7 @@ Do the whole thing with as few questions as possible, following `docs/makerworld
 1. Look up the max diameter × thickness (datasheet), pick the slot (AA if it fits, else D), add it to `presets`, `CELLS` (`tools/build_all.py`) and `ALT_NAMES` (`tools/makerworld_kit.py`). Bump the version, add change-log lines, update the README and docs tables.
 2. Build on GitHub CI (branch + `gh workflow run`), download the artifact, then run `tools/bambu_export.py` and `tools/makerworld_kit.py` for the cell.
 3. Don't ask whether he'll print it: assume he won't and has no photos, so the kit uses the generic photos. Hand him `build/makerworld/<CELL>/claude_in_chrome_prompt.md` for the MakerWorld upload, plus the `attach/` folder next to it (reveal it in Finder). Claude in Chrome can't read the Mac's disk or fetch build files from GitHub, so he drags those files into its chat.
-4. Open a PR; after it's merged, Chris tags the release.
+4. Open a PR. Once its checks pass, merge it yourself (`gh pr merge --merge --delete-branch`), then tag the release from main (`git tag vX.Y && git push origin vX.Y`). Chris approved this as standing practice on 2026-11-29; don't ask.
 
 ## Working rules
 - Chris prints on a Bambu X1C with AMS: white body (filament 1), blue label (filament 2).
