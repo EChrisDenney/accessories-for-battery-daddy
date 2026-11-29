@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+"""Build a MakerWorld upload kit for one or more cells (see docs/makerworld.md).
+
+For each cell it writes build/makerworld/<CELL>/ with:
+    BatteryDaddy_<CELL>_sleeve_v<X.Y>_bs.3mf   the Bambu Studio project for the print profile
+    raw/                                       the four STLs and the .scad, for the model's raw files
+    pictures/                                  profile pictures: the cell's two photos (or the generic
+                                               ones if it wasn't printed) and the plate thumbnail
+    listing.md                                 profile title and description, description table row,
+                                               tags, stats and a draft reply to the requester
+    claude_in_chrome_prompt.md                 paste this into Claude in Chrome to do the upload
+
+Usage:
+    python3 tools/makerworld_kit.py --dir build/ci-v2.9/3mf CR2450
+    python3 tools/makerworld_kit.py --dir build/ci-v2.9/3mf          # every cell
+
+Run tools/bambu_export.py first so the _bs.3mf exists. The STLs come from <dir>/../stl/ or <dir>/../stl.zip.
+
+Copyright (c) 2026 Chris Denney. MIT License (see tools/LICENSE).
+"""
+import argparse, ast, re, shutil, sys, zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCAD = ROOT / "coin-cell-sleeve" / "battery_daddy_coin_sleeve.scad"
+
+
+def _cells():
+    """CELLS from build_all.py, read without importing it (it needs trimesh, which isn't needed here)."""
+    tree = ast.parse((ROOT / "tools" / "build_all.py").read_text())
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "CELLS":
+            return ast.literal_eval(node.value)
+    sys.exit("CELLS not found in tools/build_all.py")
+
+
+CELLS = _cells()
+
+
+def version():
+    m = re.search(r"v(\d+\.\d+)", SCAD.read_text().splitlines()[0])
+    if not m:
+        sys.exit("Could not find a version (vX.Y) on the first line of the .scad")
+    return m.group(1)
+
+MODEL_URL = "https://makerworld.com/en/models/3673397-coin-cell-sleeves-for-battery-daddy-aa-d-slots"
+REPO_URL = "https://github.com/EChrisDenney/accessories-for-battery-daddy"
+PARTS = ["tube", "core", "cap_body", "cap_text"]
+
+# Other names the cell is sold under: they go in the profile description, the table and the tags.
+ALT_NAMES = {
+    "LR44": ["AG13", "357", "A76"],
+    "LR621": ["AG1", "364"],
+    "LR754": ["AG5", "393"],
+    "CR1620": [],
+    "CR2032": [],
+    "CR2025": [],
+    "CR2450": [],
+}
+
+
+# ---------- numbers from the .scad, so the kit can't drift from the model ----------
+def scad_presets():
+    rows = re.findall(r'\["(\w+)",\s*([\d.]+),\s*([\d.]+),\s*"(AA|D)"', SCAD.read_text())
+    return {n: (float(d), float(h), slot) for n, d, h, slot in rows}
+
+
+def scad_value(name, slot):
+    """`name = 1.2;` or `name = (slot=="D") ? 0.8 : 0.6;` from the .scad."""
+    text = SCAD.read_text()
+    m = re.search(rf'\b{name}\s*=\s*\(slot=="D"\)\s*\?\s*([\d.]+)\s*:\s*([\d.]+)', text)
+    if m:
+        return float(m.group(1) if slot == "D" else m.group(2))
+    m = re.search(rf'\b{name}\s*=\s*([\d.]+)\s*;', text)
+    if not m:
+        sys.exit(f"Could not read {name} from {SCAD.name}")
+    return float(m.group(1))
+
+
+def cells_per_sleeve(cell):
+    """Same formula as n_fit in the .scad."""
+    _, cell_h, slot = scad_presets()[cell]
+    v = {k: scad_value(k, slot) for k in
+         ["target_h", "floor_h", "floor_gap", "base_h", "top_min", "head_h", "face_t", "shelf"]}
+    fixed_h = v["floor_h"] + v["floor_gap"] + v["base_h"] + v["top_min"] + v["head_h"] + v["face_t"]
+    pocket_h = cell_h + 0.4
+    return int((v["target_h"] - fixed_h + v["shelf"]) // (pocket_h + v["shelf"]))
+
+
+# ---------- stats from the sliced Bambu Studio project ----------
+def slice_stats(bs3mf):
+    with zipfile.ZipFile(bs3mf) as z:
+        info = z.read("Metadata/slice_info.config").decode()
+    secs = int(re.search(r'key="prediction" value="(\d+)"', info).group(1))
+    grams = [float(g) for g in re.findall(r'<filament id="\d+"[^>]*used_g="([\d.]+)"', info)]
+    h, m = divmod(round(secs / 60), 60)
+    time = f"~{h} h {m} min" if h else f"~{m} min"
+    return time, grams
+
+
+def fmt_grams(grams):
+    parts = [f"{max(1, round(g))} g" for g in grams]
+    if len(parts) == 2:
+        return f"{parts[0]} white + {parts[1]} blue"
+    return " + ".join(parts)
+
+
+# ---------- the kit ----------
+def pictures_for(cell):
+    own = [ROOT / "images" / cell / f"{cell}_in_case.jpg", ROOT / "images" / cell / f"{cell}_cartridge.jpg"]
+    if all(p.exists() for p in own):
+        return own, True
+    return sorted((ROOT / "images" / "generic").glob("*.jpg")), False
+
+
+def find_stls(folder, cell, out):
+    stl_dir = folder.parent / "stl"
+    stl_zip = folder.parent / "stl.zip"
+    for part in PARTS:
+        name = f"{cell}_{part}.stl"
+        if (stl_dir / name).exists():
+            shutil.copy2(stl_dir / name, out / name)
+        elif stl_zip.exists():
+            with zipfile.ZipFile(stl_zip) as z:
+                (out / name).write_bytes(z.read(f"stl/{name}"))
+        else:
+            sys.exit(f"No STLs for {cell}: looked in {stl_dir} and {stl_zip}")
+
+
+def kit(cell, folder, v):
+    bs = folder / f"BatteryDaddy_{cell}_sleeve_v{v}_bs.3mf"
+    if not bs.exists():
+        sys.exit(f"Missing {bs.name}. Run: python3 tools/bambu_export.py --dir {folder} {cell}")
+    out = ROOT / "build" / "makerworld" / cell
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "raw").mkdir(parents=True)
+    (out / "pictures").mkdir()
+
+    shutil.copy2(bs, out / bs.name)
+    find_stls(folder, cell, out / "raw")
+    shutil.copy2(SCAD, out / "raw" / SCAD.name)
+
+    pics, printed = pictures_for(cell)
+    for i, p in enumerate(pics, 1):
+        shutil.copy2(p, out / "pictures" / f"{i:02d}_{p.name}")
+    with zipfile.ZipFile(bs) as z:
+        (out / "pictures" / f"{len(pics) + 1:02d}_{cell}_plate.png").write_bytes(z.read("Metadata/plate_1.png"))
+
+    dia, thick, slot = scad_presets()[cell]
+    n = cells_per_sleeve(cell)
+    alts = ALT_NAMES[cell]
+    time, grams = slice_stats(bs)
+    names = f"{cell} / {', '.join(alts)}" if alts else cell
+    title = f"{cell} sleeve v{v} - 0.2mm, PLA, 2 colors"
+    desc = (f"{names} sleeve: holds {n} cells in a {slot} slot.\n"
+            "- Bambu X1C, 0.4 mm nozzle, 0.20 mm Standard, Bambu PLA Matte.\n"
+            "- Filament 1 (white): tube, cartridge and cap body. Filament 2 (blue): cap label.\n"
+            "- Tube prints upright; cartridge lies on its flat back with a brim; cap prints face-down.\n"
+            "- Print at 100% scale; the fit is tuned on real prints.")
+    if not printed:
+        desc += "\n- Not printed by me yet (I don't have these cells); it uses the same proven tube as the other " \
+                f"{slot} sleeves. Photos show a sleeve of the same design."
+    row = f"| {cell} | {', '.join(alts)} | {slot} | {n} |"
+    tags = [cell.lower()] + [a.lower() for a in alts if not a.isdigit()]
+    pic_lines = "\n".join(f"- `pictures/{p.name}`" for p in sorted((out / "pictures").iterdir()))
+    raw_lines = "\n".join(f"- `raw/{p.name}`" for p in sorted((out / "raw").iterdir()))
+    reply = (f"Good news: the {cell} fits! I've added a {cell} sleeve (holds {n} in a {slot} slot) as a new "
+             "print profile on this model. " + ("" if printed else
+             "I don't have any of these cells, so I haven't printed it myself yet. It uses the same tube as the "
+             "other sleeves that fit, but please let me know how it works for you."))
+
+    (out / "listing.md").write_text(f"""# MakerWorld listing: {cell} (v{v})
+
+Cell: {dia} × {thick} mm max, {slot} slot, **{n} cells per sleeve**.
+Slice: {time}, {fmt_grams(grams)}.
+Photos: {"real photos of this cell's sleeve" if printed else "GENERIC photos (not printed yet)"}.
+
+## Print profile
+**Title:** `{title}`
+
+**Description:**
+```
+{desc}
+```
+
+**Pictures** (upload in this order; flag the .jpg photos as real-life photos):
+{pic_lines}
+
+**Project file:** `{bs.name}`
+
+## Model page
+**Raw model files to add** (replace the `.scad` with this newer one):
+{raw_lines}
+
+**Description table row:**
+```
+{row}
+```
+Also add {cell} to the cell list in the pitch paragraph, and update the "All N have been printed..." line
+{"(this cell counts as printed)" if printed else "(say this one hasn't been printed yet)"}.
+
+**Tags to add:** {", ".join(f"`{t}`" for t in tags)}
+
+## Reply to the requester (if someone asked for it)
+```
+{reply}
+```
+
+## For docs/makerworld.md
+| {cell} sleeve v{v} | {slot} | {n} | {time} | {fmt_grams(grams).replace(" white", "").replace(" blue", "")} |
+""")
+
+    (out / "claude_in_chrome_prompt.md").write_text(f"""Please help me add a new print profile to my existing MakerWorld model. I'm signed in as EChrisDenney.
+
+Model: {MODEL_URL}
+All files are in this folder on my Mac: {out}
+Full details (title, description, table row, tags): {out / "listing.md"}
+
+Do this by editing the existing model. Don't create a new model.
+1. Raw model files: add these and replace the old battery_daddy_coin_sleeve.scad with the new one:
+{raw_lines}
+2. Add a new print profile from the project file {bs.name}.
+   - Title: {title}
+   - Description: copy it exactly from the "Print profile" section of listing.md.
+   - Pictures, in this order (mark the .jpg photos as real-life photos):
+{pic_lines}
+3. Model description: add this row to the cell table: {row}
+   Also add {cell} to the list of cells in the opening paragraph, and update the "All N have been printed..." sentence{"" if printed else " (this cell has NOT been printed yet)"}.
+4. Tags: add {", ".join(tags)}.
+5. Before you click Publish, Save or Submit, stop and show me a summary of every change, and wait for my OK.
+6. Don't post any comments. I'll reply to requests myself; there's a draft reply in listing.md.
+
+The folder paths above are local files. Use the file upload tool to attach them.
+""")
+    return out, printed
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("cells", nargs="*", help="cells (default: all)")
+    ap.add_argument("--dir", default=str(ROOT / "build" / "3mf"), help="folder with the _bs.3mf files")
+    args = ap.parse_args()
+    missing = [c for c in CELLS if c not in ALT_NAMES]
+    if missing:
+        sys.exit(f"Add {missing} to ALT_NAMES in tools/makerworld_kit.py (use [] if it has no other names).")
+    cells = args.cells or list(CELLS)
+    unknown = [c for c in cells if c not in CELLS]
+    if unknown:
+        sys.exit(f"Unknown cell(s): {unknown}. Known: {list(CELLS)}")
+    v = version()
+    for cell in cells:
+        out, printed = kit(cell, Path(args.dir).resolve(), v)
+        print(f"[{cell}] {out.relative_to(ROOT)}/  ({cells_per_sleeve(cell)} cells, "
+              f"{'own photos' if printed else 'generic photos'})")
+
+
+if __name__ == "__main__":
+    main()

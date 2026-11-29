@@ -7,6 +7,13 @@
 - **D coin-cell sleeves (CR1620, CR2032, CR2025) are DONE.** v2.8 (tube OD 32.968 mm, from the fit test) was printed and confirmed to work. **Don't change the D sizing.**
 - **CR2450 (D slot, 8 cells), v2.9:** added on request; same D tube, head and cap. Not printed yet.
 
+## When Chris names a new cell ("add a CR2477")
+Do the whole thing with as few questions as possible, following `docs/makerworld.md` section 5:
+1. Look up the max diameter × thickness (datasheet), pick the slot (AA if it fits, else D), add it to `presets`, `CELLS` (`tools/build_all.py`) and `ALT_NAMES` (`tools/makerworld_kit.py`). Bump the version, add change-log lines, update the README and docs tables.
+2. Build on GitHub CI (branch + `gh workflow run`), download the artifact, then run `tools/bambu_export.py` and `tools/makerworld_kit.py` for the cell.
+3. Ask Chris only: will he print it (then he adds the two photos), or use the generic photos? And hand him `build/makerworld/<CELL>/claude_in_chrome_prompt.md` for the MakerWorld upload.
+4. Open a PR; after it's merged, Chris tags the release.
+
 ## Working rules
 - Chris prints on a Bambu X1C with AMS: white body (filament 1), blue label (filament 2).
 - **Version every output file name** (`BatteryDaddy_CR2032_sleeve_v2.8.3mf`) and put the tube OD in the tube object name (`CR2032_tube_v2.8_OD32.97`). Bump the version on the first line of the `.scad` and add a change-log line there and in `docs/coin-cell-sleeves.md`. `tools/build_all.py` reads the version from line 1.
