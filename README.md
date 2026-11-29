@@ -31,6 +31,7 @@ To use it, pull the sleeve out, tip out one cell and put it all back.
 | CR2032 | | D | 11 | Printed and confirmed |
 | CR2025 | | D | 13 | Printed and confirmed |
 | CR2450 | | D | 8 | New in v2.9; same proven D tube, not printed yet |
+| CR2016 | | D | 17 | New in v2.10; same proven D tube, not printed yet |
 
 ### Download
 

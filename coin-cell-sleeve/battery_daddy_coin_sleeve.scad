@@ -1,4 +1,5 @@
-// Battery Daddy coin-cell sleeve: generic, v2.9
+// Battery Daddy coin-cell sleeve: generic, v2.10
+// v2.10: added CR2016 (D slot). No geometry changes to the existing sleeves.
 // v2.9: added CR2450 (D slot, 8 cells). No geometry changes to the existing sleeves.
 // v2.8: D tube OD 33.568 -> 32.968 (fit test: 32.97 cup fits every D slot). D tube ID, cartridge, head and snap
 //       moved in by 0.30 mm radius together, so the 0.905 wall and the 0.229 mm friction gap are unchanged. AA unchanged.
@@ -26,7 +27,7 @@
 // Copyright (c) 2026 Chris Denney. Licensed under CC BY-SA 4.0 (see LICENSE).
 
 /* ---------- selection (override with -D) ---------- */
-cell = "LR44";          // "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450"
+cell = "LR44";          // "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016"
 part = "core";          // "core" | "tube" | "cap_body" | "cap_text" | "assembly"
 n_override = 0;         // 0 = as many cells as fit under the lid
 print_orient = true;
@@ -39,7 +40,8 @@ presets = [
     ["CR1620", 16.0, 2.00, "D",  "CR", "1620", 7.2],
     ["CR2032", 20.0, 3.20, "D",  "CR", "2032", 7.2],
     ["CR2025", 20.0, 2.50, "D",  "CR", "2025", 7.2],
-    ["CR2450", 24.5, 5.00, "D",  "CR", "2450", 7.2]
+    ["CR2450", 24.5, 5.00, "D",  "CR", "2450", 7.2],
+    ["CR2016", 20.0, 1.60, "D",  "CR", "2016", 7.2]
 ];
 P = presets[search([cell], presets, 1, 0)[0]];
 cell_d = P[1]; cell_h = P[2]; slot = P[3];
