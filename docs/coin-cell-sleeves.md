@@ -74,7 +74,7 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 - `BatteryDaddy_<CELL>_sleeve_v<X.Y>.3mf`: one Bambu plate per cell, with cartridge, tube and cap. The cap body uses filament 1 and the text uses filament 2.
 - `stl/<CELL>_{core,tube,cap_body,cap_text}.stl`: plain STLs in print orientation.
 
-`tools/bambu_export.py` (local Mac with Bambu Studio, not CI) then runs the Bambu Studio command line on each plate and writes `BatteryDaddy_<CELL>_sleeve_v<X.Y>_bs.3mf`, sliced with X1C 0.4 / 0.20mm Standard / Bambu PLA Matte white + blue. MakerWorld needs this version. The profiles come from the installed Bambu Studio, with the `inherits` chain merged by the script, because the command line doesn't resolve parent filament profiles itself.
+`tools/bambu_export.py` (local Mac with Bambu Studio, not CI) then runs the Bambu Studio command line on each plate and writes `BatteryDaddy_<CELL>_sleeve_v<X.Y>_bs.3mf`, sliced with X1C 0.4 / 0.20mm Standard / Bambu PLA Matte white + blue. MakerWorld needs this version. The profiles come from the installed Bambu Studio, with the `inherits` chain merged by the script, because the command line doesn't resolve parent filament profiles itself. MakerWorld accepted the first file made this way (CR2450 v2.9, 2026-11-28).
 
 ## Ideas
 - More cells: LR41, SR626, and 9V-slot versions
