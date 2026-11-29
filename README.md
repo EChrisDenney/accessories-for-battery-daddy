@@ -65,6 +65,14 @@ pip install trimesh numpy
 python3 tools/build_all.py            # or: python3 tools/build_all.py CR2032
 ```
 
+To make Bambu Studio project files for uploading to MakerWorld (it only accepts 3MFs that Bambu Studio wrote), run this on a Mac with Bambu Studio installed, from a normal Terminal:
+
+```sh
+python3 tools/bambu_export.py         # or: --dir build/ci-v2.9/3mf, or name cells
+```
+
+It slices each plate with the X1C 0.4 printer, 0.20mm Standard and Bambu PLA Matte (white filament 1, blue filament 2) and saves `..._bs.3mf` next to it.
+
 The label font is **DejaVu Sans Bold**. Install it if OpenSCAD can't find it (on macOS: `brew install --cask font-dejavu`).
 
 **Adding a cell:** add a row to `presets` (name, max diameter, max thickness, slot, label lines and letter height) and to `CELLS` in `tools/build_all.py`. The cell count is calculated automatically.
@@ -86,7 +94,8 @@ If your sleeves are tight or loose, see [docs/coin-cell-sleeves.md](docs/coin-ce
 
 ```
 coin-cell-sleeve/   parametric OpenSCAD model (the source of truth)
-tools/              make3mf_tool.py (Bambu 3MF writer), build_all.py (render + check everything)
+tools/              make3mf_tool.py (Bambu 3MF writer), build_all.py (render + check everything),
+                    bambu_export.py (Bambu Studio project files for MakerWorld)
 docs/               design notes, case measurements, change log, early history
 images/             renders for this README
 .github/workflows/  builds every sleeve on each push; attaches files to tagged releases
