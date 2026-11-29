@@ -153,7 +153,8 @@ def kit(cell, folder, v):
     time, grams = slice_stats(bs)
     names = f"{cell} / {', '.join(alts)}" if alts else cell
     title = f"{cell} sleeve v{v} - 0.2mm, PLA, 2 colors"
-    desc = (f"{names} sleeve: holds {n} cells in a {slot} slot.\n"
+    a_slot = f"{'an' if slot == 'AA' else 'a'} {slot} slot"
+    desc = (f"{names} sleeve: holds {n} cells in {a_slot}.\n"
             "- Bambu X1C, 0.4 mm nozzle, 0.20 mm Standard, Bambu PLA Matte.\n"
             "- Filament 1 (white): tube, cartridge and cap body. Filament 2 (blue): cap label.\n"
             "- Tube prints upright; cartridge lies on its flat back with a brim; cap prints face-down.\n"
@@ -165,7 +166,7 @@ def kit(cell, folder, v):
     tags = [cell.lower()] + [a.lower() for a in alts if not a.isdigit()]
     pic_lines = "\n".join(f"- `pictures/{p.name}`" for p in sorted((out / "pictures").iterdir()))
     raw_lines = "\n".join(f"- `raw/{p.name}`" for p in sorted((out / "raw").iterdir()))
-    reply = (f"Good news: the {cell} fits! I've added a {cell} sleeve (holds {n} in a {slot} slot) as a new "
+    reply = (f"Good news: the {cell} fits! I've added a {cell} sleeve (holds {n} in {a_slot}) as a new "
              "print profile on this model. " + ("" if printed else
              "I don't have any of these cells, so I haven't printed it myself yet. It uses the same tube as the "
              "other sleeves that fit, but please let me know how it works for you."))
@@ -211,27 +212,39 @@ Also add {cell} to the cell list in the pitch paragraph, and update the "All N h
 | {cell} sleeve v{v} | {slot} | {n} | {time} | {fmt_grams(grams).replace(" white", "").replace(" blue", "")} |
 """)
 
+    # Claude in Chrome can attach local files but can't read them, so every bit of text goes in the prompt.
+    ind = lambda text, n: "\n".join(" " * n + line for line in text.splitlines())
+    raw_plain = "\n".join(f"   - raw/{p.name}" for p in sorted((out / "raw").iterdir()))
+    pic_plain = "\n".join(f"     - pictures/{p.name}" for p in sorted((out / "pictures").iterdir()))
+    count_note = ("count this cell as printed and fit-tested" if printed else
+                  f"say the other sleeves have been printed and fit-tested, and the {cell} hasn't been printed yet")
     (out / "claude_in_chrome_prompt.md").write_text(f"""Please help me add a new print profile to my existing MakerWorld model. I'm signed in as EChrisDenney.
 
 Model: {MODEL_URL}
 All files are in this folder on my Mac: {out}
-Full details (title, description, table row, tags): {out / "listing.md"}
 
 Do this by editing the existing model. Don't create a new model.
+
 1. Raw model files: add these and replace the old battery_daddy_coin_sleeve.scad with the new one:
-{raw_lines}
+{raw_plain}
+
 2. Add a new print profile from the project file {bs.name}.
    - Title: {title}
-   - Description: copy it exactly from the "Print profile" section of listing.md.
+   - Description (copy exactly):
+{ind(desc, 5)}
    - Pictures, in this order (mark the .jpg photos as real-life photos):
-{pic_lines}
-3. Model description: add this row to the cell table: {row}
-   Also add {cell} to the list of cells in the opening paragraph, and update the "All N have been printed..." sentence{"" if printed else " (this cell has NOT been printed yet)"}.
-4. Tags: add {", ".join(tags)}.
-5. Before you click Publish, Save or Submit, stop and show me a summary of every change, and wait for my OK.
-6. Don't post any comments. I'll reply to requests myself; there's a draft reply in listing.md.
+{pic_plain}
 
-The folder paths above are local files. Use the file upload tool to attach them.
+3. Model description: add this row to the cell table: {cell} | {", ".join(alts) or "(blank)"} | {slot} | {n}
+   Also add {cell} to the list of cells in the opening paragraph, and update the "All N have been printed and fit-tested..." sentence: {count_note}.
+
+4. Tags: add {", ".join(tags)}.
+
+5. Before you click Publish, Save or Submit, stop and show me a summary of every change, and wait for my OK.
+
+6. Don't post any comments. I'll reply to requests myself.
+
+The paths above are local files. Use the file upload tool to attach them.
 """)
     return out, printed
 
