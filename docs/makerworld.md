@@ -86,7 +86,7 @@ Built with the rich-text editor: paragraphs, `h3` headings, bullet lists, bold, 
 1. **Opening line:** "Let me know if there's a battery size you need. I'll add it ASAP!"
 2. **Pitch paragraph:** button cells end up loose in a drawer; each sleeve drops into an AA or D slot and holds a stack of cells "like a sleeve of cookies". Lists all supported cells.
 3. **How it works** (h3): bullets for **tube** (fits the slot), **cartridge** (one pocket per cell, shelves so cells never touch), **cap** (snap-on, cell name in a second color, readable through the clear lid). Then: "To grab a cell: pull the sleeve out, tip out one cell, and put it all back."
-4. **Table:** Cell | Also sold as | Slot | Cells per sleeve (the live table as captured; from v2.11 it also has a **Printed** column, the same table as the README's)
+4. **Table:** Cell | Also sold as | Slot | Cells per sleeve (the live table as captured; since 2026-12-01 it also has a **Printed** column, the same table as the README's)
 
    | Cell | Also sold as | Slot | Cells per sleeve |
    |---|---|---|---|
@@ -146,6 +146,7 @@ e.g. `CR2032 sleeve v2.8 - 0.2mm, PLA, 2 colors`. Current version on all six: **
 | CR2450 sleeve v2.9 | D | 8 | ~57 min | 26 g + 1 g |
 | CR2016 sleeve v2.10 | D | 17 | ~1 h 2 min | 30 g + 1 g |
 | LR41 sleeve v2.11 | AA | 8 | ~30 min | 7 g + 1 g |
+| SR626 sleeve v2.11 | AA | 10 | ~30 min | 7 g + 1 g |
 
 ---
 
@@ -159,7 +160,7 @@ Chris only has to name the cell. Claude does steps 1–5; Chris (with Claude in 
 4. **Photos:** new cells use the `images/generic/` photos by default; Claude doesn't ask (Chris assumes he won't print them). If Chris later sends photos, they go in `images/<CELL>/` as `<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg` (resized to 2000 px) and the kit is rerun; that also flips the cell to ✅ in the Printed column.
 5. **Upload kit:** `python3 tools/makerworld_kit.py --dir build/ci-v<X.Y>/3mf <CELL>` updates the README cell table and writes `build/makerworld/<CELL>/`: `attach/` (every file to upload, in one flat folder), `listing.md` and `claude_in_chrome_prompt.md`. Claude in Chrome can't read files on the Mac, so Chris drags everything in `attach/` into its chat along with the prompt.
 6. **MakerWorld (Chris + Claude in Chrome):** paste the prompt. It edits the existing model: raw files (four STLs and the updated `.scad`), a new print profile from the `.3mf` with the kit's title, description and pictures, the whole description table (with the Printed column) and the fixed sentence under it, and the tags. Nothing is published without Chris's OK.
-   - After Publish, MakerWorld asks **"Did you change the model geometry of any object?"** (default "Yes, users must be notified", which sends a notice to everyone who uploaded print profiles). Answer **No** when a release only adds a cell. Answer Yes only if an existing sleeve's geometry changed, and ask Chris for the notice text. (CR2450, 2026-11-28: No. CR2016, 2026-11-29: No.)
+   - After Publish, MakerWorld asks **"Did you change the model geometry of any object?"** (default "Yes, users must be notified", which sends a notice to everyone who uploaded print profiles). Answer **No** when a release only adds a cell. Answer Yes only if an existing sleeve's geometry changed, and ask Chris for the notice text. (CR2450, 2026-11-28: No. CR2016, 2026-11-29: No. LR41 and SR626, 2026-12-01: No.)
 7. If the requester asked in the comments, Chris replies there (the kit drafts a reply).
 8. If the SCAD version changed, consider re-uploading the other profiles with the new version in their titles: run the kit with no cell names to build kits for every cell.
 
@@ -169,5 +170,5 @@ Chris only has to name the cell. Claude does steps 1–5; Chris (with Claude in 
 - @louis.arseneau remixed it with a small arrow showing which end opens, because cells spilled out when opening. (Possible design improvement: an orientation marker on the cap or tube.)
 - @user_1197352829 asked whether a **CR2450** would fit. It does: v2.9 adds a CR2450 sleeve (D slot, 8 cells, not printed yet, so it uses the generic photos). Its print profile was published on 2026-11-28 with Claude in Chrome, using the upload kit; the reply to the comment is Chris's to post.
 - **CR2016** (v2.10, D slot, 17 cells, generic photos) was added as a popular size; its print profile was published on 2026-11-29 with Claude in Chrome, using the upload kit.
-- **LR41** and **SR626 / 377** (v2.11, AA slot, 8 and 10 cells, generic photos) were requested. The LR41 profile was published on 2026-12-01.
+- **LR41** and **SR626 / 377** (v2.11, AA slot, 8 and 10 cells, generic photos) were requested. Both profiles were published on 2026-12-01. The SR626 upload also switched the live description table to the Printed column and the fixed note under it.
 - Stats at capture: 9 likes, 48 collections, 21 downloads, 23 customizations.
