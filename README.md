@@ -32,6 +32,8 @@ To use it, pull the sleeve out, tip out one cell and put it all back.
 | CR2025 | | D | 13 | Printed and confirmed |
 | CR2450 | | D | 8 | New in v2.9; same proven D tube, not printed yet |
 | CR2016 | | D | 17 | New in v2.10; same proven D tube, not printed yet |
+| LR41 | AG3, 392, 384, 192 | AA | 8 | New in v2.11; same proven AA tube, not printed yet |
+| SR626 | 377, 376, AG4, 177 | AA | 10 | New in v2.11; same proven AA tube, not printed yet |
 
 ### Download
 

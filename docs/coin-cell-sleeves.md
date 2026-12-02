@@ -1,6 +1,6 @@
 # Coin-cell sleeves: family overview (v2.10)
 
-Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/battery_daddy_coin_sleeve.scad), one parametric model for every cell. Set `cell = "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016"`. The cell count is worked out automatically from the target height; `n_override` forces a count. The design history of the earlier LR44-only model is in [`history/`](history/).
+Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/battery_daddy_coin_sleeve.scad), one parametric model for every cell. Set `cell = "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016" | "LR41" | "SR626"`. The cell count is worked out automatically from the target height; `n_override` forces a count. The design history of the earlier LR44-only model is in [`history/`](history/).
 
 **Print everything at 100%.** Files are named with their version, and tube objects carry their outside diameter in the name (e.g. `CR1620_tube_v2.10_OD32.97`).
 
@@ -10,6 +10,7 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 - **D sleeves are DONE** (v2.8): CR1620, CR2032 and CR2025 use a 32.968 OD tube; all three are printed and confirmed to work.
 - **v2.9 CR2450** uses the same proven D tube, head and cap; only the pockets are new. Not yet printed.
 - **v2.10 CR2016** (20 × 1.6, 17 cells) uses the same D tube, head and cap. Not yet printed.
+- **v2.11 LR41** (7.9 × 3.6, 8 cells) and **SR626 / 377** (6.8 × 2.6, 10 cells) use the same AA tube, head and cap. Not yet printed.
 
 ## Lessons
 - **Keep tube walls at 0.7 mm or more** (0.4 nozzle). A 0.708 wall prints true; 0.60 printed as about 0.80 and grew the OD by about 0.17.
@@ -50,8 +51,11 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 | CR2025 | 20.0 × 2.5 | D | 13 | 61.3 mm | CR / 2025, 7.2 mm | 10.4 |
 | CR2450 | 24.5 × 5.0 | D | 8 | 61.3 mm | CR / 2450, 7.2 mm | 5.9 |
 | CR2016 | 20.0 × 1.6 | D | 17 | 61.3 mm | CR / 2016, 7.2 mm | 10.4 |
+| LR41 / AG3 / 392 | 7.9 × 3.6 | AA | 8 | 50.3 mm | LR / 41, 5.0 mm | 4.2 |
+| SR626 / 377 / AG4 | 6.8 × 2.6 | AA | 10 | 50.3 mm | SR / 626, 3.9 mm | 5.3 |
 
 ## Change log
+- **v2.11:** Added LR41 and SR626 / 377 (AA slot, 8 and 10 cells). The existing sleeves are unchanged.
 - **v2.10:** Added CR2016 (D slot, 17 cells). The existing sleeves are unchanged.
 - **v2.9:** Added CR2450 (D slot, 8 cells). The existing sleeves are unchanged. A full D sleeve was printed and fits.
 - **v2.8:** The D tube OD went from 33.568 to 32.968 (fit-tested). The D tube ID, cartridge, head and snap moved in by 0.30 mm radius together; the wall (0.905) and the friction gap (0.229) are unchanged. The AA sleeves are unchanged, which was checked against the v2.6 meshes.
@@ -72,6 +76,8 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 - CR2032 / CR2025: standard 20 × 3.2 / 20 × 2.5
 - CR2450: standard 24.5 × 5.0 maximum
 - CR2016: standard 20.0 × 1.6 maximum (Energizer and Panasonic datasheets: 19.8–20.0 dia, 1.45–1.6 thick)
+- LR41 / 392 / AG3: IEC 7.9 × 3.6 maximum (Energizer 392/384 datasheet: 7.75–7.90 dia, 3.40–3.60 thick)
+- SR626 / 377 / AG4: IEC 6.8 × 2.6 maximum (Energizer 377/376 datasheet: 6.65–6.80 dia, 2.45–2.60 thick)
 
 ## Output files
 `tools/build_all.py` (and the release workflow) produces:
