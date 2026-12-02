@@ -74,8 +74,11 @@ def scad_presets():
 
 
 def scad_value(name, slot):
-    """`name = 1.2;` or `name = (slot=="D") ? 0.8 : 0.6;` from the .scad."""
+    """`name = 1.2;` or `name = S(aa, d, aaa, c);` from the .scad."""
     text = SCAD.read_text()
+    m = re.search(rf'\b{name}\s*=\s*S\(([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)\)', text)
+    if m:
+        return float(m.group(["AA", "D", "AAA", "C"].index(slot) + 1))
     m = re.search(rf'\b{name}\s*=\s*\(slot=="D"\)\s*\?\s*([\d.]+)\s*:\s*([\d.]+)', text)
     if m:
         return float(m.group(1) if slot == "D" else m.group(2))

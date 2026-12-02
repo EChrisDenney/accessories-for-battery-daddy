@@ -1,4 +1,7 @@
-// Battery Daddy coin-cell sleeve: generic, v2.11
+// Battery Daddy coin-cell sleeve: generic, v2.12
+// v2.12: AAA and C slots (slot_override), sized from standard cells and not fit-tested yet; part="fit_tube" makes
+//        bare test tubes (tube_od_delta, fit_notches). A size guard refuses cells too big for the slot.
+//        AA and D sleeves unchanged.
 // v2.11: added LR41 and SR626 (AA slot). No geometry changes to the existing sleeves.
 // v2.10: added CR2016 (D slot). No geometry changes to the existing sleeves.
 // v2.9: added CR2450 (D slot, 8 cells). No geometry changes to the existing sleeves.
@@ -29,9 +32,12 @@
 
 /* ---------- selection (override with -D) ---------- */
 cell = "LR44";          // "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016" | "LR41" | "SR626"
-part = "core";          // "core" | "tube" | "cap_body" | "cap_text" | "assembly"
+part = "core";          // "core" | "tube" | "cap_body" | "cap_text" | "assembly" | "fit_tube"
 n_override = 0;         // 0 = as many cells as fit under the lid
 print_orient = true;
+slot_override = "";     // "" = the preset's slot; "AAA" or "C" puts the cell in that slot size instead
+tube_od_delta = 0;      // fit-test tubes only: added to the tube OD (the wall thickness stays the same)
+fit_notches = 0;        // fit-test tubes only: notches in the top rim, to tell the sizes apart
 
 /* ---------- presets: [name, dia max, thick max, slot, line1, line2, label letter height] ---------- */
 presets = [
@@ -47,17 +53,25 @@ presets = [
     ["SR626",   6.8, 2.60, "AA", "SR", "626",  3.9]
 ];
 P = presets[search([cell], presets, 1, 0)[0]];
-cell_d = P[1]; cell_h = P[2]; slot = P[3];
-label_lines = [P[4], P[5]]; line_h = P[6]; line_gap = (slot=="D") ? 1.8 : 1.0; text_d = 0.6;
+cell_d = P[1]; cell_h = P[2]; base_slot = P[3];
+slot = (slot_override == "") ? base_slot : slot_override;
+// one value per slot: AA, D, AAA, C
+function S(aa, d, aaa, c, s=slot) = (s=="AA") ? aa : (s=="D") ? d : (s=="AAA") ? aaa : c;
 
 /* ---------- Battery Daddy slots ---------- */
-slot_d     = (slot=="D") ? 34.2 : 14.9;      // nominal slot size; used for the cap only (cap sits above the slot)
-target_h   = (slot=="D") ? 61.3 : 50.3;      // total assembly height = battery height (D 61.5 / AA 50.5 max) - 0.2
+// AA and D are tuned on real prints. AAA and C (v2.12) are first guesses from standard cell sizes
+// (AAA 10.5 x 44.5, C 26.2 x 50.0) with the AA / D wall and friction gap; fit-test them before trusting them.
+slot_d     = S(14.9, 34.2, 10.9, 26.2);      // nominal slot size; used for the cap only (cap sits above the slot)
+target_h   = S(50.3, 61.3, 44.3, 49.8);      // total assembly height = battery height (D 61.5 / AA 50.5 max) - 0.2
 // Tube: tuned on real prints (v2.3 tube printed at XY 101% AA / 100.5% D gave the right cartridge friction)
-R_in       = (slot=="D") ? 15.579 : 6.407;   // tube ID 31.158 / 12.814
-R_out      = (slot=="D") ? 16.484 : 7.115;   // tube OD 32.968 (fit-tested) / 14.23 (prints ~14.20)
-wall       = R_out - R_in;                   // 0.905 / 0.708 (>= 0.7 so the slicer prints it true)
-core_r     = (slot=="D") ? 15.35 : 6.1925;   // cartridge body (gap to tube 0.229 / 0.2145 mm = tuned friction)
+R_in       = S(6.407, 15.579, 4.407, 11.895) + tube_od_delta/2;  // tube ID 12.814 / 31.158 / 8.814 / 23.79
+R_out      = S(7.115, 16.484, 5.115, 12.800) + tube_od_delta/2;  // tube OD 14.23 (prints ~14.20) / 32.968 (fit-tested) / 10.23 / 25.6
+wall       = R_out - R_in;                   // 0.708 / 0.905 / 0.708 / 0.905 (>= 0.7 so the slicer prints it true)
+core_r     = S(6.1925, 15.35, 4.1925, 11.666); // cartridge body (gap to tube 0.2145 / 0.229 mm = tuned friction)
+
+// Label: the preset's letter height is for its own slot's cap; other slots scale it with the cap.
+lscale = slot_d / S(14.9, 34.2, 10.9, 26.2, base_slot);
+label_lines = [P[4], P[5]]; line_h = P[6]*lscale; line_gap = S(1.0, 1.8, 1.0, 1.8, base_slot)*lscale; text_d = 0.6;
 
 /* ---------- pockets ---------- */
 pocket_r = cell_d/2 + 0.15;
@@ -66,11 +80,15 @@ shelf    = 1.2; base_h = 1.8; top_min = 0.8;     // top_h (solid section under t
 base_r   = core_r;           // bottom disc: full cartridge diameter (v2.3)
 base_ch  = 0.5;              // lead-in chamfer on the bottom edge
 // LR44 keeps its v1.3 values; smaller cells sit forward so the back spine is thick
-e        = (cell=="LR44") ? 0.5 : core_r - pocket_r;
-rail_max = (cell=="LR44") ? 72 : 180;        // 180 = walls wrap right up to the exit path
-shelf_front = (cell=="LR44") ? 2.5 : e + 0.17*cell_d;
+lr44_aa  = (cell=="LR44" && slot=="AA");
+e        = lr44_aa ? 0.5 : core_r - pocket_r;
+rail_max = lr44_aa ? 72 : 180;               // 180 = walls wrap right up to the exit path
+shelf_front = lr44_aa ? 2.5 : e + 0.17*cell_d;
 flat_y   = -(core_r - 0.15);                 // print flat on the back
-floor_h  = (slot=="D") ? 0.8 : 0.6; floor_gap = 0.2;
+floor_h  = S(0.6, 0.8, 0.6, 0.8); floor_gap = 0.2;
+spine_back = core_r - (pocket_r - e);
+assert(part=="fit_tube" || spine_back >= 1.0,
+       str(cell, " doesn't fit a ", slot, " slot: back spine would be ", spine_back, " mm (needs 1.0 or more)"));
 
 /* ---------- snap joint (scaled from the tube) ---------- */
 head_r   = core_r + 0.40;  // 6.5925 / 15.75; rests on the tube rim (overlap 0.1855 / 0.171)
@@ -81,7 +99,7 @@ skirt_ri = head_r + 0.10;
 skirt_gap = 0.1;
 bead_r   = head_r - 0.15;  // 0.15 mm snap interference
 face_t   = 1.2;
-slits    = (slot=="D") ? 6 : 4; slit_w = 0.8;
+slits    = S(4, 6, 4, 6); slit_w = 0.8;
 
 fixed_h = floor_h + floor_gap + base_h + top_min + head_h + face_t;
 n_fit   = floor((target_h - fixed_h + shelf) / (pocket_h + shelf));
@@ -94,7 +112,7 @@ tube_h   = floor_h + floor_gap + core_top;
 total_h  = tube_h + head_h + face_t;
 skirt_h  = head_h - skirt_gap;
 
-$fn = (slot=="D") ? 180 : 120;
+$fn = S(120, 180, 120, 180);
 
 /* ---------- cartridge ---------- */
 module pocket_cut2d() {
@@ -146,6 +164,15 @@ module tube() {
     }
 }
 
+// Bare tube for checking the fit in a slot; notches in the top rim tell the sizes apart.
+module fit_tube() {
+    difference() {
+        tube();
+        for (k=[0:max(fit_notches,1)-1]) if (fit_notches > 0) rotate(k*30)
+            translate([R_in-0.5, -0.75, tube_h-1.5]) cube([wall+1, 1.5, 2]);
+    }
+}
+
 /* ---------- cap (z = 0 at skirt bottom) ---------- */
 module cap_solid() {
     bz = groove_z0 + 0.1 - skirt_gap;
@@ -178,11 +205,12 @@ module assembly() {
 module print_core() { translate([0,0,-flat_y]) rotate([90,0,0]) core(); }
 module print_cap()  { translate([0,0,skirt_h+face_t]) rotate([180,0,0]) children(); }
 
-echo(str("CELL=", cell, " N=", n, " TOTAL_HEIGHT=", total_h, " LIMIT=", max_height,
-         " E=", e, " SPINE_BACK=", core_r-(pocket_r-e), " CELL_FRONT_GAP=", R_in-(e+cell_d/2)));
+echo(str("CELL=", cell, " SLOT=", slot, " TUBE_OD=", 2*R_out, " N=", n, " TOTAL_HEIGHT=", total_h, " LIMIT=", max_height,
+         " E=", e, " SPINE_BACK=", spine_back, " CELL_FRONT_GAP=", R_in-(e+cell_d/2)));
 
 if (part=="core")          { if (print_orient) print_core(); else core(); }
 else if (part=="tube")     tube();
+else if (part=="fit_tube") fit_tube();
 else if (part=="cap_body") { if (print_orient) print_cap() cap_body(); else cap_body(); }
 else if (part=="cap_text") { if (print_orient) print_cap() cap_text(); else cap_text(); }
 else if (part=="assembly") assembly();
