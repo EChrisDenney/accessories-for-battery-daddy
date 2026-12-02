@@ -87,8 +87,9 @@ shelf_front = lr44_aa ? 2.5 : e + 0.17*cell_d;
 flat_y   = -(core_r - 0.15);                 // print flat on the back
 floor_h  = S(0.6, 0.8, 0.6, 0.8); floor_gap = 0.2;
 spine_back = core_r - (pocket_r - e);
-assert(part=="fit_tube" || spine_back >= 1.0,
-       str(cell, " doesn't fit a ", slot, " slot: back spine would be ", spine_back, " mm (needs 1.0 or more)"));
+// (the LR44's proven AA design has its own 0.74 mm spine with walls to 72 deg)
+assert(part=="fit_tube" || lr44_aa || spine_back >= 1.0,
+       str(cell, " doesn't fit the ", slot, " slot: back spine would be ", spine_back, " mm (needs 1.0 or more)"));
 
 /* ---------- snap joint (scaled from the tube) ---------- */
 head_r   = core_r + 0.40;  // 6.5925 / 15.75; rests on the tube rim (overlap 0.1855 / 0.171)

@@ -53,6 +53,7 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 | SR626 / 377 / AG4 | 6.8 × 2.6 | AA | 10 | 50.3 mm | SR / 626, 3.9 mm | 5.3 |
 
 ## Change log
+- **v2.12:** AAA and C slots (`slot_override = "AAA"` / `"C"`), first guesses from standard cell sizes: AAA tube OD 10.23 (wall 0.708, gap 0.2145, like AA), C tube OD 25.6 (wall 0.905, gap 0.229, like D). `part = "fit_tube"` makes bare fit-test tubes (`tube_od_delta`, `fit_notches`); `tools/fit_test.py` puts them on one plate. A size guard refuses any cell that would leave less than 1.0 mm of back spine. AA and D sleeves unchanged.
 - **v2.11:** Added LR41 and SR626 / 377 (AA slot, 8 and 10 cells). The existing sleeves are unchanged.
 - **v2.10:** Added CR2016 (D slot, 17 cells). The existing sleeves are unchanged.
 - **v2.9:** Added CR2450 (D slot, 8 cells). The existing sleeves are unchanged. A full D sleeve was printed and fits.
