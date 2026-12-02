@@ -30,9 +30,9 @@ Do the whole thing with as few questions as possible, following `docs/makerworld
 - License split: designs are CC BY-SA 4.0 (`LICENSE`); `tools/*.py` are MIT (`tools/LICENSE`). Keep the Ontel trademark disclaimer in the README.
 
 ## AAA and C slots (in progress, v2.12)
-- Chris asked (2026-12-01) for AAA sleeves for the cells that fit well (LR621, SR626) and C sleeves for cells too wide for AA (CR1620, CR2016, CR2025, CR2032). The `.scad` has `slot_override = "AAA" | "C"` with first-guess tubes (AAA OD 10.23, C OD 25.6); none of it is fit-tested yet.
-- Chris is printing the fit-test tubes from `tools/fit_test.py` first (AAA 9.93/10.13/10.33/10.53, C 24.8/25.2/25.6/26.0, 1–4 rim notches). When he says which fits, move that slot's tube ID, cartridge, head and snap together (same wall and friction gap), then add the sleeves to the build and the kit.
-- AAA is tight: with OD 10.23 the 6.8 mm cells leave a 1.3 mm back spine; a smaller tube may rule them out. LR41, LR754 and LR44 don't fit AAA; CR2450 doesn't fit C.
+- Chris asked (2026-12-01) for AAA sleeves for the cells that fit well (LR621, SR626) and C sleeves for cells too wide for AA (CR1620, CR2016, CR2025, CR2032). The `.scad` has `slot_override = "AAA" | "C"` with fit-tested tubes: **C OD 25.2** (round 1, perfect) and AAA OD 10.53 for now.
+- Fit tests from `tools/fit_test.py`. Round 1 (AAA 9.93–10.53, C 24.8–26.0, 1–4 rim notches): C 25.2 perfect, AAA 10.53 (the largest) very good. Round 2: AAA 10.73 (5 notches) and 10.93 (6). When Chris picks the AAA size, move its tube ID, cartridge, head and snap together (same wall and friction gap), then add the sleeves to the build and the kit.
+- AAA is tight: at OD 10.53 the 6.8 mm cells leave a 1.6 mm back spine. LR41, LR754 and LR44 don't fit AAA; CR2450 doesn't fit C.
 
 ## Ideas / backlog
 - More cells: 9V-slot versions (9V slot not measured yet)

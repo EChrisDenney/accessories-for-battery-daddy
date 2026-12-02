@@ -26,10 +26,12 @@ SCAD = ROOT / "coin-cell-sleeve" / "battery_daddy_coin_sleeve.scad"
 OUT = ROOT / "build" / "fit_test"
 OPENSCAD = os.environ.get("OPENSCAD", "openscad")
 
-# slot -> (first-guess tube OD in the .scad, OD offsets to print). Any preset cell works for a bare tube.
+# slot -> (tube OD in the .scad, [(OD offset, rim notches), ...]). Any preset cell works for a bare tube.
+# Round 1 (2026-12-01): AAA 9.93/10.13/10.33/10.53 (1-4 notches), C 24.8/25.2/25.6/26.0 (1-4).
+#   C 25.2 was perfect; AAA 10.53 very good, with room to go bigger.
+# Round 2: two larger AAA tubes, numbered on from round 1.
 FIT_TESTS = {
-    "AAA": (10.23, [-0.30, -0.10, 0.10, 0.30]),   # 9.93 / 10.13 / 10.33 / 10.53
-    "C":   (25.60, [-0.80, -0.40, 0.00, 0.40]),   # 24.8 / 25.2 / 25.6 / 26.0
+    "AAA": (10.53, [(0.20, 5), (0.40, 6)]),   # 10.73 / 10.93
 }
 # Sleeves planned for the new slots (cell, slot); checked here, built for real once the fit is known.
 PLANNED = [("LR621", "AAA"), ("SR626", "AAA"),
@@ -56,11 +58,11 @@ def main():
     v = version()
     problems, plate = [], []
     for row, (slot, (od, deltas)) in enumerate(FIT_TESTS.items()):
-        for i, d in enumerate(deltas):
+        for i, (d, notches) in enumerate(deltas):
             want = round(od + d, 2)
-            name = f"fit_test_{slot}_tube_OD{want:.2f}_{i + 1}notch"
+            name = f"fit_test_{slot}_tube_OD{want:.2f}_{notches}notch"
             mesh, _ = render(OUT / "stl" / f"{name}.stl", cell="SR626", slot_override=slot,
-                             part="fit_tube", tube_od_delta=d, fit_notches=i + 1)
+                             part="fit_tube", tube_od_delta=d, fit_notches=notches)
             if not mesh.is_watertight:
                 problems.append(f"{name}: not watertight")
             if abs(mesh.extents[0] - want) > 0.02:
