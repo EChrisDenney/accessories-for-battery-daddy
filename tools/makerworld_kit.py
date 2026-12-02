@@ -10,9 +10,14 @@ For each cell it writes build/makerworld/<CELL>/ with:
                                                tags, stats and a draft reply to the requester
     claude_in_chrome_prompt.md                 paste this into Claude in Chrome to do the upload
 
+It also keeps the cell table in README.md up to date (between the cell-table markers). A cell counts as
+printed when images/<CELL>/ has its two photos; that drives the table's Printed column, the pictures and
+the wording. `--readme` updates the README table without building any kits.
+
 Usage:
     python3 tools/makerworld_kit.py --dir build/ci-v2.9/3mf CR2450
     python3 tools/makerworld_kit.py --dir build/ci-v2.9/3mf          # every cell
+    python3 tools/makerworld_kit.py --readme                          # just the README table
 
 Run tools/bambu_export.py first so the _bs.3mf exists. The STLs come from <dir>/../stl/ or <dir>/../stl.zip.
 
@@ -116,6 +121,35 @@ def pictures_for(cell):
     return sorted((ROOT / "images" / "generic").glob("*.jpg")), False
 
 
+PRINTED_NOTE = ("✅ = printed and fit-tested in a real Battery Daddy case. The others use the same proven tube "
+                "and cap, but I haven't printed them myself. Each cell has its own print profile.")
+TABLE_START, TABLE_END = "<!-- cell-table: made by tools/makerworld_kit.py -->", "<!-- /cell-table -->"
+
+
+def cell_rows():
+    """Every cell, in CELLS order: (cell, other names, slot, cells per sleeve, printed)."""
+    return [(c, ", ".join(ALT_NAMES[c]), s, cells_per_sleeve(c), pictures_for(c)[1]) for c, s in CELLS.items()]
+
+
+def cell_table():
+    lines = ["| Cell | Also sold as | Slot | Cells per sleeve | Printed |", "|---|---|---|---|---|"]
+    lines += [f"| {c} | {a} | {s} | {n} | {'✅ Yes' if p else 'Not yet'} |" for c, a, s, n, p in cell_rows()]
+    return "\n".join(lines)
+
+
+def update_readme():
+    readme = ROOT / "README.md"
+    text = readme.read_text()
+    if TABLE_START not in text or TABLE_END not in text:
+        sys.exit(f"README.md is missing the {TABLE_START} / {TABLE_END} markers")
+    head, rest = text.split(TABLE_START, 1)
+    _, tail = rest.split(TABLE_END, 1)
+    new = f"{head}{TABLE_START}\n{cell_table()}\n\n{PRINTED_NOTE}\n{TABLE_END}{tail}"
+    if new != text:
+        readme.write_text(new)
+        print("README.md: cell table updated")
+
+
 def find_stls(folder, cell, out):
     stl_dir = folder.parent / "stl"
     stl_zip = folder.parent / "stl.zip"
@@ -165,7 +199,8 @@ def kit(cell, folder, v):
     if not printed:
         desc += "\n- Not printed by me yet (I don't have these cells); it uses the same proven tube as the other " \
                 f"{slot} sleeves. Photos show a sleeve of the same design."
-    row = f"| {cell} | {', '.join(alts)} | {slot} | {n} |"
+    table = cell_table()
+    all_cells = ", ".join(CELLS)
     tags = [cell.lower()] + [a.lower() for a in alts if not a.isdigit()]
     pictures = sorted(f for f in att.iterdir() if f.name[:2].isdigit())
     raw = sorted(f for f in att.iterdir() if f.suffix in (".stl", ".scad"))
@@ -199,12 +234,15 @@ Photos: {"real photos of this cell's sleeve" if printed else "GENERIC photos (no
 **Raw model files to add** (replace the `.scad` with this newer one):
 {raw_lines}
 
-**Description table row:**
+**Description table** (the whole table, with the {cell} row and the Printed column):
 ```
-{row}
+{table}
 ```
-Also add {cell} to the cell list in the pitch paragraph, and update the "All N have been printed..." line
-{"(this cell counts as printed)" if printed else "(say this one hasn't been printed yet)"}.
+The sentence under the table, word for word:
+```
+{PRINTED_NOTE}
+```
+The pitch paragraph lists every cell: {all_cells}.
 
 **Tags to add:** {", ".join(f"`{t}`" for t in tags)}
 
@@ -222,8 +260,6 @@ Also add {cell} to the cell list in the pitch paragraph, and update the "All N h
     raw_plain = "\n".join(f"   - {f.name}" for f in raw)
     pic_plain = "\n".join(f"     - {f.name}" for f in pictures)
     n_files = len(list(att.iterdir()))
-    count_note = ("count this cell as printed and fit-tested" if printed else
-                  f"say the other sleeves have been printed and fit-tested, and the {cell} hasn't been printed yet")
     (out / "claude_in_chrome_prompt.md").write_text(f"""Please help me add a new print profile to my existing MakerWorld model. I'm signed in as EChrisDenney.
 
 Model: {MODEL_URL}
@@ -241,8 +277,12 @@ Do this by editing the existing model. Don't create a new model.
    - Pictures, in this order. The profile form has no real-life photo option; that's fine, leave them as ordinary pictures. Don't add them to the model's gallery or real-life photos on the Edit Model page:
 {pic_plain}
 
-3. Model description: add this row to the cell table: {cell} | {", ".join(alts) or "(blank)"} | {slot} | {n}
-   Also add {cell} to the list of cells in the opening paragraph, and update the "All N have been printed and fit-tested..." sentence: {count_note}.
+3. Model description:
+   - Make the cell table match this one exactly. It adds the {cell} row and has a "Printed" column; if the live table doesn't have that column yet, add it. Leave "Also sold as" cells blank where this shows nothing.
+{ind(table, 5)}
+   - The sentence right under the table must read exactly (replace whatever is there now, such as "All N have been printed and fit-tested..."):
+     {PRINTED_NOTE}
+   - Make sure the cell list in the opening paragraph names every cell: {all_cells}.
 
 4. Tags: add {", ".join(tags)}.
 
@@ -260,10 +300,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("cells", nargs="*", help="cells (default: all)")
     ap.add_argument("--dir", default=str(ROOT / "build" / "3mf"), help="folder with the _bs.3mf files")
+    ap.add_argument("--readme", action="store_true", help="only update the README cell table")
     args = ap.parse_args()
     missing = [c for c in CELLS if c not in ALT_NAMES]
     if missing:
         sys.exit(f"Add {missing} to ALT_NAMES in tools/makerworld_kit.py (use [] if it has no other names).")
+    update_readme()
+    if args.readme:
+        return
     cells = args.cells or list(CELLS)
     unknown = [c for c in cells if c not in CELLS]
     if unknown:

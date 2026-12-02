@@ -8,9 +8,7 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 - **AA sleeves are DONE** (v2.6): LR44, LR621 and LR754 are printed and confirmed to fit perfectly.
 - **D fit test:** of the test cups at 33.37 / 33.17 / 32.97 / 32.77 OD, **32.97 was perfect**. The Battery Daddy D slots seem to taper, narrower at the bottom.
 - **D sleeves are DONE** (v2.8): CR1620, CR2032 and CR2025 use a 32.968 OD tube; all three are printed and confirmed to work.
-- **v2.9 CR2450** uses the same proven D tube, head and cap; only the pockets are new. Not yet printed.
-- **v2.10 CR2016** (20 × 1.6, 17 cells) uses the same D tube, head and cap. Not yet printed.
-- **v2.11 LR41** (7.9 × 3.6, 8 cells) and **SR626 / 377** (6.8 × 2.6, 10 cells) use the same AA tube, head and cap. Not yet printed.
+- **Cells added later** (CR2450, CR2016, LR41, SR626 and any new ones) reuse the proven AA or D tube, head and cap; only the pockets are new. Which ones have been printed is in the **Printed** column of the README cell table.
 
 ## Lessons
 - **Keep tube walls at 0.7 mm or more** (0.4 nozzle). A 0.708 wall prints true; 0.60 printed as about 0.80 and grew the OD by about 0.17.
