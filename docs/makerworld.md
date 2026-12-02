@@ -86,7 +86,7 @@ Built with the rich-text editor: paragraphs, `h3` headings, bullet lists, bold, 
 1. **Opening line:** "Let me know if there's a battery size you need. I'll add it ASAP!"
 2. **Pitch paragraph:** button cells end up loose in a drawer; each sleeve drops into an AA or D slot and holds a stack of cells "like a sleeve of cookies". Lists all supported cells.
 3. **How it works** (h3): bullets for **tube** (fits the slot), **cartridge** (one pocket per cell, shelves so cells never touch), **cap** (snap-on, cell name in a second color, readable through the clear lid). Then: "To grab a cell: pull the sleeve out, tip out one cell, and put it all back."
-4. **Table:** Cell | Also sold as | Slot | Cells per sleeve
+4. **Table:** Cell | Also sold as | Slot | Cells per sleeve (the live table as captured; from v2.11 it also has a **Printed** column, the same table as the README's)
 
    | Cell | Also sold as | Slot | Cells per sleeve |
    |---|---|---|---|
@@ -97,7 +97,7 @@ Built with the rich-text editor: paragraphs, `h3` headings, bullet lists, bold, 
    | CR2032 | | D | 11 |
    | CR2025 | | D | 13 |
 
-   Followed by: "All six have been printed and fit-tested in a real Battery Daddy case. Each cell has its own print profile."
+   Followed by (as captured): "All six have been printed and fit-tested in a real Battery Daddy case. Each cell has its own print profile." From the SR626 upload on, this is a fixed sentence that never needs editing: "✅ = printed and fit-tested in a real Battery Daddy case. The others use the same proven tube and cap, but I haven't printed them myself. Each cell has its own print profile."
 5. **Printing tips** (h3): 100% scale (fit is tuned on real prints); 0.4 mm nozzle, PLA fine; orientation (tube upright, cartridge on its flat back with a brim, cap face-down); single-color printers pause at the label layer or print the cap in one color; don't let the slicer "fix" thin walls (tube wall is 0.7 mm on purpose).
 6. **Fit notes** (h3): slots vary a little and narrow toward the bottom; tube OD is 14.23 mm (AA) and 32.97 mm (D), tuned on a Bambu X1C; if tight/loose, see the GitHub repo for how the fit was tuned.
 7. **Customize it** (h3): everything comes from one parametric OpenSCAD file, included in the raw files with plain STLs; link to `github.com/EChrisDenney/accessories-for-battery-daddy`.
@@ -145,6 +145,7 @@ e.g. `CR2032 sleeve v2.8 - 0.2mm, PLA, 2 colors`. Current version on all six: **
 | CR2025 sleeve v2.8 | D | 13 | ~1 h 6 min | 28 g + 1 g |
 | CR2450 sleeve v2.9 | D | 8 | ~57 min | 26 g + 1 g |
 | CR2016 sleeve v2.10 | D | 17 | ~1 h 2 min | 30 g + 1 g |
+| LR41 sleeve v2.11 | AA | 8 | ~30 min | 7 g + 1 g |
 
 ---
 
@@ -152,12 +153,12 @@ e.g. `CR2032 sleeve v2.8 - 0.2mm, PLA, 2 colors`. Current version on all six: **
 
 Chris only has to name the cell. Claude does steps 1–5; Chris (with Claude in Chrome) does 6–7.
 
-1. **Model:** add the cell to `presets` in the `.scad` (max diameter × max thickness from a datasheet, slot, label) and to `CELLS` in `tools/build_all.py`; add its alternate names to `ALT_NAMES` in `tools/makerworld_kit.py`. Bump the version, add change-log lines, update the README and `docs/coin-cell-sleeves.md` tables.
+1. **Model:** add the cell to `presets` in the `.scad` (max diameter × max thickness from a datasheet, slot, label) and to `CELLS` in `tools/build_all.py`; add its alternate names to `ALT_NAMES` in `tools/makerworld_kit.py`. Bump the version, add change-log lines, update the `docs/coin-cell-sleeves.md` table. The README cell table is written by `makerworld_kit.py` (step 5).
 2. **Build:** push a branch and run the GitHub Actions build (OpenSCAD isn't installed locally), then download the `sleeves` artifact into `build/ci-v<X.Y>/`.
 3. **Bambu Studio project:** `python3 tools/bambu_export.py --dir build/ci-v<X.Y>/3mf <CELL>`.
-4. **Photos:** new cells use the `images/generic/` photos by default; Claude doesn't ask (Chris assumes he won't print them). If Chris later sends photos, they go in `images/<CELL>/` as `<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg` (resized to 2000 px) and the kit is rerun.
-5. **Upload kit:** `python3 tools/makerworld_kit.py --dir build/ci-v<X.Y>/3mf <CELL>` writes `build/makerworld/<CELL>/`: `attach/` (every file to upload, in one flat folder), `listing.md` and `claude_in_chrome_prompt.md`. Claude in Chrome can't read files on the Mac, so Chris drags everything in `attach/` into its chat along with the prompt.
-6. **MakerWorld (Chris + Claude in Chrome):** paste the prompt. It edits the existing model: raw files (four STLs and the updated `.scad`), a new print profile from the `.3mf` with the kit's title, description and pictures, the description table row and cell count, and the tags. Nothing is published without Chris's OK.
+4. **Photos:** new cells use the `images/generic/` photos by default; Claude doesn't ask (Chris assumes he won't print them). If Chris later sends photos, they go in `images/<CELL>/` as `<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg` (resized to 2000 px) and the kit is rerun; that also flips the cell to ✅ in the Printed column.
+5. **Upload kit:** `python3 tools/makerworld_kit.py --dir build/ci-v<X.Y>/3mf <CELL>` updates the README cell table and writes `build/makerworld/<CELL>/`: `attach/` (every file to upload, in one flat folder), `listing.md` and `claude_in_chrome_prompt.md`. Claude in Chrome can't read files on the Mac, so Chris drags everything in `attach/` into its chat along with the prompt.
+6. **MakerWorld (Chris + Claude in Chrome):** paste the prompt. It edits the existing model: raw files (four STLs and the updated `.scad`), a new print profile from the `.3mf` with the kit's title, description and pictures, the whole description table (with the Printed column) and the fixed sentence under it, and the tags. Nothing is published without Chris's OK.
    - After Publish, MakerWorld asks **"Did you change the model geometry of any object?"** (default "Yes, users must be notified", which sends a notice to everyone who uploaded print profiles). Answer **No** when a release only adds a cell. Answer Yes only if an existing sleeve's geometry changed, and ask Chris for the notice text. (CR2450, 2026-11-28: No. CR2016, 2026-11-29: No.)
 7. If the requester asked in the comments, Chris replies there (the kit drafts a reply).
 8. If the SCAD version changed, consider re-uploading the other profiles with the new version in their titles: run the kit with no cell names to build kits for every cell.
@@ -168,4 +169,5 @@ Chris only has to name the cell. Claude does steps 1–5; Chris (with Claude in 
 - @louis.arseneau remixed it with a small arrow showing which end opens, because cells spilled out when opening. (Possible design improvement: an orientation marker on the cap or tube.)
 - @user_1197352829 asked whether a **CR2450** would fit. It does: v2.9 adds a CR2450 sleeve (D slot, 8 cells, not printed yet, so it uses the generic photos). Its print profile was published on 2026-11-28 with Claude in Chrome, using the upload kit; the reply to the comment is Chris's to post.
 - **CR2016** (v2.10, D slot, 17 cells, generic photos) was added as a popular size; its print profile was published on 2026-11-29 with Claude in Chrome, using the upload kit.
+- **LR41** and **SR626 / 377** (v2.11, AA slot, 8 and 10 cells, generic photos) were requested. The LR41 profile was published on 2026-12-01.
 - Stats at capture: 9 likes, 48 collections, 21 downloads, 23 customizations.

@@ -15,8 +15,8 @@ Photos of the printed sleeves, used in the README and on MakerWorld (one print p
 Every new cell follows the same pattern:
 
 1. **Printed:** take two photos like the others: the labelled cap in its slot (`<CELL>_in_case.jpg`) and the loaded cartridge out of its tube (`<CELL>_cartridge.jpg`). Put them in `images/<CELL>/`.
-2. **Not printed** (the default for new cells; Chris usually has no cells on hand): use the two `generic/` photos for that cell's MakerWorld profile and list it below.
+2. **Not printed** (the default for new cells; Chris usually has no cells on hand): leave `images/<CELL>/` empty and the kit uses the two `generic/` photos for that cell's MakerWorld profile.
 
-Cells using the generic photos: **CR2450**, **CR2016**, **LR41**, **SR626**.
+Whether a cell has its own photos is also what decides **Printed** in the README cell table (`tools/makerworld_kit.py` writes that table), so adding the two photos is all it takes to mark a cell as printed.
 
 Photos are resized to 2000 px on the long side (about 0.6 MB each) to keep the repository small. Full-size originals are kept outside the repo.
