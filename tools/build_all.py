@@ -27,8 +27,11 @@ CELLS = {  # cell -> slot (must match the presets in the .scad)
     "LR44": "AA", "LR621": "AA", "LR754": "AA",
     "CR1620": "D", "CR2032": "D", "CR2025": "D", "CR2450": "D", "CR2016": "D",
     "LR41": "AA", "SR626": "AA",
+    # cells in a slot other than their preset's: <CELL>_<SLOT> (rendered with slot_override)
+    "LR621_AAA": "AAA", "SR626_AAA": "AAA",
+    "CR1620_C": "C", "CR2016_C": "C", "CR2025_C": "C", "CR2032_C": "C",
 }
-TUBE_OD = {"AA": "14.23", "D": "32.97"}  # goes into the tube object name
+TUBE_OD = {"AA": "14.23", "D": "32.97", "AAA": "10.73", "C": "25.20"}  # goes into the tube object name
 PARTS = ["core", "tube", "cap_body", "cap_text"]
 
 
@@ -42,7 +45,9 @@ def version():
 def render(cell, part):
     stl = OUT / "stl" / f"{cell}_{part}.stl"
     stl.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [OPENSCAD, "-o", str(stl), "-D", f'cell="{cell}"', "-D", f'part="{part}"', str(SCAD)]
+    base, _, override = cell.partition("_")
+    cmd = [OPENSCAD, "-o", str(stl), "-D", f'cell="{base}"', "-D", f'part="{part}"',
+           "-D", f'slot_override="{override}"', str(SCAD)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0 or not stl.exists():
         sys.exit(f"OpenSCAD failed for {cell} {part}:\n{r.stderr}")

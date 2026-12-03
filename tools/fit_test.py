@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Fit-test tubes for new Battery Daddy slots, plus a dry run of the sleeves planned for them.
+"""Fit-test tubes for new Battery Daddy slots.
 
 For each slot in FIT_TESTS it renders bare tubes (part="fit_tube") at a few outside diameters, each with
 1, 2, 3... notches in the top rim, and puts them all on one plate:
     build/fit_test/BatteryDaddy_fit_test_<slots>_v<X.Y>.3mf     (plus the STLs in build/fit_test/stl/)
 Print the tubes upright at 100%, try them in several slots, and note which notch count fits best.
 
-It also renders every sleeve in PLANNED (cartridge and cap) with the slot's first-guess tube and checks
-the meshes, so the .scad is known to work for those cells before the fit test comes back.
+Not part of CI: run it (or add a CI step) when a new slot needs fitting, e.g. 9V.
 
 Usage:  python3 tools/fit_test.py        (needs what build_all.py needs: OpenSCAD and trimesh)
 
@@ -29,13 +28,10 @@ OPENSCAD = os.environ.get("OPENSCAD", "openscad")
 # slot -> (tube OD in the .scad, [(OD offset, rim notches), ...]). Any preset cell works for a bare tube.
 # Round 1 (2026-12-01): AAA 9.93/10.13/10.33/10.53 (1-4 notches), C 24.8/25.2/25.6/26.0 (1-4).
 #   C 25.2 was perfect; AAA 10.53 very good, with room to go bigger.
-# Round 2: two larger AAA tubes, numbered on from round 1.
+# Round 2 (2026-12-02): AAA 10.73 (5 notches) perfect, 10.93 (6) too large. Both slots now set in the .scad.
 FIT_TESTS = {
     "AAA": (10.53, [(0.20, 5), (0.40, 6)]),   # 10.73 / 10.93
 }
-# Sleeves planned for the new slots (cell, slot); checked here, built for real once the fit is known.
-PLANNED = [("LR621", "AAA"), ("SR626", "AAA"),
-           ("CR1620", "C"), ("CR2016", "C"), ("CR2025", "C"), ("CR2032", "C")]
 
 
 def version():
@@ -71,23 +67,10 @@ def main():
             plate.append((name, 60 + i * 40, 90 + row * 70, [(name, OUT / "stl" / f"{name}.stl", 1)]))
     build(str(OUT / f"BatteryDaddy_fit_test_{'_'.join(FIT_TESTS)}_v{v}.3mf"), plate)
 
-    print("\nPlanned sleeves (first-guess tubes):")
-    for cell, slot in PLANNED:
-        info = ""
-        for part in ["core", "cap_body", "cap_text"]:
-            mesh, echo = render(OUT / "planned" / f"{cell}_{slot}_{part}.stl",
-                                cell=cell, slot_override=slot, part=part)
-            info = echo or info
-            if not mesh.is_watertight:
-                problems.append(f"{cell} in {slot} {part}: not watertight")
-            if part == "core" and len(mesh.split(only_watertight=False)) != 1:
-                problems.append(f"{cell} in {slot} cartridge: not a single body")
-        print(f"  {info}")
-
     if problems:
         print("\nPROBLEMS:\n  " + "\n  ".join(problems))
         sys.exit(1)
-    print(f"\nOK: fit-test plate and {len(PLANNED)} planned sleeves in {OUT.relative_to(ROOT)}/")
+    print(f"\nOK: fit-test plate in {OUT.relative_to(ROOT)}/")
 
 
 if __name__ == "__main__":

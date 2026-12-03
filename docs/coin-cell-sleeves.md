@@ -6,9 +6,10 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 
 **Status (2026-11-28):**
 - **AA sleeves are DONE** (v2.6): LR44, LR621 and LR754 are printed and confirmed to fit perfectly.
+- **AAA and C fit tests** (v2.12): bare tubes with 1–6 rim notches. C: 24.8 / **25.2** / 25.6 / 26.0, and 25.2 was perfect. AAA: 9.93 / 10.13 / 10.33 / 10.53 / **10.73** / 10.93; 10.53 was very good, 10.73 perfect and 10.93 too large.
 - **D fit test:** of the test cups at 33.37 / 33.17 / 32.97 / 32.77 OD, **32.97 was perfect**. The Battery Daddy D slots seem to taper, narrower at the bottom.
 - **D sleeves are DONE** (v2.8): CR1620, CR2032 and CR2025 use a 32.968 OD tube; all three are printed and confirmed to work.
-- **Cells added later** (CR2450, CR2016, LR41, SR626 and any new ones) reuse the proven AA or D tube, head and cap; only the pockets are new. Which ones have been printed is in the **Printed** column of the README cell table.
+- **Cells added later** (CR2450, CR2016, LR41, SR626 and any new ones) reuse the proven AA or D tube, head and cap (the AAA and C sleeves use the same design with fit-tested tubes); only the pockets are new. Which ones have been printed is in the **Printed** column of the README cell table.
 
 ## Lessons
 - **Keep tube walls at 0.7 mm or more** (0.4 nozzle). A 0.708 wall prints true; 0.60 printed as about 0.80 and grew the OD by about 0.17.
@@ -28,15 +29,15 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 - **Assembly height = battery height** (AA about 50.5, D about 61.5, minus 0.2), so the cartridge can't slide out when the case is inverted.
 
 ## Final fits
-| | AA (v2.6, proven) | D (v2.8, proven) |
-|---|---|---|
-| Tube OD (model) | 14.23 (prints about 14.20) | 32.968 |
-| Tube ID | 12.814 | 31.158 |
-| Tube wall | 0.708 | 0.905 |
-| Cartridge body dia | 12.385 | 30.70 |
-| Cartridge-to-tube gap | 0.2145 radial | 0.229 radial |
-| Head dia / on rim | 13.185 / 0.185 | 31.50 / 0.171 |
-| Cap OD | 14.9 | 34.2 |
+| | AA (v2.6, proven) | AAA (v2.12, tube fit-tested) | C (v2.12, tube fit-tested) | D (v2.8, proven) |
+|---|---|---|---|---|
+| Tube OD (model) | 14.23 (prints about 14.20) | 10.73 | 25.2 | 32.968 |
+| Tube ID | 12.814 | 9.314 | 23.39 | 31.158 |
+| Tube wall | 0.708 | 0.708 | 0.905 | 0.905 |
+| Cartridge body dia | 12.385 | 8.885 | 22.932 | 30.70 |
+| Cartridge-to-tube gap | 0.2145 radial | 0.2145 radial | 0.229 radial | 0.229 radial |
+| Head dia / on rim | 13.185 / 0.185 | 9.685 / 0.186 | 23.732 / 0.171 | 31.50 / 0.171 |
+| Cap OD | 14.9 | 10.9 | 26.2 | 34.2 |
 
 ## Cells
 | Cell | Size (dia × thick, max) | Slot | Cells | Total height | Label | Back spine |
@@ -51,9 +52,15 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 | CR2016 | 20.0 × 1.6 | D | 17 | 61.3 mm | CR / 2016, 7.2 mm | 10.4 |
 | LR41 / AG3 / 392 | 7.9 × 3.6 | AA | 8 | 50.3 mm | LR / 41, 5.0 mm | 4.2 |
 | SR626 / 377 / AG4 | 6.8 × 2.6 | AA | 10 | 50.3 mm | SR / 626, 3.9 mm | 5.3 |
+| LR621 / AG1 / 364 | 6.8 × 2.15 | AAA | 10 | 44.3 mm | LR / 621, 2.9 mm | 1.8 |
+| SR626 / 377 / AG4 | 6.8 × 2.6 | AAA | 9 | 44.3 mm | SR / 626, 2.9 mm | 1.8 |
+| CR1620 | 16.0 × 2.0 | C | 12 | 49.8 mm | CR / 1620, 5.5 mm | 6.6 |
+| CR2016 | 20.0 × 1.6 | C | 13 | 49.8 mm | CR / 2016, 5.5 mm | 2.6 |
+| CR2025 | 20.0 × 2.5 | C | 10 | 49.8 mm | CR / 2025, 5.5 mm | 2.6 |
+| CR2032 | 20.0 × 3.2 | C | 9 | 49.8 mm | CR / 2032, 5.5 mm | 2.6 |
 
 ## Change log
-- **v2.12:** AAA and C slots (`slot_override = "AAA"` / `"C"`), first guesses from standard cell sizes: AAA tube OD 10.23 (wall 0.708, gap 0.2145, like AA), C tube OD 25.6 (wall 0.905, gap 0.229, like D). `part = "fit_tube"` makes bare fit-test tubes (`tube_od_delta`, `fit_notches`); `tools/fit_test.py` puts them on one plate. A size guard refuses any cell that would leave less than 1.0 mm of back spine. AA and D sleeves unchanged.
+- **v2.12:** AAA and C slots (`slot_override = "AAA"` / `"C"`), with fit-tested tubes: AAA OD 10.73 (wall 0.708, gap 0.2145, like AA) and C OD 25.2 (wall 0.905, gap 0.229, like D). New sleeves: LR621 and SR626 in AAA; CR1620, CR2016, CR2025 and CR2032 in C (build keys `<CELL>_AAA` / `<CELL>_C`). Labels scale with the smaller caps. `part = "fit_tube"` makes bare fit-test tubes (`tube_od_delta`, `fit_notches`); `tools/fit_test.py` puts them on one plate. A size guard refuses any cell that would leave less than 1.0 mm of back spine. AA and D sleeves unchanged.
 - **v2.11:** Added LR41 and SR626 / 377 (AA slot, 8 and 10 cells). The existing sleeves are unchanged.
 - **v2.10:** Added CR2016 (D slot, 17 cells). The existing sleeves are unchanged.
 - **v2.9:** Added CR2450 (D slot, 8 cells). The existing sleeves are unchanged. A full D sleeve was printed and fits.

@@ -39,7 +39,20 @@ def _cells():
     sys.exit("CELLS not found in tools/build_all.py")
 
 
-CELLS = _cells()
+CELLS = _cells()  # key -> slot; a key is a preset cell, or <CELL>_<SLOT> for a cell in another slot size
+SLOT_ORDER = ["AA", "AAA", "C", "D"]
+TUBE_ODS = "AA 14.23 mm, AAA 10.73 mm, C 25.2 mm, D 32.97 mm"
+MODEL_TITLE = "Coin-Cell Sleeves for Battery Daddy (AA, AAA, C & D slots)"
+
+
+def base(key):
+    """The preset cell behind a key: CR2032_C -> CR2032."""
+    return key.split("_")[0]
+
+
+def label(key):
+    """How a key reads to people: CR2032_C -> 'CR2032 (C slot)'."""
+    return f"{base(key)} ({CELLS[key]} slot)" if "_" in key else key
 
 
 def version():
@@ -90,7 +103,8 @@ def scad_value(name, slot):
 
 def cells_per_sleeve(cell):
     """Same formula as n_fit in the .scad."""
-    _, cell_h, slot = scad_presets()[cell]
+    _, cell_h, _ = scad_presets()[base(cell)]
+    slot = CELLS[cell]
     v = {k: scad_value(k, slot) for k in
          ["target_h", "floor_h", "floor_gap", "base_h", "top_min", "head_h", "face_t", "shelf"]}
     fixed_h = v["floor_h"] + v["floor_gap"] + v["base_h"] + v["top_min"] + v["head_h"] + v["face_t"]
@@ -124,14 +138,15 @@ def pictures_for(cell):
     return sorted((ROOT / "images" / "generic").glob("*.jpg")), False
 
 
-PRINTED_NOTE = ("✅ = printed and fit-tested in a real Battery Daddy case. The others use the same proven tube "
-                "and cap, but I haven't printed them myself. Each cell has its own print profile.")
+PRINTED_NOTE = ("✅ = printed and fit-tested in a real Battery Daddy case. The others are the same design with a "
+                "fit-tested tube, but I haven't printed them as full sleeves myself. Each cell has its own print profile.")
 TABLE_START, TABLE_END = "<!-- cell-table: made by tools/makerworld_kit.py -->", "<!-- /cell-table -->"
 
 
 def cell_rows():
     """Every cell, in CELLS order: (cell, other names, slot, cells per sleeve, printed)."""
-    return [(c, ", ".join(ALT_NAMES[c]), s, cells_per_sleeve(c), pictures_for(c)[1]) for c, s in CELLS.items()]
+    return [(base(c), ", ".join(ALT_NAMES[base(c)]), s, cells_per_sleeve(c), pictures_for(c)[1])
+            for c, s in CELLS.items()]
 
 
 def cell_table():
@@ -187,29 +202,37 @@ def kit(cell, folder, v):
     with zipfile.ZipFile(bs) as z:
         (att / f"{len(pics) + 1:02d}_{cell}_plate.png").write_bytes(z.read("Metadata/plate_1.png"))
 
-    dia, thick, slot = scad_presets()[cell]
+    name = base(cell)
+    dia, thick, _ = scad_presets()[name]
+    slot = CELLS[cell]
+    extra_slot = "_" in cell
     n = cells_per_sleeve(cell)
-    alts = ALT_NAMES[cell]
+    alts = ALT_NAMES[name]
     time, grams = slice_stats(bs)
-    names = f"{cell} / {', '.join(alts)}" if alts else cell
-    title = f"{cell} sleeve v{v} - 0.2mm, PLA, 2 colors"
-    a_slot = f"{'an' if slot == 'AA' else 'a'} {slot} slot"
+    names = f"{name} / {', '.join(alts)}" if alts else name
+    title = f"{name}{' ' + slot if extra_slot else ''} sleeve v{v} - 0.2mm, PLA, 2 colors"
+    a_slot = f"{'an' if slot.startswith('AA') else 'a'} {slot} slot"
     desc = (f"{names} sleeve: holds {n} cells in {a_slot}.\n"
             "- Bambu X1C, 0.4 mm nozzle, 0.20 mm Standard, Bambu PLA Matte.\n"
             "- Filament 1 (white): tube, cartridge and cap body. Filament 2 (blue): cap label.\n"
             "- Tube prints upright; cartridge lies on its flat back with a brim; cap prints face-down.\n"
             "- Print at 100% scale; the fit is tuned on real prints.")
-    if not printed:
+    if not printed and extra_slot:
+        desc += f"\n- Not printed by me yet as a full sleeve; the {slot} tube size is fit-tested in real {slot} " \
+                "slots, and the cartridge and cap are the same design as the other sleeves. Photos show a " \
+                "sleeve of the same design."
+    elif not printed:
         desc += "\n- Not printed by me yet (I don't have these cells); it uses the same proven tube as the other " \
                 f"{slot} sleeves. Photos show a sleeve of the same design."
     table = cell_table()
-    all_cells = ", ".join(CELLS)
-    tags = [cell.lower()] + [a.lower() for a in alts if not a.isdigit()]
+    all_cells = ", ".join(dict.fromkeys(base(c) for c in CELLS))
+    slots = [s for s in SLOT_ORDER if s in CELLS.values()]
+    tags = [name.lower()] + [a.lower() for a in alts if not a.isdigit()]
     pictures = sorted(f for f in att.iterdir() if f.name[:2].isdigit())
     raw = sorted(f for f in att.iterdir() if f.suffix in (".stl", ".scad"))
     pic_lines = "\n".join(f"- `{f.name}`" for f in pictures)
     raw_lines = "\n".join(f"- `{f.name}`" for f in raw)
-    reply = (f"Good news: the {cell} fits! I've added a {cell} sleeve (holds {n} in {a_slot}) as a new "
+    reply = (f"Good news: the {name} fits! I've added a {name} sleeve (holds {n} in {a_slot}) as a new "
              "print profile on this model. " + ("" if printed else
              "I don't have any of these cells, so I haven't printed it myself yet. It uses the same tube as the "
              "other sleeves that fit, but please let me know how it works for you."))
@@ -281,18 +304,21 @@ Do this by editing the existing model. Don't create a new model.
 {pic_plain}
 
 3. Model description:
-   - Make the cell table match this one exactly. It adds the {cell} row and has a "Printed" column; if the live table doesn't have that column yet, add it. Leave "Also sold as" cells blank where this shows nothing.
+   - Make the cell table match this one exactly. It adds the {label(cell)} row and has a "Printed" column; if the live table doesn't have that column yet, add it. Leave "Also sold as" cells blank where this shows nothing.
 {ind(table, 5)}
    - The sentence right under the table must read exactly (replace whatever is there now, such as "All N have been printed and fit-tested..."):
      {PRINTED_NOTE}
-   - Make sure the cell list in the opening paragraph names every cell: {all_cells}.
+   - Make sure the cell list in the opening paragraph names every cell: {all_cells}; and that it says the sleeves fit {", ".join(slots[:-1])} and {slots[-1]} slots.
+   - In the "Fit notes" section, the tube outside diameters should read: {TUBE_ODS}.
 
-4. Tags: add {", ".join(tags)}.
+4. Model title: make sure it is exactly "{MODEL_TITLE}". If it's different, change it.
 
-5. Before you click Publish, Save or Submit, stop and show me a summary of every change, and wait for my OK.
-   After Publish, MakerWorld asks "Did you change the model geometry of any object?" (default: "Yes, users must be notified"). Answer No: this only adds the {cell} sleeve and doesn't change any existing sleeve's geometry.
+5. Tags: add {", ".join(tags)}.
 
-6. Don't post any comments. I'll reply to requests myself.
+6. Before you click Publish, Save or Submit, stop and show me a summary of every change, and wait for my OK.
+   After Publish, MakerWorld asks "Did you change the model geometry of any object?" (default: "Yes, users must be notified"). Answer No: this only adds the {label(cell)} sleeve and doesn't change any existing sleeve's geometry.
+
+7. Don't post any comments. I'll reply to requests myself.
 
 If any of the {n_files} attachments is missing, stop and tell me which before changing anything.
 """)
@@ -305,7 +331,7 @@ def main():
     ap.add_argument("--dir", default=str(ROOT / "build" / "3mf"), help="folder with the _bs.3mf files")
     ap.add_argument("--readme", action="store_true", help="only update the README cell table")
     args = ap.parse_args()
-    missing = [c for c in CELLS if c not in ALT_NAMES]
+    missing = sorted({base(c) for c in CELLS} - set(ALT_NAMES))
     if missing:
         sys.exit(f"Add {missing} to ALT_NAMES in tools/makerworld_kit.py (use [] if it has no other names).")
     update_readme()

@@ -9,7 +9,7 @@
 
 ## When Chris names a new cell ("add a CR2477")
 Do the whole thing with as few questions as possible, following `docs/makerworld.md` section 5:
-1. Look up the max diameter × thickness (datasheet), pick the slot (AA if it fits, else D), add it to `presets`, `CELLS` (`tools/build_all.py`) and `ALT_NAMES` (`tools/makerworld_kit.py`). Bump the version, add change-log lines, update the `docs/coin-cell-sleeves.md` table (the README table is written by `makerworld_kit.py`).
+1. Look up the max diameter × thickness (datasheet), pick the slot (AA if it fits, else D; Chris may also want AAA / C versions), add it to `presets`, `CELLS` (`tools/build_all.py`) and `ALT_NAMES` (`tools/makerworld_kit.py`). Bump the version, add change-log lines, update the `docs/coin-cell-sleeves.md` table (the README table is written by `makerworld_kit.py`).
 2. Build on GitHub CI (branch + `gh workflow run`), download the artifact, then run `tools/bambu_export.py` and `tools/makerworld_kit.py` for the cell.
 3. Don't ask whether he'll print it: assume he won't and has no photos, so the kit uses the generic photos. Hand him `build/makerworld/<CELL>/claude_in_chrome_prompt.md` for the MakerWorld upload, plus the `attach/` folder next to it (reveal it in Finder). Claude in Chrome can't read the Mac's disk or fetch build files from GitHub, so he drags those files into its chat.
 4. Open a PR. Once its checks pass, merge it yourself (`gh pr merge --merge --delete-branch`), then tag the release from main (`git tag vX.Y && git push origin vX.Y`). Chris approved this as standing practice on 2026-11-29; don't ask.
@@ -29,10 +29,10 @@ Do the whole thing with as few questions as possible, following `docs/makerworld
 - `build/` is gitignored. Releases are built by `.github/workflows/build.yml` when a `v*` tag is pushed (e.g. `git tag v2.8 && git push --tags`).
 - License split: designs are CC BY-SA 4.0 (`LICENSE`); `tools/*.py` are MIT (`tools/LICENSE`). Keep the Ontel trademark disclaimer in the README.
 
-## AAA and C slots (in progress, v2.12)
-- Chris asked (2026-12-01) for AAA sleeves for the cells that fit well (LR621, SR626) and C sleeves for cells too wide for AA (CR1620, CR2016, CR2025, CR2032). The `.scad` has `slot_override = "AAA" | "C"` with fit-tested tubes: **C OD 25.2** (round 1, perfect) and AAA OD 10.53 for now.
-- Fit tests from `tools/fit_test.py`. Round 1 (AAA 9.93–10.53, C 24.8–26.0, 1–4 rim notches): C 25.2 perfect, AAA 10.53 (the largest) very good. Round 2: AAA 10.73 (5 notches) and 10.93 (6). When Chris picks the AAA size, move its tube ID, cartridge, head and snap together (same wall and friction gap), then add the sleeves to the build and the kit.
-- AAA is tight: at OD 10.53 the 6.8 mm cells leave a 1.6 mm back spine. LR41, LR754 and LR44 don't fit AAA; CR2450 doesn't fit C.
+## AAA and C slots (v2.12)
+- `slot_override = "AAA" | "C"` puts a preset cell in those slots. Build keys are `<CELL>_AAA` / `<CELL>_C` (`CELLS` in `tools/build_all.py`), so the files are `BatteryDaddy_CR2032_C_sleeve_v2.12.3mf`. Tube ODs come from Chris's fit tests (2026-12-01/02): **AAA 10.73** (5 notches; 10.93 too large) and **C 25.2** (perfect). **Don't change them.**
+- AAA: LR621 (10) and SR626 (9), 1.8 mm back spine. LR41, LR754 and LR44 don't fit AAA (the size guard refuses them); CR2450 doesn't fit C.
+- `tools/fit_test.py` makes bare fit-test tubes with rim notches, for any future slot (e.g. 9V).
 
 ## Ideas / backlog
 - More cells: 9V-slot versions (9V slot not measured yet)

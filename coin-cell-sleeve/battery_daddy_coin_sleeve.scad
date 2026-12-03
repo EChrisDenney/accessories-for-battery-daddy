@@ -1,8 +1,9 @@
 // Battery Daddy coin-cell sleeve: generic, v2.12
 // v2.12: AAA and C slots (slot_override), sized from standard cells and not fit-tested yet; part="fit_tube" makes
 //        bare test tubes (tube_od_delta, fit_notches). A size guard refuses cells too big for the slot.
-//        AA and D sleeves unchanged. Fit test 1: C OD 25.2 (2 notches) was perfect; AAA OD 10.53 (4 notches,
-//        the largest) was very good, so AAA moves to 10.53 and 10.73 / 10.93 are tested next.
+//        AA and D sleeves unchanged. Fit tests: C OD 25.2 perfect (round 1); AAA 10.53 very good (round 1),
+//        10.73 perfect and 10.93 too large (round 2). New sleeves: LR621 and SR626 in AAA; CR1620, CR2016,
+//        CR2025 and CR2032 in C.
 // v2.11: added LR41 and SR626 (AA slot). No geometry changes to the existing sleeves.
 // v2.10: added CR2016 (D slot). No geometry changes to the existing sleeves.
 // v2.9: added CR2450 (D slot, 8 cells). No geometry changes to the existing sleeves.
@@ -61,14 +62,14 @@ function S(aa, d, aaa, c, s=slot) = (s=="AA") ? aa : (s=="D") ? d : (s=="AAA") ?
 
 /* ---------- Battery Daddy slots ---------- */
 // AA and D are tuned on real prints. AAA and C (v2.12) use the AA / D wall and friction gap; their ODs come from
-// fit-test tubes: C 25.2 was perfect, AAA 10.53 very good (larger sizes still being tested).
+// fit-test tubes: C 25.2 and AAA 10.73 were perfect (AAA 10.93 too large).
 slot_d     = S(14.9, 34.2, 10.9, 26.2);      // nominal slot size; used for the cap only (cap sits above the slot)
 target_h   = S(50.3, 61.3, 44.3, 49.8);      // total assembly height = battery height (D 61.5 / AA 50.5 max) - 0.2
 // Tube: tuned on real prints (v2.3 tube printed at XY 101% AA / 100.5% D gave the right cartridge friction)
-R_in       = S(6.407, 15.579, 4.557, 11.695) + tube_od_delta/2;  // tube ID 12.814 / 31.158 / 9.114 / 23.39
-R_out      = S(7.115, 16.484, 5.265, 12.600) + tube_od_delta/2;  // tube OD 14.23 (prints ~14.20) / 32.968 / 10.53 / 25.2 (fit-tested)
+R_in       = S(6.407, 15.579, 4.657, 11.695) + tube_od_delta/2;  // tube ID 12.814 / 31.158 / 9.314 / 23.39
+R_out      = S(7.115, 16.484, 5.365, 12.600) + tube_od_delta/2;  // tube OD 14.23 (prints ~14.20) / 32.968 / 10.73 / 25.2 (all fit-tested)
 wall       = R_out - R_in;                   // 0.708 / 0.905 / 0.708 / 0.905 (>= 0.7 so the slicer prints it true)
-core_r     = S(6.1925, 15.35, 4.3425, 11.466); // cartridge body (gap to tube 0.2145 / 0.229 mm = tuned friction)
+core_r     = S(6.1925, 15.35, 4.4425, 11.466); // cartridge body (gap to tube 0.2145 / 0.229 mm = tuned friction)
 
 // Label: the preset's letter height is for its own slot's cap; other slots scale it with the cap.
 lscale = slot_d / S(14.9, 34.2, 10.9, 26.2, base_slot);
