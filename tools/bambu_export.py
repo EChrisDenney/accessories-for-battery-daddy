@@ -81,12 +81,12 @@ def write_profiles(tmp):
     return paths, filaments
 
 
-def export(src, dst, paths, filaments, log):
+def export(src, dst, paths, filaments, log, extra=()):
     out = dst.parent
     cmd = [str(APP), "--slice", "0",
            "--load-settings", f"{paths['machine']};{paths['process']}",
            "--load-filaments", ";".join(str(f) for f in filaments),
-           "--outputdir", str(out), "--export-3mf", dst.name, str(src)]
+           *extra, "--outputdir", str(out), "--export-3mf", dst.name, str(src)]
     with open(log, "w") as fh:
         try:
             # cwd = the profile folder: Bambu Studio drops a result.json in its working directory

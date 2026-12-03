@@ -94,6 +94,8 @@ It slices each plate with the X1C 0.4 printer, 0.20mm Standard and Bambu PLA Mat
 
 Then `python3 tools/makerworld_kit.py --dir build/3mf <CELL>` collects everything for that cell's MakerWorld print profile in `build/makerworld/<CELL>/`: files, pictures, text, and a prompt for Claude in Chrome. See [docs/makerworld.md](docs/makerworld.md).
 
+To print several sleeves at once, `python3 tools/print_batch.py --dir build/3mf` merges every sleeve that hasn't been printed yet (or the ones you name) into one arranged, sliced Bambu Studio project in `build/print_batch/`.
+
 The label font is **DejaVu Sans Bold**. Install it if OpenSCAD can't find it (on macOS: `brew install --cask font-dejavu`).
 
 **Adding a cell:** add a row to `presets` (name, max diameter, max thickness, slot, label lines and letter height) and to `CELLS` in `tools/build_all.py`. The cell count is calculated automatically.
@@ -117,7 +119,8 @@ If your sleeves are tight or loose, see [docs/coin-cell-sleeves.md](docs/coin-ce
 coin-cell-sleeve/   parametric OpenSCAD model (the source of truth)
 tools/              make3mf_tool.py (Bambu 3MF writer), build_all.py (render + check everything),
                     bambu_export.py (Bambu Studio project files for MakerWorld),
-                    makerworld_kit.py (everything for one cell's MakerWorld upload)
+                    makerworld_kit.py (everything for one cell's MakerWorld upload),
+                    print_batch.py (several sleeves on one plate), fit_test.py (fit-test tubes)
 docs/               design notes, case measurements, change log, early history
 images/             photos of the printed sleeves (one folder per cell) and renders
 .github/workflows/  builds every sleeve on each push; attaches files to tagged releases
