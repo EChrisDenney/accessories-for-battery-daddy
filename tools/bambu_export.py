@@ -129,9 +129,9 @@ def main():
         sys.exit(f"Bambu Studio not found at {APP}. Install it or set BAMBU_STUDIO.")
     folder = Path(args.dir).resolve()
     plates = sorted(p for p in folder.glob("BatteryDaddy_*_sleeve_v*.3mf")
-                    if re.fullmatch(r"BatteryDaddy_[A-Z0-9]+_sleeve_v\d+\.\d+\.3mf", p.name))
-    if args.cells:
-        plates = [p for p in plates if p.name.split("_")[1] in args.cells]
+                    if re.fullmatch(r"BatteryDaddy_[A-Z0-9]+(_AAA|_C)?_sleeve_v\d+\.\d+\.3mf", p.name))
+    if args.cells:  # e.g. CR2032 or CR2032_C
+        plates = [p for p in plates if re.match(r"BatteryDaddy_(.+)_sleeve_v", p.name).group(1) in args.cells]
     if not plates:
         sys.exit(f"No sleeve plates found in {folder}. Run tools/build_all.py first.")
 

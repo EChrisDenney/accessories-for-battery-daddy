@@ -1,6 +1,6 @@
 # Accessories for Battery Daddy
 
-3D-printable accessories for the **Battery Daddy** battery organizer case. The first one is a coin-cell sleeve: a "sleeve of cookies" that holds button and coin cells and drops into an AA or D slot.
+3D-printable accessories for the **Battery Daddy** battery organizer case. The first one is a coin-cell sleeve: a "sleeve of cookies" that holds button and coin cells and drops into an AA, AAA, C or D slot.
 
 ![Battery Daddy case with LR44, LR621 and LR754 sleeves in the AA slots and CR1620, CR2032 and CR2025 sleeves in the D slots](images/all_sleeves_in_case.jpg)
 
@@ -35,8 +35,14 @@ To use it, pull the sleeve out, tip out one cell and put it all back.
 | CR2016 |  | D | 17 | Not yet |
 | LR41 | AG3, 392, 384, 192 | AA | 8 | Not yet |
 | SR626 | 377, 376, AG4, 177 | AA | 10 | Not yet |
+| LR621 | AG1, 364 | AAA | 10 | Not yet |
+| SR626 | 377, 376, AG4, 177 | AAA | 9 | Not yet |
+| CR1620 |  | C | 12 | Not yet |
+| CR2016 |  | C | 13 | Not yet |
+| CR2025 |  | C | 10 | Not yet |
+| CR2032 |  | C | 9 | Not yet |
 
-✅ = printed and fit-tested in a real Battery Daddy case. The others use the same proven tube and cap, but I haven't printed them myself. Each cell has its own print profile.
+✅ = printed and fit-tested in a real Battery Daddy case. The others are the same design with a fit-tested tube, but I haven't printed them as full sleeves myself. Each cell has its own print profile.
 <!-- /cell-table -->
 
 ### Download
@@ -96,12 +102,12 @@ The label font is **DejaVu Sans Bold**. Install it if OpenSCAD can't find it (on
 
 The Battery Daddy slots vary from slot to slot and narrow toward the bottom. The numbers in the model come from test prints on a Bambu X1C:
 
-| | AA slot | D slot |
-|---|---|---|
-| Tube OD | 14.23 mm | 32.97 mm |
-| Tube wall | 0.708 mm | 0.905 mm |
-| Cartridge-to-tube gap (radial) | 0.2145 mm | 0.229 mm |
-| Total height | 50.3 mm | 61.3 mm |
+| | AA slot | AAA slot | C slot | D slot |
+|---|---|---|---|---|
+| Tube OD | 14.23 mm | 10.73 mm | 25.2 mm | 32.97 mm |
+| Tube wall | 0.708 mm | 0.708 mm | 0.905 mm | 0.905 mm |
+| Cartridge-to-tube gap (radial) | 0.2145 mm | 0.2145 mm | 0.229 mm | 0.229 mm |
+| Total height | 50.3 mm | 44.3 mm | 49.8 mm | 61.3 mm |
 
 If your sleeves are tight or loose, see [docs/coin-cell-sleeves.md](docs/coin-cell-sleeves.md) for how the fit was tuned. To change the outside diameter, move the tube ID and the cartridge with it, so the friction gap stays the same.
 
