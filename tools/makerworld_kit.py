@@ -278,7 +278,7 @@ The pitch paragraph lists every cell: {all_cells}.
 ```
 
 ## For docs/makerworld.md
-| {cell} sleeve v{v} | {slot} | {n} | {time} | {fmt_grams(grams).replace(" white", "").replace(" blue", "")} |
+| {title.split(" - ")[0]} | {slot} | {n} | {time} | {fmt_grams(grams).replace(" white", "").replace(" blue", "")} |
 """)
 
     # Claude in Chrome can attach local files but can't read them, so every bit of text goes in the prompt.
