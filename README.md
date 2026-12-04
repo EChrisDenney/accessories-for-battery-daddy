@@ -35,12 +35,12 @@ To use it, pull the sleeve out, tip out one cell and put it all back.
 | CR2016 |  | D | 17 | Not yet |
 | LR41 | AG3, 392, 384, 192 | AA | 8 | Not yet |
 | SR626 | 377, 376, AG4, 177 | AA | 10 | Not yet |
-| LR621 | AG1, 364 | AAA | 10 | Not yet |
+| LR621 | AG1, 364 | AAA | 10 | ✅ Yes |
 | SR626 | 377, 376, AG4, 177 | AAA | 9 | Not yet |
 | CR1620 |  | C | 12 | Not yet |
 | CR2016 |  | C | 13 | Not yet |
 | CR2025 |  | C | 10 | Not yet |
-| CR2032 |  | C | 9 | Not yet |
+| CR2032 |  | C | 9 | ✅ Yes |
 
 ✅ = printed and fit-tested in a real Battery Daddy case. The others are the same design with a fit-tested tube, but I haven't printed them as full sleeves myself. Each cell has its own print profile.
 <!-- /cell-table -->

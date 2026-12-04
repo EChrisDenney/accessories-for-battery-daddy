@@ -41,8 +41,10 @@ def _cells():
 
 CELLS = _cells()  # key -> slot; a key is a preset cell, or <CELL>_<SLOT> for a cell in another slot size
 SLOT_ORDER = ["AA", "AAA", "C", "D"]
-TUBE_ODS = "AA 14.23 mm, AAA 10.73 mm, C 25.2 mm, D 32.97 mm"
-MODEL_TITLE = "Coin-Cell Sleeves for Battery Daddy (AA, AAA, C & D slots)"
+TUBE_OD_MM = {"AA": "14.23", "AAA": "10.73", "C": "25.2", "D": "32.97"}
+# Sleeves that have a print profile on MakerWorld. The model page's table lists only these (plus the ones a
+# kit run adds), so a kit never advertises a sleeve that isn't up yet. Add a key here once it's published.
+ON_MAKERWORLD = ["LR44", "LR621", "LR754", "CR1620", "CR2032", "CR2025", "CR2450", "CR2016", "LR41", "SR626"]
 
 
 def base(key):
@@ -143,15 +145,19 @@ PRINTED_NOTE = ("✅ = printed and fit-tested in a real Battery Daddy case. The 
 TABLE_START, TABLE_END = "<!-- cell-table: made by tools/makerworld_kit.py -->", "<!-- /cell-table -->"
 
 
-def cell_rows():
-    """Every cell, in CELLS order: (cell, other names, slot, cells per sleeve, printed)."""
+def cell_rows(keys=None):
+    """Cells in CELLS order (all, or just `keys`): (cell, other names, slot, cells per sleeve, printed)."""
     return [(base(c), ", ".join(ALT_NAMES[base(c)]), s, cells_per_sleeve(c), pictures_for(c)[1])
-            for c, s in CELLS.items()]
+            for c, s in CELLS.items() if keys is None or c in keys]
 
 
-def cell_table():
+def slot_list(slots):
+    return f"{', '.join(slots[:-1])} & {slots[-1]}" if len(slots) > 1 else slots[0]
+
+
+def cell_table(keys=None):
     lines = ["| Cell | Also sold as | Slot | Cells per sleeve | Printed |", "|---|---|---|---|---|"]
-    lines += [f"| {c} | {a} | {s} | {n} | {'✅ Yes' if p else 'Not yet'} |" for c, a, s, n, p in cell_rows()]
+    lines += [f"| {c} | {a} | {s} | {n} | {'✅ Yes' if p else 'Not yet'} |" for c, a, s, n, p in cell_rows(keys)]
     return "\n".join(lines)
 
 
@@ -182,7 +188,8 @@ def find_stls(folder, cell, out):
             sys.exit(f"No STLs for {cell}: looked in {stl_dir} and {stl_zip}")
 
 
-def kit(cell, folder, v):
+def kit(cell, folder, v, live):
+    """live: the keys the model page will list once this kit is done (ON_MAKERWORLD + this run so far)."""
     bs = folder / f"BatteryDaddy_{cell}_sleeve_v{v}_bs.3mf"
     if not bs.exists():
         sys.exit(f"Missing {bs.name}. Run: python3 tools/bambu_export.py --dir {folder} {cell}")
@@ -224,9 +231,11 @@ def kit(cell, folder, v):
     elif not printed:
         desc += "\n- Not printed by me yet (I don't have these cells); it uses the same proven tube as the other " \
                 f"{slot} sleeves. Photos show a sleeve of the same design."
-    table = cell_table()
-    all_cells = ", ".join(dict.fromkeys(base(c) for c in CELLS))
-    slots = [s for s in SLOT_ORDER if s in CELLS.values()]
+    table = cell_table(live)
+    all_cells = ", ".join(dict.fromkeys(base(c) for c in CELLS if c in live))
+    slots = [s for s in SLOT_ORDER if s in {CELLS[c] for c in live}]
+    model_title = f"Coin-Cell Sleeves for Battery Daddy ({slot_list(slots)} slots)"
+    tube_ods = ", ".join(f"{s} {TUBE_OD_MM[s]} mm" for s in slots)
     tags = [name.lower()] + [a.lower() for a in alts if not a.isdigit()]
     pictures = sorted(f for f in att.iterdir() if f.name[:2].isdigit())
     raw = sorted(f for f in att.iterdir() if f.suffix in (".stl", ".scad"))
@@ -308,10 +317,10 @@ Do this by editing the existing model. Don't create a new model.
 {ind(table, 5)}
    - The sentence right under the table must read exactly (replace whatever is there now, such as "All N have been printed and fit-tested..."):
      {PRINTED_NOTE}
-   - Make sure the cell list in the opening paragraph names every cell: {all_cells}; and that it says the sleeves fit {", ".join(slots[:-1])} and {slots[-1]} slots.
-   - In the "Fit notes" section, the tube outside diameters should read: {TUBE_ODS}.
+   - Make sure the cell list in the opening paragraph names every cell: {all_cells}; and that it says the sleeves fit {slot_list(slots).replace(" & ", " and ")} slots.
+   - In the "Fit notes" section, the tube outside diameters should read: {tube_ods}.
 
-4. Model title: make sure it is exactly "{MODEL_TITLE}". If it's different, change it.
+4. Model title: make sure it is exactly "{model_title}". If it's different, change it.
 
 5. Tags: add {", ".join(tags)}.
 
@@ -342,8 +351,10 @@ def main():
     if unknown:
         sys.exit(f"Unknown cell(s): {unknown}. Known: {list(CELLS)}")
     v = version()
-    for cell in cells:
-        out, printed = kit(cell, Path(args.dir).resolve(), v)
+    live = list(ON_MAKERWORLD)
+    for cell in cells:  # in order: each kit's table also lists the cells before it in this run
+        live.append(cell)
+        out, printed = kit(cell, Path(args.dir).resolve(), v, live)
         print(f"[{cell}] {out.relative_to(ROOT)}/  ({cells_per_sleeve(cell)} cells, "
               f"{'own photos' if printed else 'generic photos'})")
 
