@@ -161,8 +161,9 @@ Chris only has to name the cell. Claude does steps 1–5; Chris (with Claude in 
 5. **Upload kit:** `python3 tools/makerworld_kit.py --dir build/ci-v<X.Y>/3mf <CELL>` updates the README cell table and writes `build/makerworld/<CELL>/`: `attach/` (every file to upload, in one flat folder), `listing.md` and `claude_in_chrome_prompt.md`. Claude in Chrome can't read files on the Mac, so Chris drags everything in `attach/` into its chat along with the prompt.
 6. **MakerWorld (Chris + Claude in Chrome):** paste the prompt. It edits the existing model: raw files (four STLs and the updated `.scad`), a new print profile from the `.3mf` with the kit's title, description and pictures, the whole description table (with the Printed column) and the fixed sentence under it, and the tags. Nothing is published without Chris's OK.
    - After Publish, MakerWorld asks **"Did you change the model geometry of any object?"** (default "Yes, users must be notified", which sends a notice to everyone who uploaded print profiles). Answer **No** when a release only adds a cell. Answer Yes only if an existing sleeve's geometry changed, and ask Chris for the notice text. (CR2450, 2026-11-28: No. CR2016, 2026-11-29: No. LR41 and SR626, 2026-12-01: No.)
-7. If the requester asked in the comments, Chris replies there (the kit drafts a reply).
-8. If the SCAD version changed, consider re-uploading the other profiles with the new version in their titles: run the kit with no cell names to build kits for every cell.
+7. After it's published, Claude adds the key (e.g. `CR2032_C`) to `ON_MAKERWORLD` in `tools/makerworld_kit.py`, so later kits keep its row in the model-page table. Kits list only published sleeves plus the ones in the current run, in run order, so run several kits' prompts in the order they were built.
+8. If the requester asked in the comments, Chris replies there (the kit drafts a reply).
+9. If the SCAD version changed, consider re-uploading the other profiles with the new version in their titles: run the kit with no cell names to build kits for every cell.
 
 ## 6. Community feedback and requests (as of 2026-11-28)
 
