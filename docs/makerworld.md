@@ -7,7 +7,7 @@ Designer account: EChrisDenney
 Released: 2026-11-23
 Platform decision: MakerWorld only (not Printables), to avoid managing two platforms.
 
-> Claude Code can't view MakerWorld pages (they show it a Cloudflare bot check). When something here needs to be checked against the live page, ask Chris to look it up in Claude in Chrome.
+> Claude Code drives Chris's own Chrome through the Claude in Chrome tools (`mcp__claude-in-chrome__*`), where he is signed in to MakerWorld, and does the uploads itself; `file_upload` takes files straight from `build/makerworld/<CELL>/attach/`. The built-in browser pane can't upload files, and plain web fetches get MakerWorld's Cloudflare check.
 >
 > **Automation:** `python3 tools/makerworld_kit.py <CELL>` builds everything for one cell's upload in `build/makerworld/<CELL>/`: the Bambu Studio `.3mf`, the four STLs, the `.scad`, the profile pictures, the profile title and description, a description table row and tags, and a ready-to-paste prompt for Claude in Chrome. See section 5.
 
@@ -147,20 +147,22 @@ e.g. `CR2032 sleeve v2.8 - 0.2mm, PLA, 2 colors`. Current version on all six: **
 | CR2016 sleeve v2.10 | D | 17 | ~1 h 2 min | 30 g + 1 g |
 | LR41 sleeve v2.11 | AA | 8 | ~30 min | 7 g + 1 g |
 | SR626 sleeve v2.11 | AA | 10 | ~30 min | 7 g + 1 g |
+| LR621 AAA sleeve v2.12 | AAA | 10 | ~23 min | 5 g + 1 g |
+| CR2032 C sleeve v2.12 | C | 9 | ~42 min | 16 g + 1 g |
 
 ---
 
 ## 5. Checklist: adding a new cell size
 
-Chris only has to name the cell. Claude does steps 1–5; Chris (with Claude in Chrome) does 6–7.
+Chris only has to name the cell, print it and send the photos. Claude does the rest, and only publishes on Chris's OK.
 
 1. **Model:** add the cell to `presets` in the `.scad` (max diameter × max thickness from a datasheet, slot, label) and to `CELLS` in `tools/build_all.py`; add its alternate names to `ALT_NAMES` in `tools/makerworld_kit.py`. Bump the version, add change-log lines, update the `docs/coin-cell-sleeves.md` table. The README cell table is written by `makerworld_kit.py` (step 5).
 2. **Build:** push a branch and run the GitHub Actions build (OpenSCAD isn't installed locally), then download the `sleeves` artifact into `build/ci-v<X.Y>/`.
 3. **Bambu Studio project:** `python3 tools/bambu_export.py --dir build/ci-v<X.Y>/3mf <CELL>`.
 4. **Print and photos:** Chris prints each new sleeve before publishing (since 2026-12-02); `tools/print_batch.py` puts every unprinted sleeve on one Bambu Studio plate. Until his photos arrive the kit falls back to the `images/generic/` photos. If Chris later sends photos, they go in `images/<CELL>/` as `<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg` (resized to 2000 px) and the kit is rerun; that also flips the cell to ✅ in the Printed column.
 5. **Upload kit:** `python3 tools/makerworld_kit.py --dir build/ci-v<X.Y>/3mf <CELL>` updates the README cell table and writes `build/makerworld/<CELL>/`: `attach/` (every file to upload, in one flat folder), `listing.md` and `claude_in_chrome_prompt.md`. Claude in Chrome can't read files on the Mac, so Chris drags everything in `attach/` into its chat along with the prompt.
-6. **MakerWorld (Chris + Claude in Chrome):** paste the prompt. It edits the existing model: raw files (four STLs and the updated `.scad`), a new print profile from the `.3mf` with the kit's title, description and pictures, the whole description table (with the Printed column) and the fixed sentence under it, and the tags. Nothing is published without Chris's OK.
-   - After Publish, MakerWorld asks **"Did you change the model geometry of any object?"** (default "Yes, users must be notified", which sends a notice to everyone who uploaded print profiles). Answer **No** when a release only adds a cell. Answer Yes only if an existing sleeve's geometry changed, and ask Chris for the notice text. (CR2450, 2026-11-28: No. CR2016, 2026-11-29: No. LR41 and SR626, 2026-12-01: No.)
+6. **MakerWorld (Claude, in Chris's Chrome):** follow the kit's `claude_in_chrome_prompt.md` (it is also the checklist). Model page ⋮ → Edit → model Edit: add the STLs (replace the `.scad` only if its version changed), set the title, and change the description with the CKEditor instance (`.ck-editor__editable`'s `ckeditorInstance.getData()` / `setData()`), which is far more reliable than clicking through the table. In a second tab, ⋮ → Add Print Profile: upload the `_bs.3mf`, name, description, pictures. Stop and show Chris everything; on his OK tick the guidelines box and publish both (profile first). Both go through MakerWorld's "Verifying" review. (Chris can still paste the prompt into Claude in Chrome himself and drag in `attach/`.) The prompt edits the existing model: raw files (four STLs and the updated `.scad`), a new print profile from the `.3mf` with the kit's title, description and pictures, the whole description table (one row per cell, with each slot's cells per sleeve and ✅ if printed) and the fixed sentence under it, and the tags. Nothing is published without Chris's OK.
+   - After Publish, MakerWorld asks **"Did you change the model geometry of any object?"** (default "Yes, users must be notified", which sends a notice to everyone who uploaded print profiles). Answer **No** when a release only adds a cell. Answer Yes only if an existing sleeve's geometry changed, and ask Chris for the notice text. (CR2450, 2026-11-28: No. CR2016, 2026-11-29: No. LR41 and SR626, 2026-12-01: No. LR621 AAA, 2026-12-03, and CR2032 C, 2026-12-03: No.)
 7. After it's published, Claude adds the key (e.g. `CR2032_C`) to `ON_MAKERWORLD` in `tools/makerworld_kit.py`, so later kits keep its row in the model-page table. Kits list only published sleeves plus the ones in the current run, in run order, so run several kits' prompts in the order they were built.
 8. If the requester asked in the comments, Chris replies there (the kit drafts a reply).
 9. If the SCAD version changed, consider re-uploading the other profiles with the new version in their titles: run the kit with no cell names to build kits for every cell.
@@ -171,5 +173,6 @@ Chris only has to name the cell. Claude does steps 1–5; Chris (with Claude in 
 - @louis.arseneau remixed it with a small arrow showing which end opens, because cells spilled out when opening. (Possible design improvement: an orientation marker on the cap or tube.)
 - @user_1197352829 asked whether a **CR2450** would fit. It does: v2.9 adds a CR2450 sleeve (D slot, 8 cells, not printed yet, so it uses the generic photos). Its print profile was published on 2026-11-28 with Claude in Chrome, using the upload kit; the reply to the comment is Chris's to post.
 - **CR2016** (v2.10, D slot, 17 cells, generic photos) was added as a popular size; its print profile was published on 2026-11-29 with Claude in Chrome, using the upload kit.
+- **LR621 AAA** and **CR2032 C** (v2.12, printed by Chris, his photos) were published on 2026-12-03: LR621 AAA by Claude in Chrome, CR2032 C by Claude Code driving Chrome directly. That edit also changed the table to one row per cell and the title to "(AA/AAA/C/D)".
 - **LR41** and **SR626 / 377** (v2.11, AA slot, 8 and 10 cells, generic photos) were requested. Both profiles were published on 2026-12-01. The SR626 upload also switched the live description table to the Printed column and the fixed note under it.
 - Stats at capture: 9 likes, 48 collections, 21 downloads, 23 customizations.
