@@ -23,26 +23,20 @@ Photos of every printed sleeve, in the case and taken apart, are in [`images/`](
 To use it, pull the sleeve out, tip out one cell and put it all back.
 
 <!-- cell-table: made by tools/makerworld_kit.py -->
-| Cell | Also sold as | Slot | Cells per sleeve | Printed |
-|---|---|---|---|---|
-| LR44 | AG13, 357, A76 | AA | 6 | ✅ Yes |
-| LR621 | AG1, 364 | AA | 11 | ✅ Yes |
-| LR754 | AG5, 393 | AA | 6 | ✅ Yes |
-| CR1620 |  | D | 15 | ✅ Yes |
-| CR2032 |  | D | 11 | ✅ Yes |
-| CR2025 |  | D | 13 | ✅ Yes |
-| CR2450 |  | D | 8 | Not yet |
-| CR2016 |  | D | 17 | Not yet |
-| LR41 | AG3, 392, 384, 192 | AA | 8 | Not yet |
-| SR626 | 377, 376, AG4, 177 | AA | 10 | Not yet |
-| LR621 | AG1, 364 | AAA | 10 | ✅ Yes |
-| SR626 | 377, 376, AG4, 177 | AAA | 9 | Not yet |
-| CR1620 |  | C | 12 | Not yet |
-| CR2016 |  | C | 13 | Not yet |
-| CR2025 |  | C | 10 | Not yet |
-| CR2032 |  | C | 9 | ✅ Yes |
+| Cell | Also sold as | Slot: cells per sleeve |
+|---|---|---|
+| LR44 | AG13, 357, A76 | AA: 6 ✅ |
+| LR621 | AG1, 364 | AA: 11 ✅, AAA: 10 ✅ |
+| LR754 | AG5, 393 | AA: 6 ✅ |
+| CR1620 |  | C: 12, D: 15 ✅ |
+| CR2032 |  | C: 9 ✅, D: 11 ✅ |
+| CR2025 |  | C: 10, D: 13 ✅ |
+| CR2450 |  | D: 8 |
+| CR2016 |  | C: 13, D: 17 |
+| LR41 | AG3, 392, 384, 192 | AA: 8 |
+| SR626 | 377, 376, AG4, 177 | AA: 10, AAA: 9 |
 
-✅ = printed and fit-tested in a real Battery Daddy case. The others are the same design with a fit-tested tube, but I haven't printed them as full sleeves myself. Each cell has its own print profile.
+✅ = printed and fit-tested in a real Battery Daddy case. Sizes without a ✅ are the same design with a fit-tested tube, but I haven't printed them as full sleeves myself. Each one has its own print profile.
 <!-- /cell-table -->
 
 ### Download

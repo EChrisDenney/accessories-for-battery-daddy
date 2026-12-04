@@ -44,7 +44,8 @@ SLOT_ORDER = ["AA", "AAA", "C", "D"]
 TUBE_OD_MM = {"AA": "14.23", "AAA": "10.73", "C": "25.2", "D": "32.97"}
 # Sleeves that have a print profile on MakerWorld. The model page's table lists only these (plus the ones a
 # kit run adds), so a kit never advertises a sleeve that isn't up yet. Add a key here once it's published.
-ON_MAKERWORLD = ["LR44", "LR621", "LR754", "CR1620", "CR2032", "CR2025", "CR2450", "CR2016", "LR41", "SR626"]
+ON_MAKERWORLD = ["LR44", "LR621", "LR754", "CR1620", "CR2032", "CR2025", "CR2450", "CR2016", "LR41", "SR626",
+                 "LR621_AAA", "CR2032_C"]
 
 
 def base(key):
@@ -140,8 +141,9 @@ def pictures_for(cell):
     return sorted((ROOT / "images" / "generic").glob("*.jpg")), False
 
 
-PRINTED_NOTE = ("✅ = printed and fit-tested in a real Battery Daddy case. The others are the same design with a "
-                "fit-tested tube, but I haven't printed them as full sleeves myself. Each cell has its own print profile.")
+PRINTED_NOTE = ("✅ = printed and fit-tested in a real Battery Daddy case. Sizes without a ✅ are the same design "
+                "with a fit-tested tube, but I haven't printed them as full sleeves myself. Each one has its own print "
+                "profile.")
 TABLE_START, TABLE_END = "<!-- cell-table: made by tools/makerworld_kit.py -->", "<!-- /cell-table -->"
 
 
@@ -156,8 +158,14 @@ def slot_list(slots):
 
 
 def cell_table(keys=None):
-    lines = ["| Cell | Also sold as | Slot | Cells per sleeve | Printed |", "|---|---|---|---|---|"]
-    lines += [f"| {c} | {a} | {s} | {n} | {'✅ Yes' if p else 'Not yet'} |" for c, a, s, n, p in cell_rows(keys)]
+    """One row per cell; the slots it comes in, each with its cells per sleeve and ✅ if printed."""
+    rows = {}
+    for c, a, s, n, p in cell_rows(keys):
+        rows.setdefault(c, (a, []))[1].append((s, n, p))
+    lines = ["| Cell | Also sold as | Slot: cells per sleeve |", "|---|---|---|"]
+    for c, (a, fits) in rows.items():
+        fits.sort(key=lambda x: SLOT_ORDER.index(x[0]))
+        lines.append(f"| {c} | {a} | {', '.join(f'{s}: {n}' + (' ✅' if p else '') for s, n, p in fits)} |")
     return "\n".join(lines)
 
 
@@ -234,7 +242,7 @@ def kit(cell, folder, v, live):
     table = cell_table(live)
     all_cells = ", ".join(dict.fromkeys(base(c) for c in CELLS if c in live))
     slots = [s for s in SLOT_ORDER if s in {CELLS[c] for c in live}]
-    model_title = f"Coin-Cell Sleeves for Battery Daddy ({slot_list(slots)} slots)"
+    model_title = f"Coin-Cell Sleeves for Battery Daddy ({'/'.join(slots)})"  # Chris's style: (AA/AAA/C/D)
     tube_ods = ", ".join(f"{s} {TUBE_OD_MM[s]} mm" for s in slots)
     tags = [name.lower()] + [a.lower() for a in alts if not a.isdigit()]
     pictures = sorted(f for f in att.iterdir() if f.name[:2].isdigit())
@@ -313,7 +321,7 @@ Do this by editing the existing model. Don't create a new model.
 {pic_plain}
 
 3. Model description:
-   - Make the cell table match this one exactly. It adds the {label(cell)} row and has a "Printed" column; if the live table doesn't have that column yet, add it. Leave "Also sold as" cells blank where this shows nothing.
+   - Make the cell table match this one exactly: one row per cell, listing every slot it comes in with its cells per sleeve (this adds {label(cell)}). If the live table still has one row per cell and slot, or a separate "Printed" column, replace it with this layout. Leave "Also sold as" cells blank where this shows nothing.
 {ind(table, 5)}
    - The sentence right under the table must read exactly (replace whatever is there now, such as "All N have been printed and fit-tested..."):
      {PRINTED_NOTE}
