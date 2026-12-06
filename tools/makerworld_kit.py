@@ -271,6 +271,8 @@ Photos: {"real photos of this cell's sleeve" if printed else "GENERIC photos (no
 **Pictures** (upload in this order; the profile form has no real-life flag, and they don't go in the model gallery):
 {pic_lines}
 
+**Cover:** the first picture (the in-case photo) must be the profile's cover, the key image on the model page's Print Files list. MakerWorld keeps the `.3mf` plate render as cover unless you hover the first photo and click "Set as cover" (its label then reads "As cover").
+
 **Project file:** `{bs.name}`
 
 ## Model page
@@ -319,6 +321,7 @@ Do this by editing the existing model. Don't create a new model.
 {ind(desc, 5)}
    - Pictures, in this order. The profile form has no real-life photo option; that's fine, leave them as ordinary pictures. Don't add them to the model's gallery or real-life photos on the Edit Model page:
 {pic_plain}
+   - Make the first picture (the in-case photo) the cover: hover it and click "Set as cover" (its label then reads "As cover"). Otherwise MakerWorld uses the plate render as the key image in the model page's Print Files list.
 
 3. Model description:
    - Make the cell table match this one exactly: one row per cell, listing every slot it comes in with its cells per sleeve (this adds {label(cell)}). If the live table still has one row per cell and slot, or a separate "Printed" column, replace it with this layout. Leave "Also sold as" cells blank where this shows nothing.
