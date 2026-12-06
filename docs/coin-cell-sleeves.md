@@ -1,6 +1,6 @@
-# Coin-cell sleeves: family overview (v2.10)
+# Coin-cell sleeves: family overview (v2.13)
 
-Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/battery_daddy_coin_sleeve.scad), one parametric model for every cell. Set `cell = "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016" | "LR41" | "SR626"`. The cell count is worked out automatically from the target height; `n_override` forces a count. The design history of the earlier LR44-only model is in [`history/`](history/).
+Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/battery_daddy_coin_sleeve.scad), one parametric model for every cell. Set `cell = "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016" | "LR41" | "SR626" | "CR1632" | "CR2430" | "LR1130" | "SR920"`. The cell count is worked out automatically from the target height; `n_override` forces a count. The design history of the earlier LR44-only model is in [`history/`](history/).
 
 **Print everything at 100%.** Files are named with their version, and tube objects carry their outside diameter in the name (e.g. `CR1620_tube_v2.10_OD32.97`).
 
@@ -9,7 +9,7 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 - **AAA and C fit tests** (v2.12): bare tubes with 1–6 rim notches. C: 24.8 / **25.2** / 25.6 / 26.0, and 25.2 was perfect. AAA: 9.93 / 10.13 / 10.33 / 10.53 / **10.73** / 10.93; 10.53 was very good, 10.73 perfect and 10.93 too large.
 - **D fit test:** of the test cups at 33.37 / 33.17 / 32.97 / 32.77 OD, **32.97 was perfect**. The Battery Daddy D slots seem to taper, narrower at the bottom.
 - **D sleeves are DONE** (v2.8): CR1620, CR2032 and CR2025 use a 32.968 OD tube; all three are printed and confirmed to work.
-- **Cells added later** (CR2450, CR2016, LR41, SR626 and any new ones) reuse the proven AA or D tube, head and cap (the AAA and C sleeves use the same design with fit-tested tubes); only the pockets are new. Which ones have been printed is in the **Printed** column of the README cell table.
+- **Cells added later** (CR2450, CR2016, LR41, SR626, CR1632, CR2430, LR1130, SR920 and any new ones) reuse the proven AA or D tube, head and cap (the AAA and C sleeves use the same design with fit-tested tubes); only the pockets are new. Since 2026-12-06 every sleeve is printed before it is published, and the README cell table lists a sleeve only once `images/<CELL>/` has its photos.
 
 ## Lessons
 - **Keep tube walls at 0.7 mm or more** (0.4 nozzle). A 0.708 wall prints true; 0.60 printed as about 0.80 and grew the OD by about 0.17.
@@ -58,8 +58,14 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 | CR2016 | 20.0 × 1.6 | C | 13 | 49.8 mm | CR / 2016, 5.5 mm | 2.6 |
 | CR2025 | 20.0 × 2.5 | C | 10 | 49.8 mm | CR / 2025, 5.5 mm | 2.6 |
 | CR2032 | 20.0 × 3.2 | C | 9 | 49.8 mm | CR / 2032, 5.5 mm | 2.6 |
+| CR1632 | 16.0 × 3.2 | D | 11 | 61.3 mm | CR / 1632, 7.2 mm | 14.4 |
+| CR1632 | 16.0 × 3.2 | C | 9 | 49.8 mm | CR / 1632, 5.5 mm | 6.6 |
+| CR2430 | 24.5 × 3.0 | D | 11 | 61.3 mm | CR / 2430, 7.2 mm | 5.9 |
+| LR1130 / AG10 / 389 | 11.6 × 3.1 | AA | 9 | 50.3 mm | LR / 1130, 3.0 mm | 0.74 (LR44 layout: e = 0.5, walls to 72°) |
+| SR920 / 371 / AG6 | 9.5 × 2.1 | AA | 11 | 50.3 mm | SR / 920, 3.9 mm | 2.6 |
 
 ## Change log
+- **v2.13:** Added CR1632 (D, 11 cells; C, 9), CR2430 (D, 11), LR1130 / AG10 (AA, 9) and SR920 / 371 (AA, 11). LR1130 is as wide as the LR44 (11.6 mm), which would leave only a 0.49 mm back spine, so every 11.6 mm cell in the AA slot now uses the LR44's proven layout (cell 0.5 mm off centre, side walls to 72°, 0.74 mm spine). The LR44 itself and the other existing sleeves are unchanged.
 - **v2.12:** AAA and C slots (`slot_override = "AAA"` / `"C"`), with fit-tested tubes: AAA OD 10.73 (wall 0.708, gap 0.2145, like AA) and C OD 25.2 (wall 0.905, gap 0.229, like D). New sleeves: LR621 and SR626 in AAA; CR1620, CR2016, CR2025 and CR2032 in C (build keys `<CELL>_AAA` / `<CELL>_C`). Labels scale with the smaller caps. `part = "fit_tube"` makes bare fit-test tubes (`tube_od_delta`, `fit_notches`); `tools/fit_test.py` puts them on one plate. A size guard refuses any cell that would leave less than 1.0 mm of back spine. AA and D sleeves unchanged.
 - **v2.11:** Added LR41 and SR626 / 377 (AA slot, 8 and 10 cells). The existing sleeves are unchanged.
 - **v2.10:** Added CR2016 (D slot, 17 cells). The existing sleeves are unchanged.
@@ -84,6 +90,10 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 - CR2016: standard 20.0 × 1.6 maximum (Energizer and Panasonic datasheets: 19.8–20.0 dia, 1.45–1.6 thick)
 - LR41 / 392 / AG3: IEC 7.9 × 3.6 maximum (Energizer 392/384 datasheet: 7.75–7.90 dia, 3.40–3.60 thick)
 - SR626 / 377 / AG4: IEC 6.8 × 2.6 maximum (Energizer 377/376 datasheet: 6.65–6.80 dia, 2.45–2.60 thick)
+- CR1632: standard 16.0 × 3.2 maximum
+- CR2430: standard 24.5 × 3.0 maximum
+- LR1130 / AG10 / 389: 11.6 × 3.05 nominal (cross-reference charts list 3.0–3.1); modelled at 3.1
+- SR920 / 371 / AG6: 9.5 × 2.05 (Maxell and Murata cross-reference charts; some list 2.10); modelled at 2.10
 
 ## Output files
 `tools/build_all.py` (and the release workflow) produces:
@@ -93,5 +103,5 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 `tools/bambu_export.py` (local Mac with Bambu Studio, not CI) then runs the Bambu Studio command line on each plate and writes `BatteryDaddy_<CELL>_sleeve_v<X.Y>_bs.3mf`, sliced with X1C 0.4 / 0.20mm Standard / Bambu PLA Matte white + blue. MakerWorld needs this version. The profiles come from the installed Bambu Studio, with the `inherits` chain merged by the script, because the command line doesn't resolve parent filament profiles itself. MakerWorld accepted the first file made this way (CR2450 v2.9, 2026-11-28).
 
 ## Ideas
-- More cells: LR41, SR626, and 9V-slot versions
+- More cells: 9V-slot versions; hearing-aid sizes 312, 13 and 675 (same sizes as LR41, LR754 and LR44, so label-only variants)
 - Hollowing the thick back spine of the D cartridges to save filament

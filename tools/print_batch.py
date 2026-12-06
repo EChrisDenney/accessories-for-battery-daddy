@@ -11,7 +11,7 @@ Usage:
     python3 tools/print_batch.py --dir build/ci-v2.12/3mf CR2032_C LR41  # just these
     python3 tools/print_batch.py --dir ... --name my_batch
 
-"Not printed yet" = no photos in images/<KEY>/ (the README table's Printed column).
+"Not printed yet" = no photos in images/<KEY>/ (such cells are also left out of the README table).
 
 Copyright (c) 2026 Chris Denney. MIT License (see tools/LICENSE).
 """

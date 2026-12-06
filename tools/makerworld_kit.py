@@ -4,15 +4,15 @@
 For each cell it writes build/makerworld/<CELL>/ with:
     attach/                                    every file to drag into the Claude in Chrome chat:
                                                the Bambu Studio _bs.3mf, the four STLs, the .scad and the
-                                               profile pictures (the cell's two photos, or the generic ones
-                                               if it wasn't printed, then the plate thumbnail)
+                                               profile pictures (Chris's two photos of the printed sleeve,
+                                               then the plate thumbnail)
     listing.md                                 profile title and description, description table row,
                                                tags, stats and a draft reply to the requester
     claude_in_chrome_prompt.md                 paste this into Claude in Chrome to do the upload
 
-It also keeps the cell table in README.md up to date (between the cell-table markers). A cell counts as
-printed when images/<CELL>/ has its two photos; that drives the table's Printed column, the pictures and
-the wording. `--readme` updates the README table without building any kits.
+It also keeps the cell table in README.md up to date (between the cell-table markers). Every sleeve is printed
+before it is published (since 2026-12-06), so a cell gets a kit only once images/<CELL>/ has its two photos;
+until then it is skipped, and left out of the README table. `--readme` updates the README table without building any kits.
 
 Usage:
     python3 tools/makerworld_kit.py --dir build/ci-v2.9/3mf CR2450
@@ -80,6 +80,29 @@ ALT_NAMES = {
     "CR2016": [],
     "LR41": ["AG3", "392", "384", "192"],
     "SR626": ["377", "376", "AG4", "177"],
+    "CR1632": [],
+    "CR2430": [],
+    "LR1130": ["AG10", "LR54", "389", "390", "189"],
+    "SR920": ["371", "370", "AG6", "LR921"],
+}
+
+# What the cell is commonly used in: the table's last column. Car keys vary by model and year, so only makes that
+# owner's manuals or several sources agree on (research 2026-12-06), and "some" where it's only part of the range.
+USES = {
+    "LR44": "Calculators, digital calipers, laser pointers, toys",
+    "LR621": "Watches",
+    "LR754": "Watches, small toys",
+    "CR1620": "Car keys: some Mazda, older Subaru. Small remotes",
+    "CR2032": "Car keys: most Toyota, Honda, Nissan, Ford, VW, BMW, Hyundai and Kia remotes. AirTags, scales, PC motherboards",
+    "CR2025": "Car keys: older Mercedes, some VW (Golf Mk6/Mk7), Ford and Mazda. Remotes",
+    "CR2450": "Car keys: Kia smart keys, BMW and MINI keyless keys, newer GM, some Land Rover. Bike computers",
+    "CR2016": "Car keys: older GM 3-button (two cells), some Toyota. Fitness trackers, remotes",
+    "LR41": "Thermometers, laser pointers, toys",
+    "SR626": "Watches",
+    "CR1632": "Car keys: some Toyota and Lexus smart keys, some Subaru",
+    "CR2430": "Car keys: Volvo (S60, S80, V60, V70, XC60, XC70)",
+    "LR1130": "Calculators, laser pointers, toys",
+    "SR920": "Watches",
 }
 
 
@@ -134,22 +157,20 @@ def fmt_grams(grams):
 
 
 # ---------- the kit ----------
-def pictures_for(cell):
+def photos(cell):
+    """Chris's two photos of the printed sleeve, or None if they haven't arrived yet."""
     own = [ROOT / "images" / cell / f"{cell}_in_case.jpg", ROOT / "images" / cell / f"{cell}_cartridge.jpg"]
-    if all(p.exists() for p in own):
-        return own, True
-    return sorted((ROOT / "images" / "generic").glob("*.jpg")), False
+    return own if all(p.exists() for p in own) else None
 
 
-PRINTED_NOTE = ("✅ = printed and fit-tested in a real Battery Daddy case. Sizes without a ✅ are the same design "
-                "with a fit-tested tube, but I haven't printed them as full sleeves myself. Each one has its own print "
-                "profile.")
+TABLE_NOTE = ("Every sleeve has been printed and fit-tested in a real Battery Daddy case, and each one has its own "
+              "print profile. Car keys vary by model and year, so check the code on the old cell first.")
 TABLE_START, TABLE_END = "<!-- cell-table: made by tools/makerworld_kit.py -->", "<!-- /cell-table -->"
 
 
 def cell_rows(keys=None):
-    """Cells in CELLS order (all, or just `keys`): (cell, other names, slot, cells per sleeve, printed)."""
-    return [(base(c), ", ".join(ALT_NAMES[base(c)]), s, cells_per_sleeve(c), pictures_for(c)[1])
+    """Cells in CELLS order (all, or just `keys`): (cell, other names, slot, cells per sleeve)."""
+    return [(base(c), ", ".join(ALT_NAMES[base(c)]), s, cells_per_sleeve(c))
             for c, s in CELLS.items() if keys is None or c in keys]
 
 
@@ -158,14 +179,14 @@ def slot_list(slots):
 
 
 def cell_table(keys=None):
-    """One row per cell; the slots it comes in, each with its cells per sleeve and ✅ if printed."""
+    """One row per cell: the slots it comes in, each with its cells per sleeve, and what it's used in."""
     rows = {}
-    for c, a, s, n, p in cell_rows(keys):
-        rows.setdefault(c, (a, []))[1].append((s, n, p))
-    lines = ["| Cell | Also sold as | Slot: cells per sleeve |", "|---|---|---|"]
+    for c, a, s, n in cell_rows(keys):
+        rows.setdefault(c, (a, []))[1].append((s, n))
+    lines = ["| Cell | Also sold as | Slot: cells per sleeve | Common uses |", "|---|---|---|---|"]
     for c, (a, fits) in rows.items():
         fits.sort(key=lambda x: SLOT_ORDER.index(x[0]))
-        lines.append(f"| {c} | {a} | {', '.join(f'{s}: {n}' + (' ✅' if p else '') for s, n, p in fits)} |")
+        lines.append(f"| {c} | {a} | {', '.join(f'{s}: {n}' for s, n in fits)} | {USES[c]} |")
     return "\n".join(lines)
 
 
@@ -176,7 +197,8 @@ def update_readme():
         sys.exit(f"README.md is missing the {TABLE_START} / {TABLE_END} markers")
     head, rest = text.split(TABLE_START, 1)
     _, tail = rest.split(TABLE_END, 1)
-    new = f"{head}{TABLE_START}\n{cell_table()}\n\n{PRINTED_NOTE}\n{TABLE_END}{tail}"
+    printed = [c for c in CELLS if photos(c)]  # a sleeve joins the table once it's printed and photographed
+    new = f"{head}{TABLE_START}\n{cell_table(printed)}\n\n{TABLE_NOTE}\n{TABLE_END}{tail}"
     if new != text:
         readme.write_text(new)
         print("README.md: cell table updated")
@@ -211,7 +233,7 @@ def kit(cell, folder, v, live):
     find_stls(folder, cell, att)
     shutil.copy2(SCAD, att / SCAD.name)
 
-    pics, printed = pictures_for(cell)
+    pics = photos(cell)
     for i, p in enumerate(pics, 1):
         shutil.copy2(p, att / f"{i:02d}_{p.name}")
     with zipfile.ZipFile(bs) as z:
@@ -232,13 +254,6 @@ def kit(cell, folder, v, live):
             "- Filament 1 (white): tube, cartridge and cap body. Filament 2 (blue): cap label.\n"
             "- Tube prints upright; cartridge lies on its flat back with a brim; cap prints face-down.\n"
             "- Print at 100% scale; the fit is tuned on real prints.")
-    if not printed and extra_slot:
-        desc += f"\n- Not printed by me yet as a full sleeve; the {slot} tube size is fit-tested in real {slot} " \
-                "slots, and the cartridge and cap are the same design as the other sleeves. Photos show a " \
-                "sleeve of the same design."
-    elif not printed:
-        desc += "\n- Not printed by me yet (I don't have these cells); it uses the same proven tube as the other " \
-                f"{slot} sleeves. Photos show a sleeve of the same design."
     table = cell_table(live)
     all_cells = ", ".join(dict.fromkeys(base(c) for c in CELLS if c in live))
     slots = [s for s in SLOT_ORDER if s in {CELLS[c] for c in live}]
@@ -250,15 +265,12 @@ def kit(cell, folder, v, live):
     pic_lines = "\n".join(f"- `{f.name}`" for f in pictures)
     raw_lines = "\n".join(f"- `{f.name}`" for f in raw)
     reply = (f"Good news: the {name} fits! I've added a {name} sleeve (holds {n} in {a_slot}) as a new "
-             "print profile on this model. " + ("" if printed else
-             "I don't have any of these cells, so I haven't printed it myself yet. It uses the same tube as the "
-             "other sleeves that fit, but please let me know how it works for you."))
+             "print profile on this model. I printed it and checked it in my own Battery Daddy.")
 
     (out / "listing.md").write_text(f"""# MakerWorld listing: {cell} (v{v})
 
 Cell: {dia} × {thick} mm max, {slot} slot, **{n} cells per sleeve**.
 Slice: {time}, {fmt_grams(grams)}.
-Photos: {"real photos of this cell's sleeve" if printed else "GENERIC photos (not printed yet)"}.
 
 ## Print profile
 **Title:** `{title}`
@@ -279,13 +291,13 @@ Photos: {"real photos of this cell's sleeve" if printed else "GENERIC photos (no
 **Raw model files to add** (replace the `.scad` with this newer one):
 {raw_lines}
 
-**Description table** (the whole table, with the {cell} row and the Printed column):
+**Description table** (the whole table, with the {cell} row and the Common uses column):
 ```
 {table}
 ```
 The sentence under the table, word for word:
 ```
-{PRINTED_NOTE}
+{TABLE_NOTE}
 ```
 The pitch paragraph lists every cell: {all_cells}.
 
@@ -324,10 +336,10 @@ Do this by editing the existing model. Don't create a new model.
    - Make the first picture (the in-case photo) the cover: hover it and click "Set as cover" (its label then reads "As cover"). Otherwise MakerWorld uses the plate render as the key image in the model page's Print Files list.
 
 3. Model description:
-   - Make the cell table match this one exactly: one row per cell, listing every slot it comes in with its cells per sleeve (this adds {label(cell)}). If the live table still has one row per cell and slot, or a separate "Printed" column, replace it with this layout. Leave "Also sold as" cells blank where this shows nothing.
+   - Make the cell table match this one exactly: one row per cell, listing every slot it comes in with its cells per sleeve (this adds {label(cell)}). If the live table still has ✅ marks, a "Printed" column or no "Common uses" column, replace it with this layout. Leave "Also sold as" cells blank where this shows nothing.
 {ind(table, 5)}
    - The sentence right under the table must read exactly (replace whatever is there now, such as "All N have been printed and fit-tested..."):
-     {PRINTED_NOTE}
+     {TABLE_NOTE}
    - Make sure the cell list in the opening paragraph names every cell: {all_cells}; and that it says the sleeves fit {slot_list(slots).replace(" & ", " and ")} slots.
    - In the "Fit notes" section, the tube outside diameters should read: {tube_ods}.
 
@@ -342,7 +354,7 @@ Do this by editing the existing model. Don't create a new model.
 
 If any of the {n_files} attachments is missing, stop and tell me which before changing anything.
 """)
-    return out, printed
+    return out
 
 
 def main():
@@ -354,6 +366,9 @@ def main():
     missing = sorted({base(c) for c in CELLS} - set(ALT_NAMES))
     if missing:
         sys.exit(f"Add {missing} to ALT_NAMES in tools/makerworld_kit.py (use [] if it has no other names).")
+    missing = sorted({base(c) for c in CELLS} - set(USES))
+    if missing:
+        sys.exit(f"Add {missing} to USES in tools/makerworld_kit.py (what the cell is commonly used in).")
     update_readme()
     if args.readme:
         return
@@ -364,10 +379,12 @@ def main():
     v = version()
     live = list(ON_MAKERWORLD)
     for cell in cells:  # in order: each kit's table also lists the cells before it in this run
+        if not photos(cell):  # only printed sleeves are published, with Chris's photos
+            print(f"[{cell}] skipped: no photos in images/{cell}/ yet (print it first)")
+            continue
         live.append(cell)
-        out, printed = kit(cell, Path(args.dir).resolve(), v, live)
-        print(f"[{cell}] {out.relative_to(ROOT)}/  ({cells_per_sleeve(cell)} cells, "
-              f"{'own photos' if printed else 'generic photos'})")
+        out = kit(cell, Path(args.dir).resolve(), v, live)
+        print(f"[{cell}] {out.relative_to(ROOT)}/  ({cells_per_sleeve(cell)} cells)")
 
 
 if __name__ == "__main__":

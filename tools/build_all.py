@@ -27,9 +27,11 @@ CELLS = {  # cell -> slot (must match the presets in the .scad)
     "LR44": "AA", "LR621": "AA", "LR754": "AA",
     "CR1620": "D", "CR2032": "D", "CR2025": "D", "CR2450": "D", "CR2016": "D",
     "LR41": "AA", "SR626": "AA",
+    "CR1632": "D", "CR2430": "D", "LR1130": "AA", "SR920": "AA",
     # cells in a slot other than their preset's: <CELL>_<SLOT> (rendered with slot_override)
     "LR621_AAA": "AAA", "SR626_AAA": "AAA",
     "CR1620_C": "C", "CR2016_C": "C", "CR2025_C": "C", "CR2032_C": "C",
+    "CR1632_C": "C",
 }
 TUBE_OD = {"AA": "14.23", "D": "32.97", "AAA": "10.73", "C": "25.20"}  # goes into the tube object name
 PARTS = ["core", "tube", "cap_body", "cap_text"]

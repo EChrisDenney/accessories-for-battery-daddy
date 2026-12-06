@@ -23,20 +23,20 @@ Photos of every printed sleeve, in the case and taken apart, are in [`images/`](
 To use it, pull the sleeve out, tip out one cell and put it all back.
 
 <!-- cell-table: made by tools/makerworld_kit.py -->
-| Cell | Also sold as | Slot: cells per sleeve |
-|---|---|---|
-| LR44 | AG13, 357, A76 | AA: 6 ✅ |
-| LR621 | AG1, 364 | AA: 11 ✅, AAA: 10 ✅ |
-| LR754 | AG5, 393 | AA: 6 ✅ |
-| CR1620 |  | C: 12 ✅, D: 15 ✅ |
-| CR2032 |  | C: 9 ✅, D: 11 ✅ |
-| CR2025 |  | C: 10 ✅, D: 13 ✅ |
-| CR2450 |  | D: 8 ✅ |
-| CR2016 |  | C: 13 ✅, D: 17 ✅ |
-| LR41 | AG3, 392, 384, 192 | AA: 8 ✅ |
-| SR626 | 377, 376, AG4, 177 | AA: 10 ✅, AAA: 9 ✅ |
+| Cell | Also sold as | Slot: cells per sleeve | Common uses |
+|---|---|---|---|
+| LR44 | AG13, 357, A76 | AA: 6 | Calculators, digital calipers, laser pointers, toys |
+| LR621 | AG1, 364 | AA: 11, AAA: 10 | Watches |
+| LR754 | AG5, 393 | AA: 6 | Watches, small toys |
+| CR1620 |  | C: 12, D: 15 | Car keys: some Mazda, older Subaru. Small remotes |
+| CR2032 |  | C: 9, D: 11 | Car keys: most Toyota, Honda, Nissan, Ford, VW, BMW, Hyundai and Kia remotes. AirTags, scales, PC motherboards |
+| CR2025 |  | C: 10, D: 13 | Car keys: older Mercedes, some VW (Golf Mk6/Mk7), Ford and Mazda. Remotes |
+| CR2450 |  | D: 8 | Car keys: Kia smart keys, BMW and MINI keyless keys, newer GM, some Land Rover. Bike computers |
+| CR2016 |  | C: 13, D: 17 | Car keys: older GM 3-button (two cells), some Toyota. Fitness trackers, remotes |
+| LR41 | AG3, 392, 384, 192 | AA: 8 | Thermometers, laser pointers, toys |
+| SR626 | 377, 376, AG4, 177 | AA: 10, AAA: 9 | Watches |
 
-✅ = printed and fit-tested in a real Battery Daddy case. Sizes without a ✅ are the same design with a fit-tested tube, but I haven't printed them as full sleeves myself. Each one has its own print profile.
+Every sleeve has been printed and fit-tested in a real Battery Daddy case, and each one has its own print profile. Car keys vary by model and year, so check the code on the old cell first.
 <!-- /cell-table -->
 
 ### Download
