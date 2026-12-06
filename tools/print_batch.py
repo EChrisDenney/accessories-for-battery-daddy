@@ -66,7 +66,7 @@ def main():
     args = ap.parse_args()
 
     v = mk.version()
-    cells = args.cells or [c for c in mk.CELLS if not mk.pictures_for(c)[1]]
+    cells = args.cells or [c for c in mk.CELLS if not mk.photos(c)]
     folder = Path(args.dir).resolve()
     plates = [folder / f"BatteryDaddy_{c}_sleeve_v{v}.3mf" for c in cells]
     missing = [p.name for p in plates if not p.exists()]
