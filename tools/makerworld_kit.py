@@ -191,6 +191,24 @@ def cell_table(keys=None):
     return "\n".join(lines)
 
 
+# MakerWorld's page CSS lets table cells break anywhere (word-break: break-word), so without set widths the Cell
+# column shrinks until names split ("LR62/1"). CKEditor there keeps a <colgroup> (its column-resize plugin), so the
+# model-page table goes in as HTML with these widths: the name column never wraps, the uses column does.
+COL_WIDTHS = [14, 22, 17, 47]  # % for Cell, Also sold as, Slot: cells per sleeve, Common uses
+
+
+def cell_table_html(keys=None):
+    """The model-page table as CKEditor HTML, with column widths (see COL_WIDTHS)."""
+    md = cell_table(keys).splitlines()
+    esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")
+    cells = lambda line: [c.strip() for c in line.strip("|").split("|")]
+    cg = "<colgroup>" + "".join(f'<col style="width:{w}%;">' for w in COL_WIDTHS) + "</colgroup>"
+    head = "<thead><tr>" + "".join(f"<th>{esc(c)}</th>" for c in cells(md[0])) + "</tr></thead>"
+    body = "<tbody>" + "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in cells(l)) + "</tr>"
+                               for l in md[2:]) + "</tbody>"
+    return f'<table class="ck-table-resized">{cg}{head}{body}</table>'
+
+
 def update_readme():
     readme = ROOT / "README.md"
     text = readme.read_text()
@@ -292,9 +310,14 @@ Slice: {time}, {fmt_grams(grams)}.
 **Raw model files to add** (replace the `.scad` with this newer one):
 {raw_lines}
 
-**Description table** (the whole table, with the {cell} row and the Common uses column):
+**Description table** (the whole table, with the {cell} row and the Common uses column). On MakerWorld, put it in as
+the HTML below (replace the old `<table>...</table>` in the CKEditor `getData()` string and `setData()` it): its
+`<colgroup>` keeps the Cell column from wrapping mid-name. The markdown is for reading:
 ```
 {table}
+```
+```html
+{cell_table_html(live)}
 ```
 The sentence under the table, word for word:
 ```
@@ -337,7 +360,7 @@ Do this by editing the existing model. Don't create a new model.
    - Make the first picture (the in-case photo) the cover: hover it and click "Set as cover" (its label then reads "As cover"). Otherwise MakerWorld uses the plate render as the key image in the model page's Print Files list.
 
 3. Model description:
-   - Make the cell table match this one exactly: one row per cell, listing every slot it comes in with its cells per sleeve (this adds {label(cell)}). If the live table still has ✅ marks, a "Printed" column or no "Common uses" column, replace it with this layout. Leave "Also sold as" cells blank where this shows nothing.
+   - Make the cell table match this one exactly: one row per cell, listing every slot it comes in with its cells per sleeve (this adds {label(cell)}). If the live table still has ✅ marks, a "Printed" column or no "Common uses" column, replace it with this layout. Leave "Also sold as" cells blank where this shows nothing. Keep the Cell column wide enough that names never wrap (set its width to about 14% of the table; the Common uses column takes the rest and wraps).
 {ind(table, 5)}
    - The sentence right under the table must read exactly (replace whatever is there now, such as "All N have been printed and fit-tested..."):
      {TABLE_NOTE}

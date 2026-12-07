@@ -17,6 +17,7 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 - The printer (Bambu X1C) runs about 0.03 mm under on the OD when the wall is printable.
 - Give every file a version in its name, so an old download can't be mistaken for a new one.
 - The Battery Daddy slots vary from slot to slot and may taper. Settle the OD with full-depth test cups, stepping 0.2 mm at a time.
+- **Small cap labels: 3.0 mm letters are the floor.** The LR1130's four-digit "1130" on the 14.9 mm AA cap (3.0 mm, v2.13) printed readable, but the "1"s came out heavy and blobby at that size. For the next long label on an AA or AAA cap, use a shorter name if the cell has a common one (e.g. "AG10"), or try a narrower font or wider letter spacing, rather than going below 3.0 mm. The LR1130 itself stays as printed (Chris, 2026-12-06).
 
 ## Design principles
 - A pocketed cartridge slides out of a closed-bottom tube. One cell per pocket, with 1.2 mm shelves between them so cells never touch.
