@@ -31,8 +31,10 @@ jobs:
       - name: Render, build 3MF plates and check meshes
         run: python3 tools/build_all.py
 
-      - name: Zip STLs
-        run: cd build && zip -r stl.zip stl
+      - name: Zip STLs (versioned name, like every other output file)
+        run: |
+          VER=$(head -1 coin-cell-sleeve/battery_daddy_coin_sleeve.scad | grep -o 'v[0-9]*\.[0-9]*')
+          cd build && zip -r "BatteryDaddy_sleeve_STLs_${VER}.zip" stl
 
       - name: Upload build output
         uses: actions/upload-artifact@v4
@@ -40,7 +42,21 @@ jobs:
           name: sleeves
           path: |
             build/3mf/*.3mf
-            build/stl.zip
+            build/*.zip
+
+      - name: Release notes from the change log (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          VER="${GITHUB_REF_NAME}"
+          {
+            echo "## What's new in ${VER}"
+            echo
+            grep -F -- "- **${VER}:**" docs/coin-cell-sleeves.md | sed "s/^- \*\*${VER}:\*\* //" || true
+            echo
+            echo "Files: one Bambu Studio plate (\`.3mf\`) per sleeve, cap label already on filament 2, and every STL in the zip."
+            echo "Print profiles with photos: https://makerworld.com/en/models/3673397"
+          } > build/release_notes.md
+          cat build/release_notes.md
 
       - name: Publish release (tags only)
         if: startsWith(github.ref, 'refs/tags/v')
@@ -48,5 +64,6 @@ jobs:
         with:
           files: |
             build/3mf/*.3mf
-            build/stl.zip
+            build/*.zip
+          body_path: build/release_notes.md
           generate_release_notes: true

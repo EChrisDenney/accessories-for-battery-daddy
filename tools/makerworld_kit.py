@@ -4,8 +4,8 @@
 For each cell it writes build/makerworld/<CELL>/ with:
     attach/                                    every file to drag into the Claude in Chrome chat:
                                                the Bambu Studio _bs.3mf, the four STLs, the .scad and the
-                                               profile pictures (Chris's two photos of the printed sleeve,
-                                               then the plate thumbnail)
+                                               profile pictures (Chris's two photos of the printed sleeve:
+                                               in the case, then the cartridge)
     listing.md                                 profile title and description, description table row,
                                                tags, stats and a draft reply to the requester
     claude_in_chrome_prompt.md                 paste this into Claude in Chrome to do the upload
@@ -19,7 +19,7 @@ Usage:
     python3 tools/makerworld_kit.py --dir build/ci-v2.9/3mf          # every cell
     python3 tools/makerworld_kit.py --readme                          # just the README table
 
-Run tools/bambu_export.py first so the _bs.3mf exists. The STLs come from <dir>/../stl/ or <dir>/../stl.zip.
+Run tools/bambu_export.py first so the _bs.3mf exists. The STLs come from <dir>/../stl/ or the STL zip in <dir>/..
 
 Copyright (c) 2026 Chris Denney. MIT License (see tools/LICENSE).
 """
@@ -65,7 +65,7 @@ def version():
         sys.exit("Could not find a version (vX.Y) on the first line of the .scad")
     return m.group(1)
 
-MODEL_URL = "https://makerworld.com/en/models/3673397-coin-cell-sleeves-for-battery-daddy-aa-d-slots"
+MODEL_URL = "https://makerworld.com/en/models/3673397-coin-cell-sleeves-for-battery-daddy-aa-aaa-c-d"
 REPO_URL = "https://github.com/EChrisDenney/accessories-for-battery-daddy"
 PARTS = ["tube", "core", "cap_body", "cap_text"]
 
@@ -225,7 +225,8 @@ def update_readme():
 
 def find_stls(folder, cell, out):
     stl_dir = folder.parent / "stl"
-    stl_zip = folder.parent / "stl.zip"
+    zips = sorted(folder.parent.glob("*.zip"))  # stl.zip (up to v2.13) or BatteryDaddy_sleeve_STLs_v<X.Y>.zip
+    stl_zip = zips[-1] if zips else folder.parent / "stl.zip"
     for part in PARTS:
         name = f"{cell}_{part}.stl"
         if (stl_dir / name).exists():
@@ -255,8 +256,6 @@ def kit(cell, folder, v, live):
     pics = photos(cell)
     for i, p in enumerate(pics, 1):
         shutil.copy2(p, att / f"{i:02d}_{p.name}")
-    with zipfile.ZipFile(bs) as z:
-        (att / f"{len(pics) + 1:02d}_{cell}_plate.png").write_bytes(z.read("Metadata/plate_1.png"))
 
     name = base(cell)
     dia, thick, _ = scad_presets()[name]
@@ -265,7 +264,7 @@ def kit(cell, folder, v, live):
     n = cells_per_sleeve(cell)
     alts = ALT_NAMES[name]
     time, grams = slice_stats(bs)
-    names = f"{name} / {', '.join(alts)}" if alts else name
+    names = " / ".join([name] + alts)  # e.g. "LR44 / AG13 / 357 / A76"
     title = f"{name}{' ' + slot if extra_slot else ''} sleeve v{v} - 0.2mm, PLA, 2 colors"
     a_slot = f"{'an' if slot.startswith('AA') else 'a'} {slot} slot"
     desc = (f"{names} sleeve: holds {n} cells in {a_slot}.\n"
@@ -299,7 +298,7 @@ Slice: {time}, {fmt_grams(grams)}.
 {desc}
 ```
 
-**Pictures** (upload in this order; the profile form has no real-life flag, and they don't go in the model gallery):
+**Pictures** (just these two, in this order; the profile form has no real-life flag, and they don't go in the model gallery):
 {pic_lines}
 
 **Cover:** the first picture (the in-case photo) must be the profile's cover, the key image on the model page's Print Files list. MakerWorld keeps the `.3mf` plate render as cover unless you hover the first photo and click "Set as cover" (its label then reads "As cover").

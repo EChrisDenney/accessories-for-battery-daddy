@@ -23,15 +23,14 @@ SCAD = ROOT / "coin-cell-sleeve" / "battery_daddy_coin_sleeve.scad"
 OUT = ROOT / "build"
 OPENSCAD = os.environ.get("OPENSCAD", "openscad")
 
-CELLS = {  # cell -> slot (must match the presets in the .scad)
-    "LR44": "AA", "LR621": "AA", "LR754": "AA",
-    "CR1620": "D", "CR2032": "D", "CR2025": "D", "CR2450": "D", "CR2016": "D",
-    "LR41": "AA", "SR626": "AA",
-    "CR1632": "D", "CR2430": "D", "LR1130": "AA", "SR920": "AA",
-    # cells in a slot other than their preset's: <CELL>_<SLOT> (rendered with slot_override)
-    "LR621_AAA": "AAA", "SR626_AAA": "AAA",
-    "CR1620_C": "C", "CR2016_C": "C", "CR2025_C": "C", "CR2032_C": "C",
-    "CR1632_C": "C",
+# cell -> slot (must match the presets in the .scad). The order here is the order of the cell tables (README and
+# MakerWorld) and of the MakerWorld print profiles: button cells, then coin cells, each by code; a cell's other-slot
+# versions (<CELL>_<SLOT>, rendered with slot_override) follow it.
+CELLS = {
+    "LR41": "AA", "LR44": "AA", "LR621": "AA", "LR621_AAA": "AAA", "LR754": "AA", "LR1130": "AA",
+    "SR626": "AA", "SR626_AAA": "AAA", "SR920": "AA",
+    "CR1620": "D", "CR1620_C": "C", "CR1632": "D", "CR1632_C": "C", "CR2016": "D", "CR2016_C": "C",
+    "CR2025": "D", "CR2025_C": "C", "CR2032": "D", "CR2032_C": "C", "CR2430": "D", "CR2450": "D",
 }
 TUBE_OD = {"AA": "14.23", "D": "32.97", "AAA": "10.73", "C": "25.20"}  # goes into the tube object name
 PARTS = ["core", "tube", "cap_body", "cap_text"]

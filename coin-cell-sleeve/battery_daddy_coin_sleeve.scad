@@ -1,4 +1,6 @@
-// Battery Daddy coin-cell sleeve: generic, v2.13
+// Battery Daddy coin-cell sleeve: generic, v2.14
+// v2.14: Customizer cleanup (MakerWorld's Customize button reads these): cell, slot and part are dropdowns, and the
+//        internal dimensions and fit-test settings are hidden. No geometry changes.
 // v2.13: added CR1632 (D, and C), CR2430 (D), LR1130 and SR920 (AA). LR1130 is LR44-sized (11.6 mm), so any
 //        11.6 mm cell in the AA slot now uses the LR44's proven layout (e = 0.5, walls to 72 deg); the LR44 itself
 //        is unchanged. No geometry changes to the existing sleeves.
@@ -35,13 +37,20 @@
 //
 // Copyright (c) 2026 Chris Denney. Licensed under CC BY-SA 4.0 (see LICENSE).
 
-/* ---------- selection (override with -D) ---------- */
-cell = "LR44";          // "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016" | "LR41" | "SR626" | "CR1632" | "CR2430" | "LR1130" | "SR920"
-part = "core";          // "core" | "tube" | "cap_body" | "cap_text" | "assembly" | "fit_tube"
-n_override = 0;         // 0 = as many cells as fit under the lid
-print_orient = true;
-slot_override = "";     // "" = the preset's slot; "AAA" or "C" puts the cell in that slot size instead
-tube_od_delta = 0;      // fit-test tubes only: added to the tube OD (the wall thickness stays the same)
+/* ---------- selection (OpenSCAD Customizer; override with -D) ---------- */
+/* [Sleeve] */
+// Battery
+cell = "LR44"; // [LR41, LR44, LR621, LR754, LR1130, SR626, SR920, CR1620, CR1632, CR2016, CR2025, CR2032, CR2430, CR2450]
+// Battery Daddy slot. AAA fits LR621 and SR626; C fits CR1620, CR1632, CR2016, CR2025 and CR2032.
+slot_override = ""; // [:The cell's usual slot (AA or D), AAA:AAA, C:C]
+// Part to render (print the tube, cartridge and both cap parts; the cap label is the second color)
+part = "core"; // [core:Cartridge, tube:Tube, cap_body:Cap body, cap_text:Cap label, assembly:Assembly preview]
+// Number of cells (0 = as many as fit under the lid; a smaller number leaves room to spare)
+n_override = 0; // [0:1:20]
+
+/* [Hidden] */
+print_orient = true;    // parts are laid out in print orientation
+tube_od_delta = 0;      // fit-test tubes only (part = "fit_tube"): added to the tube OD (the wall stays the same)
 fit_notches = 0;        // fit-test tubes only: notches in the top rim, to tell the sizes apart
 
 /* ---------- presets: [name, dia max, thick max, slot, line1, line2, label letter height] ---------- */

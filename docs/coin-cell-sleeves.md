@@ -1,10 +1,10 @@
-# Coin-cell sleeves: family overview (v2.13)
+# Coin-cell sleeves: family overview (v2.14)
 
 Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/battery_daddy_coin_sleeve.scad), one parametric model for every cell. Set `cell = "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016" | "LR41" | "SR626" | "CR1632" | "CR2430" | "LR1130" | "SR920"`. The cell count is worked out automatically from the target height; `n_override` forces a count. The design history of the earlier LR44-only model is in [`history/`](history/).
 
 **Print everything at 100%.** Files are named with their version, and tube objects carry their outside diameter in the name (e.g. `CR1620_tube_v2.10_OD32.97`).
 
-**Status (2026-11-28):**
+**Status (2026-12-07):**
 - **AA sleeves are DONE** (v2.6): LR44, LR621 and LR754 are printed and confirmed to fit perfectly.
 - **AAA and C fit tests** (v2.12): bare tubes with 1–6 rim notches. C: 24.8 / **25.2** / 25.6 / 26.0, and 25.2 was perfect. AAA: 9.93 / 10.13 / 10.33 / 10.53 / **10.73** / 10.93; 10.53 was very good, 10.73 perfect and 10.93 too large.
 - **D fit test:** of the test cups at 33.37 / 33.17 / 32.97 / 32.77 OD, **32.97 was perfect**. The Battery Daddy D slots seem to taper, narrower at the bottom.
@@ -66,6 +66,7 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 | SR920 / 371 / AG6 | 9.5 × 2.1 | AA | 11 | 50.3 mm | SR / 920, 3.9 mm | 2.6 |
 
 ## Change log
+- **v2.14:** Customizer cleanup, for MakerWorld's Customize button: the cell, slot and part are dropdowns (cells in code order), the cell count is a slider, and the internal dimensions and fit-test settings are hidden. Cell tables and print profiles now list cells in code order (button cells, then coin cells). STL zip renamed with its version. No geometry changes.
 - **v2.13:** Added CR1632 (D, 11 cells; C, 9), CR2430 (D, 11), LR1130 / AG10 (AA, 9) and SR920 / 371 (AA, 11). LR1130 is as wide as the LR44 (11.6 mm), which would leave only a 0.49 mm back spine, so every 11.6 mm cell in the AA slot now uses the LR44's proven layout (cell 0.5 mm off centre, side walls to 72°, 0.74 mm spine). The LR44 itself and the other existing sleeves are unchanged.
 - **v2.12:** AAA and C slots (`slot_override = "AAA"` / `"C"`), with fit-tested tubes: AAA OD 10.73 (wall 0.708, gap 0.2145, like AA) and C OD 25.2 (wall 0.905, gap 0.229, like D). New sleeves: LR621 and SR626 in AAA; CR1620, CR2016, CR2025 and CR2032 in C (build keys `<CELL>_AAA` / `<CELL>_C`). Labels scale with the smaller caps. `part = "fit_tube"` makes bare fit-test tubes (`tube_od_delta`, `fit_notches`); `tools/fit_test.py` puts them on one plate. A size guard refuses any cell that would leave less than 1.0 mm of back spine. AA and D sleeves unchanged.
 - **v2.11:** Added LR41 and SR626 / 377 (AA slot, 8 and 10 cells). The existing sleeves are unchanged.
