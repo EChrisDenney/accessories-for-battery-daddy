@@ -153,6 +153,11 @@ e.g. `CR2032 sleeve v2.8 - 0.2mm, PLA, 2 colors`. Current version on all six: **
 | CR1620 C sleeve v2.12 | C | 12 | ~43 min | 16 g + 1 g |
 | CR2016 C sleeve v2.12 | C | 13 | ~44 min | 17 g + 1 g |
 | CR2025 C sleeve v2.12 | C | 10 | ~42 min | 16 g + 1 g |
+| CR1632 sleeve v2.13 | D | 11 | ~56 min | 27 g + 1 g |
+| CR1632 C sleeve v2.13 | C | 9 | ~41 min | 16 g + 1 g |
+| CR2430 sleeve v2.13 | D | 11 | ~1 h 0 min | 28 g + 1 g |
+| LR1130 sleeve v2.13 | AA | 9 | ~29 min | 6 g + 1 g |
+| SR920 sleeve v2.13 | AA | 11 | ~31 min | 8 g + 1 g |
 
 ---
 
@@ -173,7 +178,7 @@ Chris only has to name the cell, print it and send the photos. Claude does the r
    - `file_upload` takes local paths from `attach/`, up to 10 MB per call: upload the files a few at a time.
    - `javascript_tool` refuses to return page HTML ("BLOCKED: Cookie/query string data"); return booleans, counts or short text instead.
    - Refs go stale when the page re-renders (after a checkbox or upload): `find` the button again rather than reusing an old ref, and take a screenshot between menu clicks so the menu has opened.
-   - After Publish, MakerWorld asks **"Did you change the model geometry of any object?"** (default "Yes, users must be notified", which sends a notice to everyone who uploaded print profiles). Answer **No** when a release only adds a cell. Answer Yes only if an existing sleeve's geometry changed, and ask Chris for the notice text. (CR2450, 2026-11-28: No. CR2016, 2026-11-29: No. LR41 and SR626, 2026-12-01: No. LR621 AAA, 2026-12-03, and CR2032 C, 2026-12-03: No. SR626 AAA, CR1620 C, CR2016 C and CR2025 C, 2026-12-04: No.)
+   - After Publish, MakerWorld asks **"Did you change the model geometry of any object?"** (default "Yes, users must be notified", which sends a notice to everyone who uploaded print profiles). Answer **No** when a release only adds a cell. Answer Yes only if an existing sleeve's geometry changed, and ask Chris for the notice text. (CR1632, CR1632 C, CR2430, LR1130 and SR920, 2026-12-06: No. CR2450, 2026-11-28: No. CR2016, 2026-11-29: No. LR41 and SR626, 2026-12-01: No. LR621 AAA, 2026-12-03, and CR2032 C, 2026-12-03: No. SR626 AAA, CR1620 C, CR2016 C and CR2025 C, 2026-12-04: No.)
 7. After it's published, Claude adds the key (e.g. `CR2032_C`) to `ON_MAKERWORLD` in `tools/makerworld_kit.py`, so later kits keep its row in the model-page table. Kits list only published sleeves plus the ones in the current run, in run order, so run several kits' prompts in the order they were built.
 8. If the requester asked in the comments, Chris replies there (the kit drafts a reply).
 9. If the SCAD version changed, consider re-uploading the other profiles with the new version in their titles: run the kit with no cell names to build kits for every cell.
@@ -186,5 +191,7 @@ Chris only has to name the cell, print it and send the photos. Claude does the r
 - **CR2016** (v2.10, D slot, 17 cells, generic photos) was added as a popular size; its print profile was published on 2026-11-29 with Claude in Chrome, using the upload kit.
 - **LR621 AAA** and **CR2032 C** (v2.12, printed by Chris, his photos) were published on 2026-12-03: LR621 AAA by Claude in Chrome, CR2032 C by Claude Code driving Chrome directly. That edit also changed the table to one row per cell and the title to "(AA/AAA/C/D)".
 - **SR626 AAA**, **CR1620 C**, **CR2016 C** and **CR2025 C** (v2.12, printed by Chris, his photos) were published on 2026-12-04 by Claude Code driving Chrome, making 16 print profiles. The same day the CR2450, CR2016, LR41 and SR626 profiles got Chris's real photos in place of the generic ones, and lost their "Not printed by me yet" bullet; every sleeve is now ✅. Their covers stayed the plate renders until 2026-12-06, when Claude set each in-case photo as cover (all 16 profiles now have a photo key image).
+- **CR1632** (D and C), **CR2430**, **LR1130 / AG10** and **SR920 / 371** (v2.13, printed by Chris, his photos) were published on 2026-12-06 by Claude Code driving Chrome, making 21 print profiles; all five passed review within minutes, each with its in-case photo as cover (set automatically when the photos are uploaded with the profile). The same day the model description got the Common uses table (car keys) and lost the ✅ marks, and 9 tags were added (cr1632, cr2430, lr1130, ag10, lr54, sr920, ag6, lr921, key fob; 29 of MakerWorld's 50).
+  - **Gotchas from this run:** the profile form refills the name from the 3mf a few seconds after upload, so set the name after the photos. On the model Edit page, Publish greyed out and sent nothing when 21 new raw files were added in one edit (twice; no error); the same edit with only the description published at once. Publish the description first, then add raw files in smaller edits. `file_upload` inside one `browser_batch` counts all its files against the one 10 MB limit.
 - **LR41** and **SR626 / 377** (v2.11, AA slot, 8 and 10 cells, generic photos) were requested. Both profiles were published on 2026-12-01. The SR626 upload also switched the live description table to the Printed column and the fixed note under it.
 - Stats at capture: 9 likes, 48 collections, 21 downloads, 23 customizations.
