@@ -25,20 +25,20 @@ To use it, pull the sleeve out, tip out one cell and put it all back.
 <!-- cell-table: made by tools/makerworld_kit.py -->
 | Cell | Also sold as | Slot: cells per sleeve | Common uses |
 |---|---|---|---|
+| LR41 | AG3, 392, 384, 192 | AA: 8 | Thermometers, laser pointers, toys |
 | LR44 | AG13, 357, A76 | AA: 6 | Calculators, digital calipers, laser pointers, toys |
 | LR621 | AG1, 364 | AA: 11, AAA: 10 | Watches |
 | LR754 | AG5, 393 | AA: 6 | Watches, small toys |
-| CR1620 |  | C: 12, D: 15 | Car keys: some Mazda, older Subaru. Small remotes |
-| CR2032 |  | C: 9, D: 11 | Car keys: most Toyota, Honda, Nissan, Ford, VW, BMW, Hyundai and Kia remotes. AirTags, scales, PC motherboards |
-| CR2025 |  | C: 10, D: 13 | Car keys: older Mercedes, some VW (Golf Mk6/Mk7), Ford and Mazda. Remotes |
-| CR2450 |  | D: 8 | Car keys: Kia smart keys, BMW and MINI keyless keys, newer GM, some Land Rover. Bike computers |
-| CR2016 |  | C: 13, D: 17 | Car keys: older GM 3-button (two cells), some Toyota. Fitness trackers, remotes |
-| LR41 | AG3, 392, 384, 192 | AA: 8 | Thermometers, laser pointers, toys |
-| SR626 | 377, 376, AG4, 177 | AA: 10, AAA: 9 | Watches |
-| CR1632 |  | C: 9, D: 11 | Car keys: some Toyota and Lexus smart keys, some Subaru |
-| CR2430 |  | D: 11 | Car keys: Volvo (S60, S80, V60, V70, XC60, XC70) |
 | LR1130 | AG10, LR54, 389, 390, 189 | AA: 9 | Calculators, laser pointers, toys |
+| SR626 | 377, 376, AG4, 177 | AA: 10, AAA: 9 | Watches |
 | SR920 | 371, 370, AG6, LR921 | AA: 11 | Watches |
+| CR1620 |  | C: 12, D: 15 | Car keys: some Mazda, older Subaru. Small remotes |
+| CR1632 |  | C: 9, D: 11 | Car keys: some Toyota and Lexus smart keys, some Subaru |
+| CR2016 |  | C: 13, D: 17 | Car keys: older GM 3-button (two cells), some Toyota. Fitness trackers, remotes |
+| CR2025 |  | C: 10, D: 13 | Car keys: older Mercedes, some VW (Golf Mk6/Mk7), Ford and Mazda. Remotes |
+| CR2032 |  | C: 9, D: 11 | Car keys: most Toyota, Honda, Nissan, Ford, VW, BMW, Hyundai and Kia remotes. AirTags, scales, PC motherboards |
+| CR2430 |  | D: 11 | Car keys: Volvo (S60, S80, V60, V70, XC60, XC70) |
+| CR2450 |  | D: 8 | Car keys: Kia smart keys, BMW and MINI keyless keys, newer GM, some Land Rover. Bike computers |
 
 Every sleeve has been printed and fit-tested in a real Battery Daddy case, and each one has its own print profile. Car keys vary by model and year, so check the code on the old cell first.
 <!-- /cell-table -->
@@ -47,10 +47,10 @@ Every sleeve has been printed and fit-tested in a real Battery Daddy case, and e
 
 Ready-to-print files are on the [Releases](../../releases) page:
 
-- Bambu Studio plates (`.3mf`): the cap text is already set to filament 2.
-- Plain STLs for any slicer.
+- Bambu Studio plates (`.3mf`), one per sleeve: the cap text is already set to filament 2.
+- Plain STLs for any slicer, all in one zip.
 
-They are also on [MakerWorld](https://makerworld.com/en/models/3673397-coin-cell-sleeves-for-battery-daddy-lr44-621-754) (LR44, LR621 and LR754, with ready-to-print Bambu profiles).
+They are also on [MakerWorld](https://makerworld.com/en/models/3673397-coin-cell-sleeves-for-battery-daddy-aa-aaa-c-d), with a ready-to-print Bambu Studio profile and photos for every sleeve in the table above.
 
 ### Printing
 
@@ -78,7 +78,7 @@ openscad -o CR2032_tube.stl -D 'cell="CR2032"' -D 'part="tube"' coin-cell-sleeve
 To build every sleeve, with STLs and Bambu 3MF plates plus mesh checks:
 
 ```sh
-pip install trimesh numpy
+pip install trimesh numpy scipy
 python3 tools/build_all.py            # or: python3 tools/build_all.py CR2032
 ```
 
@@ -96,7 +96,7 @@ To print several sleeves at once, `python3 tools/print_batch.py --dir build/3mf`
 
 The label font is **DejaVu Sans Bold**. Install it if OpenSCAD can't find it (on macOS: `brew install --cask font-dejavu`).
 
-**Adding a cell:** add a row to `presets` (name, max diameter, max thickness, slot, label lines and letter height) and to `CELLS` in `tools/build_all.py`. The cell count is calculated automatically.
+**Adding a cell:** add a row to `presets` (name, max diameter, max thickness, slot, label lines and letter height), add it to `CELLS` in `tools/build_all.py` (in code order: button cells, then coin cells), and give it its other names and common uses in `ALT_NAMES` and `USES` in `tools/makerworld_kit.py`. Bump the version on the `.scad`'s first line and add a change-log line. The cell count is calculated automatically. The full checklist, through to MakerWorld, is in [docs/makerworld.md](docs/makerworld.md) section 5.
 
 ### How it fits
 

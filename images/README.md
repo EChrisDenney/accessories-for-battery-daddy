@@ -4,10 +4,9 @@ Photos of the printed sleeves, used in the README and on MakerWorld (one print p
 
 | File | What it shows |
 |---|---|
-| `all_sleeves_in_case.jpg` | The whole Battery Daddy case with every printed sleeve in place. Main README photo. |
+| `all_sleeves_in_case.jpg` | The Battery Daddy case with the first six sleeves (LR44, LR621, LR754 in AA; CR1620, CR2032, CR2025 in D), 2026-11-28. Main README photo, until a photo with every sleeve replaces it. |
 | `<CELL>/<CELL>_in_case.jpg` | The labelled cap of that cell's sleeve, sitting in its slot. |
 | `<CELL>/<CELL>_cartridge.jpg` | The cartridge pulled out of its tube, loaded with cells. |
-| `generic/` | Shots of a loaded cartridge with no cell name visible. No longer used for MakerWorld profiles (since 2026-12-06 every sleeve is printed and photographed before it's published). |
 | `CR2032_sleeve.png`, `LR44_sleeve.png` | OpenSCAD renders. |
 
 ## Adding a new cell

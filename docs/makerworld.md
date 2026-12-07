@@ -1,8 +1,8 @@
 # MakerWorld Publishing Guide
 
-How this repo's models are published on MakerWorld, captured from the live listing on 2026-11-28. Use it as the template for updating this model or publishing new ones.
+How this repo's models are published on MakerWorld. Sections 1–4 describe the live listing as of 2026-12-07 (v2.13, 21 print profiles); use them as the template for updating it.
 
-Live listing: https://makerworld.com/en/models/3673397-coin-cell-sleeves-for-battery-daddy-aa-d-slots
+Live listing: https://makerworld.com/en/models/3673397-coin-cell-sleeves-for-battery-daddy-aa-aaa-c-d (the slug follows the title; old links redirect)
 Designer account: EChrisDenney
 Released: 2026-11-23
 Platform decision: MakerWorld only (not Printables), to avoid managing two platforms.
@@ -19,10 +19,10 @@ MakerWorld has two levels:
 
 | Level | MakerWorld name | What it holds | Ours |
 |---|---|---|---|
-| Top | **Model** (a "design") | Title, cover, gallery, description, tags, categories, license, **raw model files** (SCAD + STLs) | One model: "Coin-Cell Sleeves for Battery Daddy (AA & D slots)" |
-| Under it | **Print Profiles** (shown on the page as "Print Files") | One sliced Bambu Studio `.3mf` project each, with its own title, short description, pictures, filament use, print time | One profile per cell size (eight as of v2.10) |
+| Top | **Model** (a "design") | Title, cover, gallery, description, tags, categories, license, **raw model files** (SCAD + STLs) | One model: "Coin-Cell Sleeves for Battery Daddy (AA/AAA/C/D)" |
+| Under it | **Print Profiles** (shown on the page as "Print Files") | One sliced Bambu Studio `.3mf` project each, with its own title, short description, pictures, filament use, print time | One profile per sleeve, i.e. per cell and slot (21 as of v2.13) |
 
-So the "sub-projects" are **print profiles**. Each cell size is a print profile inside the single model, rather than six separate models. Downloaders pick a profile from the "Print Files" list on the right, or grab the raw STLs/SCAD.
+So the "sub-projects" are **print profiles**. Each sleeve is a print profile inside the single model, rather than a separate model per cell. Downloaders pick a profile from the "Print Files" list on the right, or grab the raw STLs/SCAD.
 
 **Adding a new cell size = add a new print profile to the existing model + add its STLs to the raw files + update the description table/tags.** Do not create a new model for it.
 
@@ -32,7 +32,7 @@ So the "sub-projects" are **print profiles**. Each cell size is a print profile 
 
 | Field | Value we used |
 |---|---|
-| Title | `Coin-Cell Sleeves for Battery Daddy (AA & D slots)` |
+| Title | `Coin-Cell Sleeves for Battery Daddy (AA/AAA/C/D)` |
 | Categories | **Organizers**, **Tools** |
 | License | **Creative Commons Attribution-ShareAlike (CC BY-SA)** |
 | Allow remixes / re-creation | Yes |
@@ -44,38 +44,26 @@ So the "sub-projects" are **print profiles**. Each cell size is a print profile 
 | Source | Original design (not a remix) |
 | Contest | None |
 
-### Tags (13)
-`battery daddy`, `battery organizer`, `battery storage`, `coin cell`, `button cell`, `lr44`, `ag13`, `lr621`, `lr754`, `multicolor`, `cr2032`, `cr2025`, `cr1620`
+### Tags (29)
+`battery daddy`, `battery organizer`, `battery storage`, `coin cell`, `button cell`, `multicolor`, `key fob`, then every cell code and common alternate name: `lr41`, `ag3`, `lr44`, `ag13`, `lr621`, `ag1`, `lr754`, `lr1130`, `ag10`, `lr54`, `sr626`, `ag4`, `sr920`, `ag6`, `lr921`, `cr1620`, `cr1632`, `cr2016`, `cr2025`, `cr2032`, `cr2430`, `cr2450`
 
-When adding a cell size, add its name and common alternate names as tags (e.g. `lr44` and `ag13`).
+When adding a cell, add its code and its letter-style alternate names as tags (e.g. `lr44` and `ag13`; not the bare numbers like `357`). MakerWorld allows 50.
 
-### Gallery (9 images; first is the cover)
-Real-life photos are flagged as "real-life photo" on upload; renders are not. The real-life flag exists **only in the model gallery**: the print-profile form has no such option, so profile pictures are always ordinary pictures. Don't add a new cell's profile pictures to the model gallery unless Chris asks.
+### Gallery (model page)
+Real-life photos are flagged as "real-life photo" on upload; renders are not. The real-life flag exists **only in the model gallery**: the print-profile form has no such option, so profile pictures are always ordinary pictures. Each cell's own photos live on its print profile; don't copy them into the gallery.
 
-| # | File | Type |
-|---|---|---|
-| 1 | `web_all_six_in_case.jpg` | Real photo (cover: all six sleeves in a Battery Daddy) |
-| 2 | `web_CR2032_in_slot.jpg` | Real photo |
-| 3 | `web_CR2032_cartridge_out.jpg` | Real photo |
-| 4 | `web_CR1620_in_slot.jpg` | Real photo |
-| 5 | `cover_all_three.png` | Render |
-| 6 | `LR44_sleeve.png` | Render |
-| 7 | `LR621_sleeve.png` | Render |
-| 8 | `LR754_sleeve.png` | Render |
-| + | 3D viewer | Auto-generated by MakerWorld |
+The gallery is a small curated set, not a photo of every sleeve (that's what the profiles are for). Popular models like this one (the Gridfinity PowerCell Organizer: 87 profiles, 14 gallery images; Battery Daddy Adapters: 20 profiles, 7 images) show the range and the idea: a hero shot of the whole case, a few close-ups, one cartridge out. Still to do: replace the launch gallery (the first six sleeves only, plus renders of the AA sleeves) with a hero photo of the case holding every sleeve as the cover.
 
-The `web_` prefix marks photos resized/compressed for web upload.
-
-### Raw model files (25 files)
+### Raw model files (85 files)
 Uploaded flat (no folders):
 
-- `battery_daddy_coin_sleeve.scad` — the parametric source. MakerWorld recognized it as OpenSCAD, which enabled the **Customize** button (MakerWorld's Parametric Model Maker). People have customized it 23 times so far. Keep this file's Customizer parameters clean, since they're what the public sees in that tool.
-- Four STLs per cell size, named `<CELL>_<part>.stl`:
-  - `<CELL>_tube.stl`
-  - `<CELL>_core.stl` (the cartridge)
-  - `<CELL>_cap_body.stl`
-  - `<CELL>_cap_text.stl` (the second-color label)
-- Cells: LR44, LR621, LR754, CR1620, CR2032, CR2025
+- `battery_daddy_coin_sleeve.scad` — the parametric source (v2.14: Customizer dropdowns for cell, slot and part; internals hidden). MakerWorld recognized it as OpenSCAD, which enabled the **Customize** button (MakerWorld's Parametric Model Maker), used 76 times by 2026-12-07. Keep this file's Customizer parameters clean, since they're what the public sees in that tool.
+- Four STLs per sleeve (21 sleeves, 84 STLs), named `<KEY>_<part>.stl`, where `<KEY>` is the build key (`CR2032`, `CR2032_C`, `LR621_AAA`):
+  - `<KEY>_tube.stl`
+  - `<KEY>_core.stl` (the cartridge)
+  - `<KEY>_cap_body.stl`
+  - `<KEY>_cap_text.stl` (the second-color label)
+- Add raw files **one per edit** (see the 2026-12-06 gotchas in section 6).
 
 ---
 
@@ -84,80 +72,71 @@ Uploaded flat (no folders):
 Built with the rich-text editor: paragraphs, `h3` headings, bullet lists, bold, one table, one link. Structure:
 
 1. **Opening line:** "Let me know if there's a battery size you need. I'll add it ASAP!"
-2. **Pitch paragraph:** button cells end up loose in a drawer; each sleeve drops into an AA or D slot and holds a stack of cells "like a sleeve of cookies". Lists all supported cells.
+2. **Pitch paragraph:** button cells end up loose in a drawer; each sleeve drops into an AA, AAA, C or D slot and holds a stack of cells "like a sleeve of cookies". Lists every cell, in table order.
 3. **How it works** (h3): bullets for **tube** (fits the slot), **cartridge** (one pocket per cell, shelves so cells never touch), **cap** (snap-on, cell name in a second color, readable through the clear lid). Then: "To grab a cell: pull the sleeve out, tip out one cell, and put it all back."
-4. **Table:** Cell | Also sold as | Slot | Cells per sleeve (the live table as captured; it is now the README's table: Cell | Also sold as | Slot: cells per sleeve | Common uses, with no ✅ marks since v2.13, because every published sleeve is printed)
-
-   | Cell | Also sold as | Slot | Cells per sleeve |
-   |---|---|---|---|
-   | LR44 | AG13, 357, A76 | AA | 6 |
-   | LR621 | AG1, 364 | AA | 11 |
-   | LR754 | AG5, 393 | AA | 6 |
-   | CR1620 | | D | 15 |
-   | CR2032 | | D | 11 |
-   | CR2025 | | D | 13 |
-
-   Followed by (as captured): "All six have been printed and fit-tested in a real Battery Daddy case. Each cell has its own print profile." From the SR626 upload on, this is a fixed sentence that never needs editing: "✅ = printed and fit-tested in a real Battery Daddy case. The others use the same proven tube and cap, but I haven't printed them myself. Each cell has its own print profile."
-5. **Printing tips** (h3): 100% scale (fit is tuned on real prints); 0.4 mm nozzle, PLA fine; orientation (tube upright, cartridge on its flat back with a brim, cap face-down); single-color printers pause at the label layer or print the cap in one color; don't let the slicer "fix" thin walls (tube wall is 0.7 mm on purpose).
-6. **Fit notes** (h3): slots vary a little and narrow toward the bottom; tube OD is 14.23 mm (AA) and 32.97 mm (D), tuned on a Bambu X1C; if tight/loose, see the GitHub repo for how the fit was tuned.
+4. **Table:** Cell | Also sold as | Slot: cells per sleeve | Common uses, one row per cell in `CELLS` order (button cells, then coin cells, by code), the same table as the README's. Put it in as the kit's HTML (`cell_table_html`), whose `<colgroup>` keeps the Cell column from wrapping. Under it, this fixed sentence: "Every sleeve has been printed and fit-tested in a real Battery Daddy case, and each one has its own print profile. Car keys vary by model and year, so check the code on the old cell first."
+5. **Printing tips** (h3): 100% scale (fit is tuned on real prints); 0.4 mm nozzle, PLA fine; orientation (tube upright, cartridge on its flat back with a brim, cap face-down); single-color printers pause at the label layer or print the cap in one color. (No wall-thickness note: since 2026-12-07 the description doesn't mention it.)
+6. **Fit notes** (h3): slots vary a little and narrow toward the bottom; tube OD is 14.23 mm (AA), 10.73 mm (AAA), 25.2 mm (C) and 32.97 mm (D), tuned on a Bambu X1C; if tight/loose, see the GitHub repo for how the fit was tuned.
 7. **Customize it** (h3): everything comes from one parametric OpenSCAD file, included in the raw files with plain STLs; link to `github.com/EChrisDenney/accessories-for-battery-daddy`.
 8. **Trademark disclaimer** (italic): "Battery Daddy is a trademark of Ontel Products Corporation. This is an independent project, not affiliated with, sponsored by or endorsed by Ontel."
 
-When adding a cell size: update the cell list in the pitch, add a table row, and update "All six…" to the new count.
+When adding a cell: update the cell list in the pitch and replace the table with the kit's HTML. The sentence under the table stays as it is.
 
 ---
 
-## 4. Print profiles (one per cell size)
+## 4. Print profiles (one per sleeve)
 
-All six follow the same pattern, so new ones should too.
+All 21 follow the same pattern, so new ones should too.
 
 ### Profile title format
 `<CELL> sleeve v<version> - 0.2mm, PLA, 2 colors`
-e.g. `CR2032 sleeve v2.8 - 0.2mm, PLA, 2 colors`. Current version on all six: **v2.8**.
+e.g. `CR2032 sleeve v2.8 - 0.2mm, PLA, 2 colors`; a sleeve in another slot adds the slot: `CR2032 C sleeve v2.12 - ...`. The version is the one the profile's `.3mf` was built from (v2.8 to v2.13 on the live profiles); a sleeve whose geometry hasn't changed keeps its profile and version.
 
 ### Profile description template
 ```
-<CELL> / <ALT NAMES> sleeve: holds <N> cells in a <AA|D> slot.
+<CELL> / <ALT> / <ALT> sleeve: holds <N> cells in a(n) <AA|AAA|C|D> slot.
 - Bambu X1C, 0.4 mm nozzle, 0.20 mm Standard, Bambu PLA Matte.
 - Filament 1 (white): tube, cartridge and cap body. Filament 2 (blue): cap label.
 - Tube prints upright; cartridge lies on its flat back with a brim; cap prints face-down.
 - Print at 100% scale; the fit is tuned on real prints.
 ```
-(Omit the "/ ALT NAMES" part for CR cells.)
+Alternate names are separated by slashes, e.g. `LR44 / AG13 / 357 / A76` (since 2026-12-07; CR cells have none).
 
 ### Slicer setup baked into each .3mf
 - Printer: Bambu X1 Carbon, 0.4 mm nozzle, 0.20 mm Standard process
 - **One plate** with all three parts (tube, cartridge, cap)
 - **Two filaments (needs AMS):** Filament 1 white `#FFFFFF` (tube, cartridge, cap body); Filament 2 blue `#46A8F9` (cap label)
-- Profile pictures: 2–3 per profile: `images/<CELL>/<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg`, plus the plate thumbnail from the `.3mf`. **The in-case photo must be the cover** (the key image in the model page's Print Files list): MakerWorld makes the plate render the cover by default and keeps it when photos are added later, so hover the photo and click "Set as cover" (it then reads "As cover"). Check: on the model page, `__NEXT_DATA__.props.pageProps.design.instances[].cover` should end in `.jpg`, not `.png`. Profile edit page: `makerworld.com/en/my/profiles/<profileId>/edit`.
+- Profile pictures: exactly two per profile, `images/<CELL>/<CELL>_in_case.jpg` then `<CELL>_cartridge.jpg` (since 2026-12-07; no plate render or group shot). **The in-case photo must be the cover** (the key image in the model page's Print Files list): MakerWorld makes the plate render the cover by default and keeps it when photos are added later, so hover the photo and click "Set as cover" (it then reads "As cover"). Check: on the model page, `__NEXT_DATA__.props.pageProps.design.instances[].cover` should end in `.jpg`, not `.png`. Profile edit page: `makerworld.com/en/my/profiles/<profileId>/edit`.
 - The `.3mf` must be written by Bambu Studio; `tools/bambu_export.py` does this from the command line (MakerWorld accepted it, 2026-11-28)
 - "Raw STL zip" is available on each profile
 
-### Current profiles (display order on the page)
+### Current profiles (the `CELLS` order; the live page should follow it)
+
+The order is set in ⋮ → Edit → **Change Order**, a drag-and-drop list (react-beautiful-dnd). Claude couldn't drive it on 2026-12-07 (keyboard lifts, simulated and real mouse drags all left the order unchanged), so Chris drags it by hand; a new profile lands at the bottom.
 
 | Profile | Slot | Cells | Print time | Filament |
 |---|---|---|---|---|
-| CR2032 sleeve v2.8 | D | 11 | ~1 h 4 min | 28 g white + 1 g blue |
+| LR41 sleeve v2.11 | AA | 8 | ~30 min | 7 g + 1 g |
 | LR44 sleeve v2.8 | AA | 6 | ~35 min | 6 g + 1 g |
 | LR621 sleeve v2.8 | AA | 11 | ~37 min | 8 g + 1 g |
-| LR754 sleeve v2.8 | AA | 6 | ~37 min | 8 g + 1 g |
-| CR1620 sleeve v2.8 | D | 15 | ~1 h 5 min | 28 g + 1 g |
-| CR2025 sleeve v2.8 | D | 13 | ~1 h 6 min | 28 g + 1 g |
-| CR2450 sleeve v2.9 | D | 8 | ~57 min | 26 g + 1 g |
-| CR2016 sleeve v2.10 | D | 17 | ~1 h 2 min | 30 g + 1 g |
-| LR41 sleeve v2.11 | AA | 8 | ~30 min | 7 g + 1 g |
-| SR626 sleeve v2.11 | AA | 10 | ~30 min | 7 g + 1 g |
 | LR621 AAA sleeve v2.12 | AAA | 10 | ~23 min | 5 g + 1 g |
-| CR2032 C sleeve v2.12 | C | 9 | ~42 min | 16 g + 1 g |
+| LR754 sleeve v2.8 | AA | 6 | ~37 min | 8 g + 1 g |
+| LR1130 sleeve v2.13 | AA | 9 | ~29 min | 6 g + 1 g |
+| SR626 sleeve v2.11 | AA | 10 | ~30 min | 7 g + 1 g |
 | SR626 AAA sleeve v2.12 | AAA | 9 | ~23 min | 5 g + 1 g |
+| SR920 sleeve v2.13 | AA | 11 | ~31 min | 8 g + 1 g |
+| CR1620 sleeve v2.8 | D | 15 | ~1 h 5 min | 28 g + 1 g |
 | CR1620 C sleeve v2.12 | C | 12 | ~43 min | 16 g + 1 g |
-| CR2016 C sleeve v2.12 | C | 13 | ~44 min | 17 g + 1 g |
-| CR2025 C sleeve v2.12 | C | 10 | ~42 min | 16 g + 1 g |
 | CR1632 sleeve v2.13 | D | 11 | ~56 min | 27 g + 1 g |
 | CR1632 C sleeve v2.13 | C | 9 | ~41 min | 16 g + 1 g |
+| CR2016 sleeve v2.10 | D | 17 | ~1 h 2 min | 30 g + 1 g |
+| CR2016 C sleeve v2.12 | C | 13 | ~44 min | 17 g + 1 g |
+| CR2025 sleeve v2.8 | D | 13 | ~1 h 6 min | 28 g + 1 g |
+| CR2025 C sleeve v2.12 | C | 10 | ~42 min | 16 g + 1 g |
+| CR2032 sleeve v2.8 | D | 11 | ~1 h 4 min | 28 g white + 1 g blue |
+| CR2032 C sleeve v2.12 | C | 9 | ~42 min | 16 g + 1 g |
 | CR2430 sleeve v2.13 | D | 11 | ~1 h 0 min | 28 g + 1 g |
-| LR1130 sleeve v2.13 | AA | 9 | ~29 min | 6 g + 1 g |
-| SR920 sleeve v2.13 | AA | 11 | ~31 min | 8 g + 1 g |
+| CR2450 sleeve v2.9 | D | 8 | ~57 min | 26 g + 1 g |
 
 ---
 
@@ -183,10 +162,10 @@ Chris only has to name the cell, print it and send the photos. Claude does the r
 8. If the requester asked in the comments, Chris replies there (the kit drafts a reply).
 9. If the SCAD version changed, consider re-uploading the other profiles with the new version in their titles: run the kit with no cell names to build kits for every cell.
 
-## 6. Community feedback and requests (as of 2026-11-28)
+## 6. Community feedback, requests and publishing log
 
 - 4 reviews/comments; one 5.0 rating on the CR2032 profile ("Works great!").
-- @louis.arseneau remixed it with a small arrow showing which end opens, because cells spilled out when opening. (Possible design improvement: an orientation marker on the cap or tube.)
+- @louis.arseneau remixed it with a small arrow showing which end opens, because cells spilled out when opening. (Possible design improvement: an orientation marker on the cap or tube; in the CLAUDE.md backlog.)
 - @user_1197352829 asked whether a **CR2450** would fit. It does: v2.9 adds a CR2450 sleeve (D slot, 8 cells, not printed yet, so it uses the generic photos). Its print profile was published on 2026-11-28 with Claude in Chrome, using the upload kit; the reply to the comment is Chris's to post.
 - **CR2016** (v2.10, D slot, 17 cells, generic photos) was added as a popular size; its print profile was published on 2026-11-29 with Claude in Chrome, using the upload kit.
 - **LR621 AAA** and **CR2032 C** (v2.12, printed by Chris, his photos) were published on 2026-12-03: LR621 AAA by Claude in Chrome, CR2032 C by Claude Code driving Chrome directly. That edit also changed the table to one row per cell and the title to "(AA/AAA/C/D)".
@@ -195,4 +174,4 @@ Chris only has to name the cell, print it and send the photos. Claude does the r
   - **Gotchas from this run:** the profile form refills the name from the 3mf a few seconds after upload, so set the name after the photos. On the model Edit page, adding all 21 new raw files in one edit greyed out Publish and sent nothing (twice, no error). What works: **one raw file per edit** (`file_upload` with one path, wait about 8 s, Publish, answer No, Confirm), repeated; a 4-file edit once saved without its files. Each edit becomes a pending draft that the Edit page shows at once, so there's no need to wait for review between edits. To replace the `.scad`, add the new one in an edit (the row shows "Duplicate file names exist"), delete the old 12 KB row in the same edit, then Publish; check the size on reload. `file_upload` inside one `browser_batch` counts all its files against the one 10 MB limit.
   - **Description table widths:** MakerWorld's CSS lets table cells break anywhere, so the Cell column shrank until names split ("LR62/1"). Its CKEditor keeps a `<colgroup>`, so the table now has column widths 14 / 22 / 17 / 47 % (Cell / Also sold as / Slot / Common uses): names stay on one line and the uses wrap. `makerworld_kit.py` writes the table as HTML with these widths (`cell_table_html`, `COL_WIDTHS`); put that in with `getData()` / `setData()`, not the markdown.
 - **LR41** and **SR626 / 377** (v2.11, AA slot, 8 and 10 cells, generic photos) were requested. Both profiles were published on 2026-12-01. The SR626 upload also switched the live description table to the Printed column and the fixed note under it.
-- Stats at capture: 9 likes, 48 collections, 21 downloads, 23 customizations.
+- Stats: 9 likes, 48 collections, 21 downloads, 23 customizations on 2026-11-28; 20 likes, 131 collections, 60 downloads, 38 prints, 76 customizations on 2026-12-07. Every comment thread had a reply from Chris on 2026-12-07.
