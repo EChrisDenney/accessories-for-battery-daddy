@@ -35,6 +35,10 @@ To use it, pull the sleeve out, tip out one cell and put it all back.
 | CR2016 |  | C: 13, D: 17 | Car keys: older GM 3-button (two cells), some Toyota. Fitness trackers, remotes |
 | LR41 | AG3, 392, 384, 192 | AA: 8 | Thermometers, laser pointers, toys |
 | SR626 | 377, 376, AG4, 177 | AA: 10, AAA: 9 | Watches |
+| CR1632 |  | C: 9, D: 11 | Car keys: some Toyota and Lexus smart keys, some Subaru |
+| CR2430 |  | D: 11 | Car keys: Volvo (S60, S80, V60, V70, XC60, XC70) |
+| LR1130 | AG10, LR54, 389, 390, 189 | AA: 9 | Calculators, laser pointers, toys |
+| SR920 | 371, 370, AG6, LR921 | AA: 11 | Watches |
 
 Every sleeve has been printed and fit-tested in a real Battery Daddy case, and each one has its own print profile. Car keys vary by model and year, so check the code on the old cell first.
 <!-- /cell-table -->
