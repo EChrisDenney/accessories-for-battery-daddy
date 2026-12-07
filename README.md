@@ -92,7 +92,7 @@ It slices each plate with the X1C 0.4 printer, 0.20mm Standard and Bambu PLA Mat
 
 Then `python3 tools/makerworld_kit.py --dir build/3mf <CELL>` collects everything for that cell's MakerWorld print profile in `build/makerworld/<CELL>/`: files, pictures, text, and a prompt for Claude in Chrome. See [docs/makerworld.md](docs/makerworld.md).
 
-To print several sleeves at once, `python3 tools/print_batch.py --dir build/3mf` merges every sleeve that hasn't been printed yet (or the ones you name) into one arranged, sliced Bambu Studio project in `build/print_batch/`.
+To print several sleeves at once, `python3 tools/print_batch.py --dir build/3mf` merges every sleeve that hasn't been printed yet (or the ones you name) into one arranged, sliced Bambu Studio project in `build/print_batch/`. Add `--no-tubes` for cartridges and caps only, if you already have tubes for those slots.
 
 The label font is **DejaVu Sans Bold**. Install it if OpenSCAD can't find it (on macOS: `brew install --cask font-dejavu`).
 
