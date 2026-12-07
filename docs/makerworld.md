@@ -50,7 +50,7 @@ So the "sub-projects" are **print profiles**. Each cell size is a print profile 
 When adding a cell size, add its name and common alternate names as tags (e.g. `lr44` and `ag13`).
 
 ### Gallery (9 images; first is the cover)
-Real-life photos are flagged as "real-life photo" on upload; renders are not. The real-life flag exists **only in the model gallery**: the print-profile form has no such option, so profile pictures are always ordinary pictures. Don't add a new cell's profile pictures (especially the generic ones) to the model gallery unless Chris asks.
+Real-life photos are flagged as "real-life photo" on upload; renders are not. The real-life flag exists **only in the model gallery**: the print-profile form has no such option, so profile pictures are always ordinary pictures. Don't add a new cell's profile pictures to the model gallery unless Chris asks.
 
 | # | File | Type |
 |---|---|---|
@@ -86,7 +86,7 @@ Built with the rich-text editor: paragraphs, `h3` headings, bullet lists, bold, 
 1. **Opening line:** "Let me know if there's a battery size you need. I'll add it ASAP!"
 2. **Pitch paragraph:** button cells end up loose in a drawer; each sleeve drops into an AA or D slot and holds a stack of cells "like a sleeve of cookies". Lists all supported cells.
 3. **How it works** (h3): bullets for **tube** (fits the slot), **cartridge** (one pocket per cell, shelves so cells never touch), **cap** (snap-on, cell name in a second color, readable through the clear lid). Then: "To grab a cell: pull the sleeve out, tip out one cell, and put it all back."
-4. **Table:** Cell | Also sold as | Slot | Cells per sleeve (the live table as captured; since 2026-12-01 it also has a **Printed** column, the same table as the README's)
+4. **Table:** Cell | Also sold as | Slot | Cells per sleeve (the live table as captured; it is now the README's table: Cell | Also sold as | Slot: cells per sleeve | Common uses, with no ✅ marks since v2.13, because every published sleeve is printed)
 
    | Cell | Also sold as | Slot | Cells per sleeve |
    |---|---|---|---|
@@ -129,7 +129,7 @@ e.g. `CR2032 sleeve v2.8 - 0.2mm, PLA, 2 colors`. Current version on all six: **
 - Printer: Bambu X1 Carbon, 0.4 mm nozzle, 0.20 mm Standard process
 - **One plate** with all three parts (tube, cartridge, cap)
 - **Two filaments (needs AMS):** Filament 1 white `#FFFFFF` (tube, cartridge, cap body); Filament 2 blue `#46A8F9` (cap label)
-- Profile pictures: 2–3 per profile: `images/<CELL>/<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg` (or the two `images/generic/` photos if the cell wasn't printed), plus the plate thumbnail from the `.3mf`. **The in-case photo must be the cover** (the key image in the model page's Print Files list): MakerWorld makes the plate render the cover by default and keeps it when photos are added later, so hover the photo and click "Set as cover" (it then reads "As cover"). Check: on the model page, `__NEXT_DATA__.props.pageProps.design.instances[].cover` should end in `.jpg`, not `.png`. Profile edit page: `makerworld.com/en/my/profiles/<profileId>/edit`.
+- Profile pictures: 2–3 per profile: `images/<CELL>/<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg`, plus the plate thumbnail from the `.3mf`. **The in-case photo must be the cover** (the key image in the model page's Print Files list): MakerWorld makes the plate render the cover by default and keeps it when photos are added later, so hover the photo and click "Set as cover" (it then reads "As cover"). Check: on the model page, `__NEXT_DATA__.props.pageProps.design.instances[].cover` should end in `.jpg`, not `.png`. Profile edit page: `makerworld.com/en/my/profiles/<profileId>/edit`.
 - The `.3mf` must be written by Bambu Studio; `tools/bambu_export.py` does this from the command line (MakerWorld accepted it, 2026-11-28)
 - "Raw STL zip" is available on each profile
 
@@ -153,6 +153,11 @@ e.g. `CR2032 sleeve v2.8 - 0.2mm, PLA, 2 colors`. Current version on all six: **
 | CR1620 C sleeve v2.12 | C | 12 | ~43 min | 16 g + 1 g |
 | CR2016 C sleeve v2.12 | C | 13 | ~44 min | 17 g + 1 g |
 | CR2025 C sleeve v2.12 | C | 10 | ~42 min | 16 g + 1 g |
+| CR1632 sleeve v2.13 | D | 11 | ~56 min | 27 g + 1 g |
+| CR1632 C sleeve v2.13 | C | 9 | ~41 min | 16 g + 1 g |
+| CR2430 sleeve v2.13 | D | 11 | ~1 h 0 min | 28 g + 1 g |
+| LR1130 sleeve v2.13 | AA | 9 | ~29 min | 6 g + 1 g |
+| SR920 sleeve v2.13 | AA | 11 | ~31 min | 8 g + 1 g |
 
 ---
 
@@ -160,10 +165,10 @@ e.g. `CR2032 sleeve v2.8 - 0.2mm, PLA, 2 colors`. Current version on all six: **
 
 Chris only has to name the cell, print it and send the photos. Claude does the rest, including publishing (since 2026-12-04 without waiting for Chris's OK; Claude flags anything for him to review afterwards).
 
-1. **Model:** add the cell to `presets` in the `.scad` (max diameter × max thickness from a datasheet, slot, label) and to `CELLS` in `tools/build_all.py`; add its alternate names to `ALT_NAMES` in `tools/makerworld_kit.py`. Bump the version, add change-log lines, update the `docs/coin-cell-sleeves.md` table. The README cell table is written by `makerworld_kit.py` (step 5).
+1. **Model:** add the cell to `presets` in the `.scad` (max diameter × max thickness from a datasheet, slot, label) and to `CELLS` in `tools/build_all.py`; add its alternate names to `ALT_NAMES` and what it's used in (car keys first) to `USES` in `tools/makerworld_kit.py`. Bump the version, add change-log lines, update the `docs/coin-cell-sleeves.md` table. The README cell table is written by `makerworld_kit.py` (step 5).
 2. **Build:** push a branch and run the GitHub Actions build (OpenSCAD isn't installed locally), then download the `sleeves` artifact into `build/ci-v<X.Y>/`.
 3. **Bambu Studio project:** `python3 tools/bambu_export.py --dir build/ci-v<X.Y>/3mf <CELL>`.
-4. **Print and photos:** Chris prints each new sleeve before publishing (since 2026-12-02); `tools/print_batch.py` puts every unprinted sleeve on one Bambu Studio plate. Until his photos arrive the kit falls back to the `images/generic/` photos. When Chris sends photos, they go in `images/<CELL>/` as `<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg` and the kit is rerun; that also flips the cell to ✅ in the Printed column.
+4. **Print and photos:** Chris prints each new sleeve before publishing (since 2026-12-02); `tools/print_batch.py` puts every unprinted sleeve on one Bambu Studio plate. Nothing is published without his photos (since 2026-12-06): until they arrive the kit skips the cell and the README table leaves it out. When Chris sends photos, they go in `images/<CELL>/` as `<CELL>_in_case.jpg` and `<CELL>_cartridge.jpg` and the kit is rerun.
    - **Photo intake:** Chris drops his iPhone photos unnamed in `images/` (`IMG_1458.jpeg`, sometimes `.HEIC`). Tell them apart by the label printed on the cap (cell name and slot); each sleeve has one in-case shot (cap in its slot) and one cartridge shot (cartridge out of its tube, loaded). If a cap can't be read, ask Chris rather than guess.
    - Move each original to `~/Pictures/Battery Daddy photos (originals)/<KEY>/` as `<KEY>_in_case_IMG_nnnn.jpeg` / `<KEY>_cartridge_IMG_nnnn.jpeg`, so nothing unnamed is left in `images/`.
    - Resize into the repo with `sips -s format jpeg -Z 2000 <original> --out images/<KEY>/<KEY>_in_case.jpg` (about 0.6 MB). Keep the EXIF orientation tag as sips leaves it: browsers and MakerWorld honour it, and rotating the pixels as well turns the photo twice. Look at each result before committing.
@@ -173,7 +178,7 @@ Chris only has to name the cell, print it and send the photos. Claude does the r
    - `file_upload` takes local paths from `attach/`, up to 10 MB per call: upload the files a few at a time.
    - `javascript_tool` refuses to return page HTML ("BLOCKED: Cookie/query string data"); return booleans, counts or short text instead.
    - Refs go stale when the page re-renders (after a checkbox or upload): `find` the button again rather than reusing an old ref, and take a screenshot between menu clicks so the menu has opened.
-   - After Publish, MakerWorld asks **"Did you change the model geometry of any object?"** (default "Yes, users must be notified", which sends a notice to everyone who uploaded print profiles). Answer **No** when a release only adds a cell. Answer Yes only if an existing sleeve's geometry changed, and ask Chris for the notice text. (CR2450, 2026-11-28: No. CR2016, 2026-11-29: No. LR41 and SR626, 2026-12-01: No. LR621 AAA, 2026-12-03, and CR2032 C, 2026-12-03: No. SR626 AAA, CR1620 C, CR2016 C and CR2025 C, 2026-12-04: No.)
+   - After Publish, MakerWorld asks **"Did you change the model geometry of any object?"** (default "Yes, users must be notified", which sends a notice to everyone who uploaded print profiles). Answer **No** when a release only adds a cell. Answer Yes only if an existing sleeve's geometry changed, and ask Chris for the notice text. (CR1632, CR1632 C, CR2430, LR1130 and SR920, 2026-12-06: No. CR2450, 2026-11-28: No. CR2016, 2026-11-29: No. LR41 and SR626, 2026-12-01: No. LR621 AAA, 2026-12-03, and CR2032 C, 2026-12-03: No. SR626 AAA, CR1620 C, CR2016 C and CR2025 C, 2026-12-04: No.)
 7. After it's published, Claude adds the key (e.g. `CR2032_C`) to `ON_MAKERWORLD` in `tools/makerworld_kit.py`, so later kits keep its row in the model-page table. Kits list only published sleeves plus the ones in the current run, in run order, so run several kits' prompts in the order they were built.
 8. If the requester asked in the comments, Chris replies there (the kit drafts a reply).
 9. If the SCAD version changed, consider re-uploading the other profiles with the new version in their titles: run the kit with no cell names to build kits for every cell.
@@ -186,5 +191,7 @@ Chris only has to name the cell, print it and send the photos. Claude does the r
 - **CR2016** (v2.10, D slot, 17 cells, generic photos) was added as a popular size; its print profile was published on 2026-11-29 with Claude in Chrome, using the upload kit.
 - **LR621 AAA** and **CR2032 C** (v2.12, printed by Chris, his photos) were published on 2026-12-03: LR621 AAA by Claude in Chrome, CR2032 C by Claude Code driving Chrome directly. That edit also changed the table to one row per cell and the title to "(AA/AAA/C/D)".
 - **SR626 AAA**, **CR1620 C**, **CR2016 C** and **CR2025 C** (v2.12, printed by Chris, his photos) were published on 2026-12-04 by Claude Code driving Chrome, making 16 print profiles. The same day the CR2450, CR2016, LR41 and SR626 profiles got Chris's real photos in place of the generic ones, and lost their "Not printed by me yet" bullet; every sleeve is now ✅. Their covers stayed the plate renders until 2026-12-06, when Claude set each in-case photo as cover (all 16 profiles now have a photo key image).
+- **CR1632** (D and C), **CR2430**, **LR1130 / AG10** and **SR920 / 371** (v2.13, printed by Chris, his photos) were published on 2026-12-06 by Claude Code driving Chrome, making 21 print profiles; all five passed review within minutes, each with its in-case photo as cover (set automatically when the photos are uploaded with the profile). The same day the model description got the Common uses table (car keys) and lost the ✅ marks, and 9 tags were added (cr1632, cr2430, lr1130, ag10, lr54, sr920, ag6, lr921, key fob; 29 of MakerWorld's 50).
+  - **Gotchas from this run:** the profile form refills the name from the 3mf a few seconds after upload, so set the name after the photos. On the model Edit page, Publish greyed out and sent nothing when 21 new raw files were added in one edit (twice; no error); the same edit with only the description published at once. Publish the description first, then add raw files in smaller edits. `file_upload` inside one `browser_batch` counts all its files against the one 10 MB limit.
 - **LR41** and **SR626 / 377** (v2.11, AA slot, 8 and 10 cells, generic photos) were requested. Both profiles were published on 2026-12-01. The SR626 upload also switched the live description table to the Printed column and the fixed note under it.
 - Stats at capture: 9 likes, 48 collections, 21 downloads, 23 customizations.

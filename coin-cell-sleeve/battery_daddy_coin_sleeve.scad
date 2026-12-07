@@ -1,4 +1,7 @@
-// Battery Daddy coin-cell sleeve: generic, v2.12
+// Battery Daddy coin-cell sleeve: generic, v2.13
+// v2.13: added CR1632 (D, and C), CR2430 (D), LR1130 and SR920 (AA). LR1130 is LR44-sized (11.6 mm), so any
+//        11.6 mm cell in the AA slot now uses the LR44's proven layout (e = 0.5, walls to 72 deg); the LR44 itself
+//        is unchanged. No geometry changes to the existing sleeves.
 // v2.12: AAA and C slots (slot_override), sized from standard cells and not fit-tested yet; part="fit_tube" makes
 //        bare test tubes (tube_od_delta, fit_notches). A size guard refuses cells too big for the slot.
 //        AA and D sleeves unchanged. Fit tests: C OD 25.2 perfect (round 1); AAA 10.53 very good (round 1),
@@ -33,7 +36,7 @@
 // Copyright (c) 2026 Chris Denney. Licensed under CC BY-SA 4.0 (see LICENSE).
 
 /* ---------- selection (override with -D) ---------- */
-cell = "LR44";          // "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016" | "LR41" | "SR626"
+cell = "LR44";          // "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016" | "LR41" | "SR626" | "CR1632" | "CR2430" | "LR1130" | "SR920"
 part = "core";          // "core" | "tube" | "cap_body" | "cap_text" | "assembly" | "fit_tube"
 n_override = 0;         // 0 = as many cells as fit under the lid
 print_orient = true;
@@ -52,7 +55,11 @@ presets = [
     ["CR2450", 24.5, 5.00, "D",  "CR", "2450", 7.2],
     ["CR2016", 20.0, 1.60, "D",  "CR", "2016", 7.2],
     ["LR41",    7.9, 3.60, "AA", "LR", "41",   5.0],
-    ["SR626",   6.8, 2.60, "AA", "SR", "626",  3.9]
+    ["SR626",   6.8, 2.60, "AA", "SR", "626",  3.9],
+    ["CR1632", 16.0, 3.20, "D",  "CR", "1632", 7.2],
+    ["CR2430", 24.5, 3.00, "D",  "CR", "2430", 7.2],
+    ["LR1130", 11.6, 3.10, "AA", "LR", "1130", 3.0],
+    ["SR920",   9.5, 2.10, "AA", "SR", "920",  3.9]
 ];
 P = presets[search([cell], presets, 1, 0)[0]];
 cell_d = P[1]; cell_h = P[2]; base_slot = P[3];
@@ -81,8 +88,9 @@ pocket_h = cell_h + 0.4;
 shelf    = 1.2; base_h = 1.8; top_min = 0.8;     // top_h (solid section under the head) is set below
 base_r   = core_r;           // bottom disc: full cartridge diameter (v2.3)
 base_ch  = 0.5;              // lead-in chamfer on the bottom edge
-// LR44 keeps its v1.3 values; smaller cells sit forward so the back spine is thick
-lr44_aa  = (cell=="LR44" && slot=="AA");
+// LR44 keeps its v1.3 values, and so does any other 11.6 mm cell in AA (LR1130, v2.13); smaller cells sit
+// forward so the back spine is thick
+lr44_aa  = (cell_d >= 11.5 && slot=="AA");
 e        = lr44_aa ? 0.5 : core_r - pocket_r;
 rail_max = lr44_aa ? 72 : 180;               // 180 = walls wrap right up to the exit path
 shelf_front = lr44_aa ? 2.5 : e + 0.17*cell_d;
@@ -122,7 +130,7 @@ module pocket_cut2d() {
     translate([0,e]) circle(r=pocket_r);
     translate([-pocket_r, e]) square([2*pocket_r, 40]);
     // v2.1: side walls stop at the cell's widest point, so the front half of every cell is exposed (as on the LR44)
-    if (cell != "LR44") translate([-50, e]) square([100, 50]);
+    if (!lr44_aa) translate([-50, e]) square([100, 50]);
     if (rail_max < 180) {
         s = 60;
         polygon([[0,0],[ s*sin(rail_max), -s*cos(rail_max)],[ s, s],[-s, s],[-s*sin(rail_max), -s*cos(rail_max)]]);
