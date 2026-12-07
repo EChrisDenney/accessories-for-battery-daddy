@@ -57,7 +57,7 @@ The gallery is a small curated set, not a photo of every sleeve (that's what the
 ### Raw model files (85 files)
 Uploaded flat (no folders):
 
-- `battery_daddy_coin_sleeve.scad` — the parametric source (v2.13). MakerWorld recognized it as OpenSCAD, which enabled the **Customize** button (MakerWorld's Parametric Model Maker), used 76 times by 2026-12-07. Keep this file's Customizer parameters clean, since they're what the public sees in that tool.
+- `battery_daddy_coin_sleeve.scad` — the parametric source (v2.14: Customizer dropdowns for cell, slot and part; internals hidden). MakerWorld recognized it as OpenSCAD, which enabled the **Customize** button (MakerWorld's Parametric Model Maker), used 76 times by 2026-12-07. Keep this file's Customizer parameters clean, since they're what the public sees in that tool.
 - Four STLs per sleeve (21 sleeves, 84 STLs), named `<KEY>_<part>.stl`, where `<KEY>` is the build key (`CR2032`, `CR2032_C`, `LR621_AAA`):
   - `<KEY>_tube.stl`
   - `<KEY>_core.stl` (the cartridge)
@@ -110,7 +110,9 @@ Alternate names are separated by slashes, e.g. `LR44 / AG13 / 357 / A76` (since 
 - The `.3mf` must be written by Bambu Studio; `tools/bambu_export.py` does this from the command line (MakerWorld accepted it, 2026-11-28)
 - "Raw STL zip" is available on each profile
 
-### Current profiles (display order on the page, the `CELLS` order since 2026-12-07)
+### Current profiles (the `CELLS` order; the live page should follow it)
+
+The order is set in ⋮ → Edit → **Change Order**, a drag-and-drop list (react-beautiful-dnd). Claude couldn't drive it on 2026-12-07 (keyboard lifts, simulated and real mouse drags all left the order unchanged), so Chris drags it by hand; a new profile lands at the bottom.
 
 | Profile | Slot | Cells | Print time | Filament |
 |---|---|---|---|---|
