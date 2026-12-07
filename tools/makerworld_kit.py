@@ -85,6 +85,8 @@ ALT_NAMES = {
     "CR2430": [],
     "LR1130": ["AG10", "LR54", "389", "390", "189"],
     "SR920": ["371", "370", "AG6", "LR921"],
+    "CR1616": [],
+    "SR927": ["395", "399", "AG7", "SR57"],
 }
 
 # What the cell is commonly used in: the table's last column. Car keys vary by model and year, so only makes that
@@ -104,6 +106,8 @@ USES = {
     "CR2430": "Car keys: Volvo (S60, S80, V60, V70, XC60, XC70)",
     "LR1130": "Calculators, laser pointers, toys",
     "SR920": "Watches",
+    "CR1616": "Car keys: many 2005–2017 Honda and Acura (Civic, Fit, Pilot, Odyssey, Ridgeline, TSX). Small remotes",
+    "SR927": "Watches",
 }
 
 
