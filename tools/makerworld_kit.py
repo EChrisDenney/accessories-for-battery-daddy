@@ -46,7 +46,8 @@ TUBE_OD_MM = {"AA": "14.23", "AAA": "10.73", "C": "25.2", "D": "32.97"}
 # kit run adds), so a kit never advertises a sleeve that isn't up yet. Add a key here once it's published.
 ON_MAKERWORLD = ["LR44", "LR621", "LR754", "CR1620", "CR2032", "CR2025", "CR2450", "CR2016", "LR41", "SR626",
                  "LR621_AAA", "CR2032_C", "SR626_AAA", "CR1620_C", "CR2016_C", "CR2025_C",
-                 "CR1632", "CR1632_C", "CR2430", "LR1130", "SR920"]
+                 "CR1632", "CR1632_C", "CR2430", "LR1130", "SR920",
+                 "CR1616", "CR1616_C", "SR927", "SR721", "CR1220", "CR1220_C"]
 
 
 def base(key):
@@ -71,20 +72,24 @@ PARTS = ["tube", "core", "cap_body", "cap_text"]
 
 # Other names the cell is sold under: they go in the profile description, the table and the tags.
 ALT_NAMES = {
-    "LR44": ["AG13", "357", "A76"],
-    "LR621": ["AG1", "364"],
+    "LR44": ["AG13", "SR44", "357", "A76"],
+    "LR621": ["AG1", "SR621", "364"],
     "LR754": ["AG5", "393"],
     "CR1620": [],
     "CR2032": [],
     "CR2025": [],
     "CR2450": [],
     "CR2016": [],
-    "LR41": ["AG3", "392", "384", "192"],
+    "LR41": ["AG3", "SR41", "392", "384", "192"],
     "SR626": ["377", "376", "AG4", "177"],
     "CR1632": [],
     "CR2430": [],
     "LR1130": ["AG10", "LR54", "389", "390", "189"],
     "SR920": ["371", "370", "AG6", "LR921"],
+    "CR1616": [],
+    "SR927": ["395", "399", "AG7", "SR57"],
+    "SR721": ["362", "361", "AG11", "SR58"],
+    "CR1220": [],
 }
 
 # What the cell is commonly used in: the table's last column. Car keys vary by model and year, so only makes that
@@ -104,6 +109,10 @@ USES = {
     "CR2430": "Car keys: Volvo (S60, S80, V60, V70, XC60, XC70)",
     "LR1130": "Calculators, laser pointers, toys",
     "SR920": "Watches",
+    "CR1616": "Car keys: many 2005–2017 Honda and Acura (Civic, Fit, Pilot, Odyssey, Ridgeline, TSX). Small remotes",
+    "SR927": "Watches",
+    "SR721": "Watches",
+    "CR1220": "Car alarm and keyless-entry remotes, heart-rate and glucose monitors, small LED lights",
 }
 
 
