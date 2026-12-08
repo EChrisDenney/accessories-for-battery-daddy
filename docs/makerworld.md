@@ -1,6 +1,6 @@
 # MakerWorld Publishing Guide
 
-How this repo's models are published on MakerWorld. Sections 1–4 describe the live listing as of 2026-12-07 (v2.13, 21 print profiles); use them as the template for updating it.
+How this repo's models are published on MakerWorld. Sections 1–4 describe the live listing as of 2026-12-08 (v2.16, 27 print profiles); use them as the template for updating it.
 
 Live listing: https://makerworld.com/en/models/3673397-coin-cell-sleeves-for-battery-daddy-aa-aaa-c-d (the slug follows the title; old links redirect)
 Designer account: EChrisDenney
@@ -20,7 +20,7 @@ MakerWorld has two levels:
 | Level | MakerWorld name | What it holds | Ours |
 |---|---|---|---|
 | Top | **Model** (a "design") | Title, cover, gallery, description, tags, categories, license, **raw model files** (SCAD + STLs) | One model: "Coin-Cell Sleeves for Battery Daddy (AA/AAA/C/D)" |
-| Under it | **Print Profiles** (shown on the page as "Print Files") | One sliced Bambu Studio `.3mf` project each, with its own title, short description, pictures, filament use, print time | One profile per sleeve, i.e. per cell and slot (21 as of v2.13) |
+| Under it | **Print Profiles** (shown on the page as "Print Files") | One sliced Bambu Studio `.3mf` project each, with its own title, short description, pictures, filament use, print time | One profile per sleeve, i.e. per cell and slot (27 as of v2.16) |
 
 So the "sub-projects" are **print profiles**. Each sleeve is a print profile inside the single model, rather than a separate model per cell. Downloaders pick a profile from the "Print Files" list on the right, or grab the raw STLs/SCAD.
 
@@ -44,8 +44,8 @@ So the "sub-projects" are **print profiles**. Each sleeve is a print profile ins
 | Source | Original design (not a remix) |
 | Contest | None |
 
-### Tags (32)
-`battery daddy`, `battery organizer`, `battery storage`, `coin cell`, `button cell`, `multicolor`, `key fob`, then every cell code and common alternate name: `lr41`, `ag3`, `sr41`, `lr44`, `ag13`, `sr44`, `lr621`, `ag1`, `sr621`, `lr754`, `lr1130`, `ag10`, `lr54`, `sr626`, `ag4`, `sr920`, `ag6`, `lr921`, `cr1620`, `cr1632`, `cr2016`, `cr2025`, `cr2032`, `cr2430`, `cr2450`
+### Tags (40)
+`battery daddy`, `battery organizer`, `battery storage`, `coin cell`, `button cell`, `multicolor`, `key fob`, then every cell code and common alternate name: `lr41`, `ag3`, `sr41`, `lr44`, `ag13`, `sr44`, `lr621`, `ag1`, `sr621`, `lr754`, `lr1130`, `ag10`, `lr54`, `sr626`, `ag4`, `sr721`, `ag11`, `sr58`, `sr920`, `ag6`, `lr921`, `sr927`, `ag7`, `sr57`, `cr1220`, `cr1616`, `cr1620`, `cr1632`, `cr2016`, `cr2025`, `cr2032`, `cr2430`, `cr2450`
 
 When adding a cell, add its code and its letter-style alternate names as tags (e.g. `lr44` and `ag13`; not the bare numbers like `357`). MakerWorld allows 50.
 
@@ -54,11 +54,11 @@ Real-life photos are flagged as "real-life photo" on upload; renders are not. Th
 
 The gallery is a small curated set, not a photo of every sleeve (that's what the profiles are for). Popular models like this one (the Gridfinity PowerCell Organizer: 87 profiles, 14 gallery images; Battery Daddy Adapters: 20 profiles, 7 images) show the range and the idea: a hero shot of the whole case, a few close-ups, one cartridge out. Still to do: replace the launch gallery (the first six sleeves only, plus renders of the AA sleeves) with a hero photo of the case holding every sleeve as the cover.
 
-### Raw model files (85 files)
+### Raw model files (109 files)
 Uploaded flat (no folders):
 
-- `battery_daddy_coin_sleeve.scad` — the parametric source (v2.14: Customizer dropdowns for cell, slot and part; internals hidden). MakerWorld recognized it as OpenSCAD, which enabled the **Customize** button (MakerWorld's Parametric Model Maker), used 76 times by 2026-12-07. Keep this file's Customizer parameters clean, since they're what the public sees in that tool.
-- Four STLs per sleeve (21 sleeves, 84 STLs), named `<KEY>_<part>.stl`, where `<KEY>` is the build key (`CR2032`, `CR2032_C`, `LR621_AAA`):
+- `battery_daddy_coin_sleeve.scad` — the parametric source (v2.16; since v2.14 Customizer dropdowns for cell, slot and part; internals hidden). MakerWorld recognized it as OpenSCAD, which enabled the **Customize** button (MakerWorld's Parametric Model Maker), used 76 times by 2026-12-07. Keep this file's Customizer parameters clean, since they're what the public sees in that tool.
+- Four STLs per sleeve (27 sleeves, 108 STLs), named `<KEY>_<part>.stl`, where `<KEY>` is the build key (`CR2032`, `CR2032_C`, `LR621_AAA`):
   - `<KEY>_tube.stl`
   - `<KEY>_core.stl` (the cartridge)
   - `<KEY>_cap_body.stl`
@@ -124,7 +124,13 @@ The order is set in ⋮ → Edit → **Change Order**, a drag-and-drop list (rea
 | LR1130 sleeve v2.13 | AA | 9 | ~29 min | 6 g + 1 g |
 | SR626 sleeve v2.11 | AA | 10 | ~30 min | 7 g + 1 g |
 | SR626 AAA sleeve v2.12 | AAA | 9 | ~23 min | 5 g + 1 g |
+| SR721 sleeve v2.16 | AA | 11 | ~31 min | 8 g + 1 g |
 | SR920 sleeve v2.13 | AA | 11 | ~31 min | 8 g + 1 g |
+| SR927 sleeve v2.16 | AA | 10 | ~30 min | 7 g + 1 g |
+| CR1220 sleeve v2.16 | D | 15 | ~56 min | 28 g + 1 g |
+| CR1220 C sleeve v2.16 | C | 12 | ~40 min | 16 g + 1 g |
+| CR1616 sleeve v2.16 | D | 17 | ~1 h 0 min | 29 g + 1 g |
+| CR1616 C sleeve v2.16 | C | 13 | ~43 min | 17 g + 1 g |
 | CR1620 sleeve v2.8 | D | 15 | ~1 h 5 min | 28 g + 1 g |
 | CR1620 C sleeve v2.12 | C | 12 | ~43 min | 16 g + 1 g |
 | CR1632 sleeve v2.13 | D | 11 | ~56 min | 27 g + 1 g |
@@ -171,6 +177,8 @@ Chris only has to name the cell, print it and send the photos. Claude does the r
 - **LR621 AAA** and **CR2032 C** (v2.12, printed by Chris, his photos) were published on 2026-12-03: LR621 AAA by Claude in Chrome, CR2032 C by Claude Code driving Chrome directly. That edit also changed the table to one row per cell and the title to "(AA/AAA/C/D)".
 - **SR626 AAA**, **CR1620 C**, **CR2016 C** and **CR2025 C** (v2.12, printed by Chris, his photos) were published on 2026-12-04 by Claude Code driving Chrome, making 16 print profiles. The same day the CR2450, CR2016, LR41 and SR626 profiles got Chris's real photos in place of the generic ones, and lost their "Not printed by me yet" bullet; every sleeve is now ✅. Their covers stayed the plate renders until 2026-12-06, when Claude set each in-case photo as cover (all 16 profiles now have a photo key image).
 - **CR1632** (D and C), **CR2430**, **LR1130 / AG10** and **SR920 / 371** (v2.13, printed by Chris, his photos) were published on 2026-12-06 by Claude Code driving Chrome, making 21 print profiles; all five passed review within minutes, each with its in-case photo as cover (set automatically when the photos are uploaded with the profile). The same day the model description got the Common uses table (car keys) and lost the ✅ marks, and 9 tags were added (cr1632, cr2430, lr1130, ag10, lr54, sr920, ag6, lr921, key fob; 29 of MakerWorld's 50).
+- **SR721 / 362**, **SR927 / 395**, **CR1220** (D and C) and **CR1616** (D and C) (v2.16, printed by Chris, his photos) were published on 2026-12-08 by Claude Code driving Chrome, making 27 print profiles, each with its in-case photo as cover. The same edit put the 24 STLs and the v2.16 `.scad` in the raw files (109) and added 8 tags (sr721, ag11, sr58, sr927, ag7, sr57, cr1220, cr1616; 40 of 50). The LR41, LR44, LR621 and LR621 AAA profile descriptions got their SR names.
+  - **Upload gotchas from this run:** a raw file needs time to finish uploading before Publish, or the edit saves without it (no error): about 10 s for a file under 1 MB, 20 s for 1–2 MB, 30–40 s for a 6–10 MB core. Reload the Edit page after each edit and check the file names. `file_upload` calls in one `browser_batch` share the 10.4 MB limit, and a batch with more than about 3 minutes of waits times out, so batch by size. On the new-profile form, click the name field by its position (a `ref` click can miss it, and the typing then goes nowhere); check the value afterwards.
 - **SR41, SR44 and SR621** (silver-oxide names for the LR41, LR44 and LR621 sizes, so the existing sleeves hold them) were added to the description table's Also sold as column and as tags on 2026-12-07 (32 tags). No new sleeves or files.
   - **Gotchas from this run:** the profile form refills the name from the 3mf a few seconds after upload, so set the name after the photos. On the model Edit page, adding all 21 new raw files in one edit greyed out Publish and sent nothing (twice, no error). What works: **one raw file per edit** (`file_upload` with one path, wait about 8 s, Publish, answer No, Confirm), repeated; a 4-file edit once saved without its files. Each edit becomes a pending draft that the Edit page shows at once, so there's no need to wait for review between edits. To replace the `.scad`, add the new one in an edit (the row shows "Duplicate file names exist"), delete the old 12 KB row in the same edit, then Publish; check the size on reload. `file_upload` inside one `browser_batch` counts all its files against the one 10 MB limit.
   - **Description table widths:** MakerWorld's CSS lets table cells break anywhere, so the Cell column shrank until names split ("LR62/1"). Its CKEditor keeps a `<colgroup>`, so the table now has column widths 14 / 22 / 17 / 47 % (Cell / Also sold as / Slot / Common uses): names stay on one line and the uses wrap. `makerworld_kit.py` writes the table as HTML with these widths (`cell_table_html`, `COL_WIDTHS`); put that in with `getData()` / `setData()`, not the markdown.

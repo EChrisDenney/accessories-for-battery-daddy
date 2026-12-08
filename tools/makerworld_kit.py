@@ -46,7 +46,8 @@ TUBE_OD_MM = {"AA": "14.23", "AAA": "10.73", "C": "25.2", "D": "32.97"}
 # kit run adds), so a kit never advertises a sleeve that isn't up yet. Add a key here once it's published.
 ON_MAKERWORLD = ["LR44", "LR621", "LR754", "CR1620", "CR2032", "CR2025", "CR2450", "CR2016", "LR41", "SR626",
                  "LR621_AAA", "CR2032_C", "SR626_AAA", "CR1620_C", "CR2016_C", "CR2025_C",
-                 "CR1632", "CR1632_C", "CR2430", "LR1130", "SR920"]
+                 "CR1632", "CR1632_C", "CR2430", "LR1130", "SR920",
+                 "CR1616", "CR1616_C", "SR927", "SR721", "CR1220", "CR1220_C"]
 
 
 def base(key):

@@ -25,13 +25,17 @@ To use it, pull the sleeve out, tip out one cell and put it all back.
 <!-- cell-table: made by tools/makerworld_kit.py -->
 | Cell | Also sold as | Slot: cells per sleeve | Common uses |
 |---|---|---|---|
-| LR41 | AG3, 392, 384, 192 | AA: 8 | Thermometers, laser pointers, toys |
-| LR44 | AG13, 357, A76 | AA: 6 | Calculators, digital calipers, laser pointers, toys |
-| LR621 | AG1, 364 | AA: 11, AAA: 10 | Watches |
+| LR41 | AG3, SR41, 392, 384, 192 | AA: 8 | Thermometers, laser pointers, toys |
+| LR44 | AG13, SR44, 357, A76 | AA: 6 | Calculators, digital calipers, laser pointers, toys |
+| LR621 | AG1, SR621, 364 | AA: 11, AAA: 10 | Watches |
 | LR754 | AG5, 393 | AA: 6 | Watches, small toys |
 | LR1130 | AG10, LR54, 389, 390, 189 | AA: 9 | Calculators, laser pointers, toys |
 | SR626 | 377, 376, AG4, 177 | AA: 10, AAA: 9 | Watches |
+| SR721 | 362, 361, AG11, SR58 | AA: 11 | Watches |
 | SR920 | 371, 370, AG6, LR921 | AA: 11 | Watches |
+| SR927 | 395, 399, AG7, SR57 | AA: 10 | Watches |
+| CR1220 |  | C: 12, D: 15 | Car alarm and keyless-entry remotes, heart-rate and glucose monitors, small LED lights |
+| CR1616 |  | C: 13, D: 17 | Car keys: many 2005–2017 Honda and Acura (Civic, Fit, Pilot, Odyssey, Ridgeline, TSX). Small remotes |
 | CR1620 |  | C: 12, D: 15 | Car keys: some Mazda, older Subaru. Small remotes |
 | CR1632 |  | C: 9, D: 11 | Car keys: some Toyota and Lexus smart keys, some Subaru |
 | CR2016 |  | C: 13, D: 17 | Car keys: older GM 3-button (two cells), some Toyota. Fitness trackers, remotes |
