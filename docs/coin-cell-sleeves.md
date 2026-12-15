@@ -1,6 +1,6 @@
 # Coin-cell sleeves: family overview (v2.16)
 
-Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/battery_daddy_coin_sleeve.scad), one parametric model for every cell. Set `cell = "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016" | "LR41" | "SR626" | "CR1632" | "CR2430" | "LR1130" | "SR920" | "CR1616" | "SR927" | "SR721" | "CR1220"`. The cell count is worked out automatically from the target height; `n_override` forces a count. The design history of the earlier LR44-only model is in [`history/`](history/).
+Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/battery_daddy_coin_sleeve.scad), one parametric model for every cell. Set `cell = "LR44" | "LR621" | "LR754" | "CR1620" | "CR2032" | "CR2025" | "CR2450" | "CR2016" | "LR41" | "SR626" | "CR1632" | "CR2430" | "LR1130" | "SR920" | "CR1616" | "SR927" | "SR721" | "CR1220" | "CR2477"`. The cell count is worked out automatically from the target height; `n_override` forces a count. The design history of the earlier LR44-only model is in [`history/`](history/).
 
 **Print everything at 100%.** Files are named with their version, and tube objects carry their outside diameter in the name (e.g. `CR1620_tube_v2.10_OD32.97`).
 
@@ -9,7 +9,7 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 - **AAA and C fit tests** (v2.12): bare tubes with 1–6 rim notches. C: 24.8 / **25.2** / 25.6 / 26.0, and 25.2 was perfect. AAA: 9.93 / 10.13 / 10.33 / 10.53 / **10.73** / 10.93; 10.53 was very good, 10.73 perfect and 10.93 too large.
 - **D fit test:** of the test cups at 33.37 / 33.17 / 32.97 / 32.77 OD, **32.97 was perfect**. The Battery Daddy D slots seem to taper, narrower at the bottom.
 - **D sleeves are DONE** (v2.8): CR1620, CR2032 and CR2025 use a 32.968 OD tube; all three are printed and confirmed to work.
-- **Cells added later** (CR2450, CR2016, LR41, SR626, CR1632, CR2430, LR1130, SR920, CR1616, SR927, SR721, CR1220 and any new ones) reuse the proven AA or D tube, head and cap (the AAA and C sleeves use the same design with fit-tested tubes); only the pockets are new. Since 2026-12-06 every sleeve is printed before it is published, and the README cell table lists a sleeve only once `images/<CELL>/` has its photos.
+- **Cells added later** (CR2450, CR2016, LR41, SR626, CR1632, CR2430, LR1130, SR920, CR1616, SR927, SR721, CR1220, CR2477 and any new ones) reuse the proven AA or D tube, head and cap (the AAA and C sleeves use the same design with fit-tested tubes); only the pockets are new. Since 2026-12-06 every sleeve is printed before it is published (except CR2477, which Chris will print after 2026-12-23), and the README cell table lists a sleeve only once `images/<CELL>/` has its photos.
 
 ## Lessons
 - **Keep tube walls at 0.7 mm or more** (0.4 nozzle). A 0.708 wall prints true; 0.60 printed as about 0.80 and grew the OD by about 0.17.
@@ -70,8 +70,10 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 | SR721 / 362 / AG11 | 7.9 × 2.15 | AA | 11 | 50.3 mm | SR / 721, 3.9 mm | 4.2 |
 | CR1220 | 12.5 × 2.0 | D | 15 | 61.3 mm | CR / 1220, 7.2 mm | 17.9 |
 | CR1220 | 12.5 × 2.0 | C | 12 | 49.8 mm | CR / 1220, 5.5 mm | 10.1 |
+| CR2477 | 24.5 × 7.7 | D | 5 | 61.3 mm | CR / 2477, 7.2 mm | 5.9 |
 
 ## Change log
+- **v2.17:** Added CR2477 (D, 5 cells), the thick 1000 mAh version of the 24 mm coin cell, on request from a MakerWorld user. It is too wide for the C slot, like the CR2450. The existing sleeves are unchanged. Not printed yet.
 - **v2.16:** Added SR721 / 362 / AG11 (AA, 11 cells), a common watch cell, and CR1220 (D, 15; C, 12), for small remotes, monitors and LED lights; it is too wide for the AA slot. SR41, SR44 and SR621 (the silver-oxide cells sized like LR41, LR44 and LR621, which those sleeves already hold) are now listed as alternate names. The existing sleeves are unchanged.
 - **v2.15:** Added CR1616 (D, 17 cells; C, 13), for many 2005–2017 Honda and Acura keys, and SR927 / 395 / 399 (AA, 10), a common watch cell. The existing sleeves are unchanged.
 - **v2.14:** Customizer cleanup, for MakerWorld's Customize button: the cell, slot and part are dropdowns (cells in code order), the cell count is a slider, and the internal dimensions and fit-test settings are hidden. Cell tables and print profiles now list cells in code order (button cells, then coin cells). STL zip renamed with its version. No geometry changes.
@@ -102,6 +104,7 @@ Source: [`coin-cell-sleeve/battery_daddy_coin_sleeve.scad`](../coin-cell-sleeve/
 - SR626 / 377 / AG4: IEC 6.8 × 2.6 maximum (Energizer 377/376 datasheet: 6.65–6.80 dia, 2.45–2.60 thick)
 - CR1632: standard 16.0 × 3.2 maximum
 - CR2430: standard 24.5 × 3.0 maximum
+- CR2477: 24.5 × 7.7 maximum (Panasonic and Sony datasheets)
 - LR1130 / AG10 / 389: 11.6 × 3.05 nominal (cross-reference charts list 3.0–3.1); modelled at 3.1
 - CR1616: standard 16.0 × 1.6 maximum
 - SR927 / 395 / 399 / AG7: IEC 9.5 × 2.73 maximum (charts list 2.6–2.7); modelled at 2.75

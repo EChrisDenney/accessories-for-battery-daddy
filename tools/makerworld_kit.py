@@ -12,7 +12,8 @@ For each cell it writes build/makerworld/<CELL>/ with:
 
 It also keeps the cell table in README.md up to date (between the cell-table markers). Every sleeve is printed
 before it is published (since 2026-12-06), so a cell gets a kit only once images/<CELL>/ has its two photos;
-until then it is skipped, and left out of the README table. `--readme` updates the README table without building any kits.
+until then it is skipped, and left out of the README table. The exception is a cell in UNPRINTED, which Chris asked
+to publish first: it gets the plate render and the generic photos (images/generic/). `--readme` updates the README table without building any kits.
 
 Usage:
     python3 tools/makerworld_kit.py --dir build/ci-v2.9/3mf CR2450
@@ -47,7 +48,7 @@ TUBE_OD_MM = {"AA": "14.23", "AAA": "10.73", "C": "25.2", "D": "32.97"}
 ON_MAKERWORLD = ["LR44", "LR621", "LR754", "CR1620", "CR2032", "CR2025", "CR2450", "CR2016", "LR41", "SR626",
                  "LR621_AAA", "CR2032_C", "SR626_AAA", "CR1620_C", "CR2016_C", "CR2025_C",
                  "CR1632", "CR1632_C", "CR2430", "LR1130", "SR920",
-                 "CR1616", "CR1616_C", "SR927", "SR721", "CR1220", "CR1220_C"]
+                 "CR1616", "CR1616_C", "SR927", "SR721", "CR1220", "CR1220_C", "CR2477"]
 
 
 def base(key):
@@ -90,6 +91,7 @@ ALT_NAMES = {
     "SR927": ["395", "399", "AG7", "SR57"],
     "SR721": ["362", "361", "AG11", "SR58"],
     "CR1220": [],
+    "CR2477": [],
 }
 
 # What the cell is commonly used in: the table's last column. Car keys vary by model and year, so only makes that
@@ -113,6 +115,7 @@ USES = {
     "SR927": "Watches",
     "SR721": "Watches",
     "CR1220": "Car alarm and keyless-entry remotes, heart-rate and glucose monitors, small LED lights",
+    "CR2477": "Bluetooth beacons and tracking tags, wireless sensors, utility meters, memory backup",
 }
 
 
@@ -166,6 +169,13 @@ def fmt_grams(grams):
     return " + ".join(parts)
 
 
+# Sleeves Chris asked to publish before he could print them (CR2477, 2026-12-15: he was away until 2026-12-23).
+# Their kit uses the generic photos (images/generic/, an AA sleeve with LR44s) because MakerWorld requires a photo;
+# the profile says so and that it isn't printed yet, its cover stays the plate render, and the note under the table
+# names them. Remove a key once its photos are in images/<CELL>/, then update its profile.
+UNPRINTED = ["CR2477"]
+
+
 # ---------- the kit ----------
 def photos(cell):
     """Chris's two photos of the printed sleeve, or None if they haven't arrived yet."""
@@ -175,6 +185,20 @@ def photos(cell):
 
 TABLE_NOTE = ("Every sleeve has been printed and fit-tested in a real Battery Daddy case, and each one has its own "
               "print profile. Car keys vary by model and year, so check the code on the old cell first.")
+
+
+def table_note(keys):
+    """The sentence under the model-page table; it names any sleeve in `keys` that isn't printed yet."""
+    todo = [label(c) for c in keys if c in UNPRINTED and not photos(c)]
+    if not todo:
+        return TABLE_NOTE
+    names = slot_list(todo).replace(" & ", " and ")
+    return (f"Every sleeve except the {names} has been printed and fit-tested in a real Battery Daddy case; "
+            f"{'that one uses' if len(todo) == 1 else 'those use'} the same tested tube, head and cap, and my "
+            "photos follow once it's printed. Each sleeve has its own print profile. Car keys vary by model and "
+            "year, so check the code on the old cell first.")
+
+
 TABLE_START, TABLE_END = "<!-- cell-table: made by tools/makerworld_kit.py -->", "<!-- /cell-table -->"
 
 
@@ -262,8 +286,12 @@ def kit(cell, folder, v, live):
     find_stls(folder, cell, att)
     shutil.copy2(SCAD, att / SCAD.name)
 
-    pics = photos(cell)
-    for i, p in enumerate(pics, 1):
+    own = photos(cell)
+    pics = own or sorted((ROOT / "images" / "generic").glob("*.jpg"))  # generic ones for an UNPRINTED sleeve
+    if not own:  # the plate render goes first, as the cover: the generic photos show another sleeve
+        with zipfile.ZipFile(bs) as z:
+            (att / f"01_{cell}_plate_render.png").write_bytes(z.read("Metadata/plate_1.png"))
+    for i, p in enumerate(pics, 1 if own else 2):
         shutil.copy2(p, att / f"{i:02d}_{p.name}")
 
     name = base(cell)
@@ -281,6 +309,10 @@ def kit(cell, folder, v, live):
             "- Filament 1 (white): tube, cartridge and cap body. Filament 2 (blue): cap label.\n"
             "- Tube prints upright; cartridge lies on its flat back with a brim; cap prints face-down.\n"
             "- Print at 100% scale; the fit is tuned on real prints.")
+    if not own:
+        desc += ("\n- Not printed by me yet: it uses the same tested tube, head and cap as the other "
+                 f"{slot} sleeves. The photos show my LR44 (AA) sleeve, which has the same design; photos of this "
+                 "one follow once I've printed it.")
     table = cell_table(live)
     all_cells = ", ".join(dict.fromkeys(base(c) for c in CELLS if c in live))
     slots = [s for s in SLOT_ORDER if s in {CELLS[c] for c in live}]
@@ -293,6 +325,15 @@ def kit(cell, folder, v, live):
     raw_lines = "\n".join(f"- `{f.name}`" for f in raw)
     reply = (f"Good news: the {name} fits! I've added a {name} sleeve (holds {n} in {a_slot}) as a new "
              "print profile on this model. I printed it and checked it in my own Battery Daddy.")
+    if not own:
+        reply = (f"Thanks! I've added a {name} sleeve (holds {n} in {a_slot}) as a new print profile on this "
+                 f"model. It uses the same tested tube and cap as my other {slot} sleeves; I haven't printed this "
+                 "one myself yet, so photos will follow when I have.")
+    note = table_note(live)
+    cover = ("the first picture (the in-case photo) must be the profile's cover, the key image on the model page's "
+             "Print Files list. MakerWorld keeps the `.3mf` plate render as cover unless you hover the first photo and "
+             'click "Set as cover" (its label then reads "As cover").' if own else
+             "the first picture (the plate render) must be the cover; the generic photos show another sleeve.")
 
     (out / "listing.md").write_text(f"""# MakerWorld listing: {cell} (v{v})
 
@@ -307,10 +348,10 @@ Slice: {time}, {fmt_grams(grams)}.
 {desc}
 ```
 
-**Pictures** (just these two, in this order; the profile form has no real-life flag, and they don't go in the model gallery):
+**Pictures** (just these, in this order; the profile form has no real-life flag, and they don't go in the model gallery):
 {pic_lines}
 
-**Cover:** the first picture (the in-case photo) must be the profile's cover, the key image on the model page's Print Files list. MakerWorld keeps the `.3mf` plate render as cover unless you hover the first photo and click "Set as cover" (its label then reads "As cover").
+**Cover:** {cover}
 
 **Project file:** `{bs.name}`
 
@@ -329,7 +370,7 @@ the HTML below (replace the old `<table>...</table>` in the CKEditor `getData()`
 ```
 The sentence under the table, word for word:
 ```
-{TABLE_NOTE}
+{note}
 ```
 The pitch paragraph lists every cell: {all_cells}.
 
@@ -349,6 +390,11 @@ The pitch paragraph lists every cell: {all_cells}.
     raw_plain = "\n".join(f"   - {f.name}" for f in raw)
     pic_plain = "\n".join(f"     - {f.name}" for f in pictures)
     n_files = len(list(att.iterdir()))
+    cover_step = ('Make the first picture (the in-case photo) the cover: hover it and click "Set as cover" (its label then reads "As cover"). Otherwise MakerWorld uses the plate render as the key image in the model page\'s Print Files list.'
+                  if own else "Make the first picture (the plate render) the cover: the photos show another sleeve.")
+    pic_steps = ("   - Pictures, in this order. The profile form has no real-life photo option; that's fine, leave them as ordinary pictures. Don't add them to the model's gallery or real-life photos on the Edit Model page:\n"
+                 f"{pic_plain}\n"
+                 f"   - {cover_step}")
     (out / "claude_in_chrome_prompt.md").write_text(f"""Please help me add a new print profile to my existing MakerWorld model. I'm signed in as EChrisDenney.
 
 Model: {MODEL_URL}
@@ -363,15 +409,13 @@ Do this by editing the existing model. Don't create a new model.
    - Title: {title}
    - Description (copy exactly):
 {ind(desc, 5)}
-   - Pictures, in this order. The profile form has no real-life photo option; that's fine, leave them as ordinary pictures. Don't add them to the model's gallery or real-life photos on the Edit Model page:
-{pic_plain}
-   - Make the first picture (the in-case photo) the cover: hover it and click "Set as cover" (its label then reads "As cover"). Otherwise MakerWorld uses the plate render as the key image in the model page's Print Files list.
+{pic_steps}
 
 3. Model description:
    - Make the cell table match this one exactly: one row per cell, listing every slot it comes in with its cells per sleeve (this adds {label(cell)}). If the live table still has ✅ marks, a "Printed" column or no "Common uses" column, replace it with this layout. Leave "Also sold as" cells blank where this shows nothing. Keep the Cell column wide enough that names never wrap (set its width to about 14% of the table; the Common uses column takes the rest and wraps).
 {ind(table, 5)}
    - The sentence right under the table must read exactly (replace whatever is there now, such as "All N have been printed and fit-tested..."):
-     {TABLE_NOTE}
+     {note}
    - Make sure the cell list in the opening paragraph names every cell: {all_cells}; and that it says the sleeves fit {slot_list(slots).replace(" & ", " and ")} slots.
    - In the "Fit notes" section, the tube outside diameters should read: {tube_ods}.
 
@@ -411,7 +455,7 @@ def main():
     v = version()
     live = list(ON_MAKERWORLD)
     for cell in cells:  # in order: each kit's table also lists the cells before it in this run
-        if not photos(cell):  # only printed sleeves are published, with Chris's photos
+        if not photos(cell) and cell not in UNPRINTED:  # only printed sleeves are published, with Chris's photos
             print(f"[{cell}] skipped: no photos in images/{cell}/ yet (print it first)")
             continue
         live.append(cell)
