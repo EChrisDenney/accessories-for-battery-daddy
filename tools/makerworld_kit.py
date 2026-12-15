@@ -90,6 +90,7 @@ ALT_NAMES = {
     "SR927": ["395", "399", "AG7", "SR57"],
     "SR721": ["362", "361", "AG11", "SR58"],
     "CR1220": [],
+    "CR2477": [],
 }
 
 # What the cell is commonly used in: the table's last column. Car keys vary by model and year, so only makes that
@@ -113,6 +114,7 @@ USES = {
     "SR927": "Watches",
     "SR721": "Watches",
     "CR1220": "Car alarm and keyless-entry remotes, heart-rate and glucose monitors, small LED lights",
+    "CR2477": "Bluetooth beacons and tracking tags, wireless sensors, utility meters, memory backup",
 }
 
 

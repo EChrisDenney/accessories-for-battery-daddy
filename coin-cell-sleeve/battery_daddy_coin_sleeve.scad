@@ -1,4 +1,5 @@
-// Battery Daddy coin-cell sleeve: generic, v2.16
+// Battery Daddy coin-cell sleeve: generic, v2.17
+// v2.17: added CR2477 (D). No geometry changes to the existing sleeves.
 // v2.16: added SR721 / 362 (AA) and CR1220 (C, and D). No geometry changes to the existing sleeves.
 // v2.15: added CR1616 (D, and C) and SR927 / 395 / 399 (AA). No geometry changes to the existing sleeves.
 // v2.14: Customizer cleanup (MakerWorld's Customize button reads these): cell, slot and part are dropdowns, and the
@@ -42,7 +43,7 @@
 /* ---------- selection (OpenSCAD Customizer; override with -D) ---------- */
 /* [Sleeve] */
 // Battery
-cell = "LR44"; // [LR41, LR44, LR621, LR754, LR1130, SR626, SR721, SR920, SR927, CR1220, CR1616, CR1620, CR1632, CR2016, CR2025, CR2032, CR2430, CR2450]
+cell = "LR44"; // [LR41, LR44, LR621, LR754, LR1130, SR626, SR721, SR920, SR927, CR1220, CR1616, CR1620, CR1632, CR2016, CR2025, CR2032, CR2430, CR2450, CR2477]
 // Battery Daddy slot. AAA fits LR621 and SR626; C fits CR1220, CR1616, CR1620, CR1632, CR2016, CR2025 and CR2032.
 slot_override = ""; // [:The cell's usual slot (AA or D), AAA:AAA, C:C]
 // Part to render (print the tube, cartridge and both cap parts; the cap label is the second color)
@@ -74,7 +75,8 @@ presets = [
     ["CR1616", 16.0, 1.60, "D",  "CR", "1616", 7.2],
     ["SR927",   9.5, 2.75, "AA", "SR", "927",  3.9],
     ["SR721",   7.9, 2.15, "AA", "SR", "721",  3.9],
-    ["CR1220", 12.5, 2.00, "D",  "CR", "1220", 7.2]
+    ["CR1220", 12.5, 2.00, "D",  "CR", "1220", 7.2],
+    ["CR2477", 24.5, 7.70, "D",  "CR", "2477", 7.2]
 ];
 P = presets[search([cell], presets, 1, 0)[0]];
 cell_d = P[1]; cell_h = P[2]; base_slot = P[3];
